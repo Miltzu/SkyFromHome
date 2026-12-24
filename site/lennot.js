@@ -56,6 +56,39 @@ const Lennot = (() => {
     const etela = !!r && (/Vandenberg|Complex 4E/.test(sijainti) || (r[0] > 90 && !/Guiana|Kourou|Baikonur|Plesetsk|Vostochny|And[øo]ya|Esrange|SaxaVord/.test(sijainti)) || (r[0] < 45 && /Canaveral|Kennedy/.test(sijainti)));
     return { id: "l" + l.id.slice(0, 8), k: "len", n: /Unknown Payload/.test(nimi) ? "Tuntematon hyötykuorma" : nimi, h: raketti.replace(" Block 5", "") + (l.launch_service_provider?.name && !/^(China A|Russian)/.test(l.launch_service_provider.name) ? ", " + l.launch_service_provider.name : ""), c: PAIKAT.find(p => p[0].test(sijainti))?.[1] ?? l.pad.location?.name ?? "", t: l.net, ...(l.window_end && l.window_end !== l.net ? { t2: l.window_end } : {}), tarkka: (l.net_precision?.id ?? 9) <= 2, pad: [lat, lon], inc: r ? r[0] : null, ...(r ? { km: r[1], etela } : {}) };
   });
-  return { rata, ylilennot, kulma, nakoala, tulkitse, RYHMAT, ALARAJA, HAMARA, SEURANTA };
+  // Avaruusmeduusa (space jellyfish): raketin suihku laajenee ohuessa ilmassa ja osuu auringonvaloon, vaikka katsojalla on jo hämärää.
+  // Nousu on tyypillinen Falcon 9: sekuntia lähdöstä, korkeus km, matka maan pinnalla km. Muut raketit eroavat tästä jonkin verran.
+  const PROFIILI = [[0, 0, 0], [60, 8, 2], [90, 22, 12], [120, 42, 38], [150, 66, 85], [180, 90, 155], [240, 122, 330], [300, 143, 545], [360, 156, 810], [420, 163, 1120], [480, 166, 1480], [525, 167, 1790]], PALO = 525;
+  const TYYPILLINEN = [[/Vandenberg/, 180], [/Canaveral/, 65], [/Starbase/, 95], [/Wallops/, 115], [/Kourou/, 25], [/Mahia/, 150], [/Baikonur/, 60], [/Plesetsk/, 25], [/Vostot/, 20], [/Andøya|Esrange|SaxaVord/, 350], [/Tanegashima|Xichang|Wenchang/, 110], [/Kiina/, 185], [/Intia/, 140]]; // atsimuutti, kun rataa ei ole kerrottu
+  const SIVU = .45; // kun lentosuuntaa ei ole kerrottu, tavallisesta poikkeava suunta on vain heikko mahdollisuus
+  const pehmea = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+  const suunnat = e => { if (e.inc != null) { const a = Math.asin(Math.min(1, Math.max(-1, C(e.inc) / C(e.pad[0])))) / R; return [e.etela ? 180 - a : a]; } const a = TYYPILLINEN.find(q => q[0].test(e.c))?.[1] ?? 90; return [a - 35, a, a + 35]; };
+  const nousu = (e, s, az = suunnat(e)[e.inc != null ? 0 : 1]) => {
+    if (s < 0 || s > PALO) return null; const i = Math.max(1, PROFIILI.findIndex(p => p[0] >= s)), [a, b] = [PROFIILI[i - 1], PROFIILI[i]], f = (s - a[0]) / (b[0] - a[0]), h = a[1] + (b[1] - a[1]) * f, th = (a[2] + (b[2] - a[2]) * f) / RE / R, [la, lo] = e.pad;
+    const lat = Math.asin(S(la) * C(th) + C(la) * S(th) * C(az)) / R; return { lat, lon: mod(lo + Math.atan2(S(az) * S(th) * C(la), C(th) - S(la) * S(lat)) / R + 180, 360) - 180, h };
+  };
+  const loisto = h => pehmea(55, 105, h); // suihku alkaa levitä kunnolla vasta ohuessa ilmassa
+  // Kuinka suuri osa suihkusta on valossa: raketti itse, tai vain yli sata kilometriä leviävän suihkun yläosa
+  const valo = (q, t) => { if (valossa(q, t)) return 1; const s = Astro.under(Astro.sun(t), t), c = S(q.lat) * S(s.lat) + C(q.lat) * C(s.lat) * C(q.lon - s.lon), n = Math.sqrt(1 - c * c); return .75 * pehmea(0, 1, 1 - (RE + 15 - (RE + q.h) * n) / (n * 65 * loisto(q.h) + 1e-6)); };
+  // Laukaisun auringossa olevat nousun hetket, kun lähtö on hetkellä T
+  const meduusa = (e, T = Date.parse(e.t)) => {
+    const P = [], S0 = Astro.under(Astro.sun(T + 25e4), T + 25e4); const S3 = suunnat(e); for (const [i, az] of S3.entries()) for (let s = 140; s <= PALO; s += 28) { const q = nousu(e, s, az), t = T + s * 1e3, v = loisto(q.h) * valo(q, t) * (S3.length > 1 && i !== 1 ? SIVU : 1); if (v > .02) P.push({ ...q, t, w: v }); }
+    return { P, T, aur: S0, padAlt: Astro.altaz(Astro.sun(T), T, e.pad[0], e.pad[1]).alt };
+  };
+  const pimeys = a => 1 - pehmea(-9, -3, a), nousuKulma = a => pehmea(2, 15, a);
+  // Arvio yhdestä paikasta 0–1: kuinka tummaa siellä on ja kuinka korkealla valaistu suihku käy. Sama kaava on pallon varjostimessa.
+  const meduusaPaikassa = (M, la, lo) => {
+    const d = pimeys(Math.asin(S(la) * S(M.aur.lat) + C(la) * C(M.aur.lat) * C(lo - M.aur.lon)) / R); let arvo = 0, top = null, a = null, b = null; if (d <= 0) return { arvo: 0 };
+    for (const q of M.P) { const k = kulma(q, la, lo), v = q.w * nousuKulma(k.alt) * d; if (v > arvo) { arvo = v; top = { t: q.t, ...k }; } if (v > .1) { a = Math.min(a ?? q.t, q.t); b = Math.max(b ?? q.t, q.t); } } return { arvo, top, a, b };
+  };
+  const meduusaMax = M => { let m = 0; for (const q of M.P) for (let k = 0; k < 360; k += 45) for (const d of [.5, 3, 6, 9]) { const la = Math.asin(Math.max(-1, Math.min(1, S(q.lat) * C(d) + C(q.lat) * S(d) * C(k)))) / R, lo = q.lon + Math.atan2(S(k) * S(d) * C(q.lat), C(d) - S(q.lat) * S(la)) / R; m = Math.max(m, meduusaPaikassa(M, la, lo).arvo); } return m; };
+  const HYVA = .5, HEIKKO = .15;
+  // Koko laukaisun arvio, myös laukaisuikkunan muille hetkille, koska lähtö siirtyy usein
+  const meduusaArvio = e => {
+    if (e.gp || !e.t || !e.tarkka) return null; const M = meduusa(e), max = meduusaMax(M), T2 = Math.min(Date.parse(e.t2 ?? e.t), M.T + 6 * 36e5), sopii = []; let par = { max, T: M.T };
+    for (let T = M.T; T <= T2; T += 6e5) { const m = T === M.T ? max : meduusaMax(meduusa(e, T)); if (m > par.max + .02) par = { max: m, T }; if (m >= HYVA) sopii.push(T); }
+    return { ...M, max, suuntaTiedossa: e.inc != null, taso: max >= HYVA ? 2 : max >= HEIKKO ? 1 : 0, syy: max >= HEIKKO ? null : M.padAlt > -4 ? "paiva" : "yo", paras: par, ikkuna: sopii.length ? [sopii[0], sopii.at(-1)] : null };
+  };
+  return { rata, ylilennot, kulma, nakoala, tulkitse, nousu, meduusa, meduusaPaikassa, meduusaArvio, loisto, valo, suunnat, PALO, HYVA, HEIKKO, RYHMAT, ALARAJA, HAMARA, SEURANTA };
 })();
 if (typeof module !== "undefined") module.exports = Lennot;

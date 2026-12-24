@@ -44,6 +44,16 @@ for (const [k, h] of Object.entries(JSON.parse(await n("horizons.json")))) { con
 // Sivun oma koodi on ehjää JavaScriptiä
 for (const m of (await readFile(join(juuri, "site", "index.html"), "utf8")).matchAll(/<script>\n([\s\S]*?)<\/script>/g)) new Function(m[1]);
 
+// Avaruusmeduusa: malli antaa hyvän arvion oikeasti nähdyille laukaisuille ja nollan keskipäivälle ja syvälle yölle
+{ const L = createRequire(import.meta.url)("../site/lennot.js"), V = [34.632, -120.611], F = [28.56, -80.58], K = [28.608, -80.604], e = (t, pad, inc, etela = false) => ({ t, pad, inc, etela, c: "", tarkka: true });
+  for (const [nimi, x, la, lo] of [["Iridium-4, Los Angeles", e("2017-12-23T01:27:00Z", V, 86.7, true), 34.05, -118.24], ["Iridium-4, San Diego", e("2017-12-23T01:27:00Z", V, 86.7, true), 32.72, -117.16], ["SAOCOM 1A, Los Angeles", e("2018-10-08T02:21:00Z", V, 97.9, true), 34.05, -118.24], ["Starlink 4-17, Jacksonville", e("2022-05-06T09:42:00Z", K, 53.2), 30.33, -81.66], ["Starlink 4-17, Pawleys Island", e("2022-05-06T09:42:00Z", K, 53.2), 33.43, -79.12], ["Inspiration4, Orlando", e("2021-09-16T00:02:56Z", K, 51.6), 28.54, -81.38], ["Starlink 17-14, Los Angeles", e("2026-04-23T03:23:00Z", V, L.RYHMAT[17], true), 34.05, -118.24], ["Crew-2, Orlando", e("2021-04-23T09:49:00Z", K, 51.6), 28.54, -81.38]]) {
+    const M = L.meduusaArvio(x); assert.equal(M.taso, 2, nimi); assert.ok(L.meduusaPaikassa(M, la, lo).arvo >= L.HYVA, nimi); assert.ok(L.meduusaPaikassa(M, 60.17, 24.94).arvo === 0, nimi + ": ei näy Helsinkiin"); }
+  const p = L.meduusaArvio(e("2027-03-20T20:00:00Z", V, 70, true)), y = L.meduusaArvio(e("2027-12-20T05:15:00Z", F, 28.5)); assert.deepEqual([p.taso, p.syy], [0, "paiva"]); assert.deepEqual([y.taso, y.syy], [0, "yo"]);
+  const u = L.meduusaArvio({ ...e("2026-12-30T01:20:00Z", V, null), c: "Vandenberg, Kalifornia", t2: "2026-12-30T05:20:00Z" }); assert.equal(u.suuntaTiedossa, false); assert.ok(u.P.length <= 48, "varjostimeen mahtuu 48 pistettä"); assert.ok(u.ikkuna && u.ikkuna[1] < Date.parse("2026-12-30T04:00:00Z")); assert.equal(L.meduusaArvio({ ...e("2027-01-01T00:00:00Z", V, 70), tarkka: false }), null); }
+// Paikkahaun lista: suomenkieliset nimet, ei kahta samaa paikkaa vierekkäin, ei kenenkään omaa sijaintia tarkempaa kuin kunnan tai kaupungin keskusta
+{ const { PAIKKALISTA: P } = createRequire(import.meta.url)("../site/paikat.js"), on = (n, m) => P.find(p => p[0] === n && p[2] === m); for (const [n, m] of [["Helsinki", "FI"], ["Utsjoki", "FI"], ["Närpiö", "FI"], ["Tukholma", "SE"], ["Los Angeles", "US"], ["Orlando", "US"], ["Luxor", "EG"]]) assert.ok(on(n, m), n);
+  assert.ok(P.length > 5000 && P.every(p => p.length === 6 && Math.abs(p[3]) <= 90 && Math.abs(p[4]) <= 180 && +p[3].toFixed(2) === p[3])); }
+
 // Koko ajo valepalvelinta vasten
 // Auringonpimennykset: sivun oma laskenta vastaa astronomy-enginen paikallista laskentaa, ja taulukko riittää vielä yli vuodeksi
 { const vaadi = createRequire(import.meta.url), A = vaadi("./vendor/astronomy.cjs"), P = vaadi("../site/pimennys.js"), { PIMENNYKSET } = vaadi("../site/pimennykset.js"); let n = 0; assert.ok(Date.parse(PIMENNYKSET.at(-1).huippu) > Date.now() + 366 * 864e5, "aja node tools/pimennykset.mjs uudella LOPPU-päivällä");
