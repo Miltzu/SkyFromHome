@@ -36,7 +36,7 @@ jobs:
         run: node tools/update.mjs
       - name: Tallenna muutokset repoon
         run: |
-          git add site/events.json
+          git add site/events.json site/muutokset.json
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -3,9 +3,10 @@
 import { readFile, writeFile, appendFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import * as L from "./lahteet.mjs";
+import { vertaa, teksti } from "./muutokset.mjs";
 globalThis.Astro = createRequire(import.meta.url)("../site/astro.js"); const Lennot = createRequire(import.meta.url)("../site/lennot.js");
 
-const TIEDOSTO = new URL("../site/events.json", import.meta.url), NYT = process.env.NYT ? Date.parse(process.env.NYT) : Date.now(), VRK = 864e5;
+const TIEDOSTO = new URL("../site/events.json", import.meta.url), LOKI = new URL("../site/muutokset.json", import.meta.url), NYT = process.env.NYT ? Date.parse(process.env.NYT) : Date.now(), VRK = 864e5;
 const RAJA = { sn: 16.5, uusiSn: 17.2, komeetta: 14.5, snPaivia: 60, enintaan: 40, komeettoja: 14 };
 const iso = t => new Date(t).toISOString().slice(0, 10), ika = d => (NYT - Date.parse(d)) / VRK, dm = d => +d.slice(8, 10) + "." + +d.slice(5, 7) + ".", dmy = d => dm(d) + d.slice(0, 4), pilkku = x => x.toFixed(1).replace(".", ",");
 const UA = "SkyFromHome (harrastajan taivassivu, haku 2 krt/vrk" + (process.env.GITHUB_REPOSITORY ? ", https://github.com/" + process.env.GITHUB_REPOSITORY : "") + ")";
@@ -90,6 +91,7 @@ const tutut = new Map((vanha.events ?? []).map(e => [e.id, e.added ?? null])), e
 for (const e of events) { const a = tutut.has(e.id) ? tutut.get(e.id) : eka ? null : iso(NYT); if (a && ika(a) < 5) e.added = a; }
 const uudet = events.filter(e => e.k !== "len" && e.added === iso(NYT) && !tutut.has(e.id)).map(e => e.n);
 await writeFile(TIEDOSTO, `{"auto":true,"updated":${JSON.stringify(new Date(NYT).toISOString())},"ryhmat":${JSON.stringify({ ...vanha.ryhmat, ...ryhmat })},"sources":${JSON.stringify(lahde)},"events":[\n${events.map(e => JSON.stringify(e)).join(",\n")}\n]}\n`);
+const loki = vertaa(await readFile(LOKI, "utf8").then(JSON.parse).catch(() => null), vanha.events ?? [], events, NYT, eka); await writeFile(LOKI, teksti(loki));
 console.log("Yhteensä", events.length, "ilmiötä. Uusia:", uudet.join(", ") || "ei yhtään");
 const vanhentunut = Object.values(lahde).filter(s => !s.ok && (!s.at || NYT - Date.parse(s.at) > 3 * VRK)).map(s => s.name);
 if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `virheet=${virheet.join("; ").replace(/\n/g, " ")}\nvanhentunut=${vanhentunut.join(", ")}\nuudet=${uudet.join(", ")}\n`);

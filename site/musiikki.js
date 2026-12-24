@@ -66,7 +66,7 @@ const Musiikki = (() => {
   };
 
   let ctx = null, m = null, nyky = "revontulet", kello = 0, voima = .5, soi = false, lepo = 0, auki = false;
-  const taso = (v, s) => { const g = m.ulos.gain, t = ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(.62 * v ** 2.47, t + s); }, savy = s => m.avaus.frequency.setTargetAtTime(auki ? 4200 : 2600, ctx.currentTime, s);
+  const taso = (v, s) => { const g = m.ulos.gain, t = ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(.44 * v ** 2.47, t + s); }, savy = s => m.avaus.frequency.setTargetAtTime(auki ? 4200 : 2600, ctx.currentTime, s);
   return {
     rakenna,
     get soi() { return soi; },

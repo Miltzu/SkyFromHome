@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as L from "./lahteet.mjs";
+import { vertaa, teksti as lokiksi } from "./muutokset.mjs";
 const n = f => readFile(new URL("./naytteet/" + f, import.meta.url), "utf8"), juuri = fileURLToPath(new URL("..", import.meta.url));
 
 const html = await n("supernovat.html"), sn = L.supernovat(html);
@@ -43,6 +44,14 @@ for (const [k, h] of Object.entries(JSON.parse(await n("horizons.json")))) { con
 for (const m of (await readFile(join(juuri, "site", "index.html"), "utf8")).matchAll(/<script>\n([\s\S]*?)<\/script>/g)) new Function(m[1]);
 
 // Koko ajo valepalvelinta vasten
+// Auringonpimennykset: sivun oma laskenta vastaa astronomy-enginen paikallista laskentaa, ja taulukko riittää vielä yli vuodeksi
+{ const vaadi = createRequire(import.meta.url), A = vaadi("./vendor/astronomy.cjs"), P = vaadi("../site/pimennys.js"), { PIMENNYKSET } = vaadi("../site/pimennykset.js"); let n = 0; assert.ok(Date.parse(PIMENNYKSET.at(-1).huippu) > Date.now() + 366 * 864e5, "aja node tools/pimennykset.mjs uudella LOPPU-päivällä");
+  for (const p of PIMENNYKSET) for (const [la, lo] of [[60.17, 24.94], [69.91, 27.03], [25.7, 32.64], [36.72, -4.42], [-33.87, 151.21], [43.06, 141.35], [-33.45, -70.67], [40.71, -74.01]]) {
+    const e = A.SearchLocalSolarEclipse(new Date(p.t0 - 864e5), new A.Observer(la, lo, 0)), sama = Math.abs(e.peak.time.date - Date.parse(p.huippu)) < 6 * 36e5, m = P.paikalla(p, la, lo), mika = p.id + " " + la; if (!sama) { assert.ok(!m.nakyy, mika); continue; }
+    n++; assert.ok(m.nakyy, mika); assert.ok(Math.abs(e.peak.time.date - m.huippu) < 3e4 && Math.abs(e.partial_begin.time.date - m.t1) < 3e4 && Math.abs(e.partial_end.time.date - m.t4) < 3e4, mika); assert.ok(Math.abs(P.tila(p, m.huippu, la, lo).peitto - e.obscuration) < .003, mika); assert.equal(!!e.total_begin, m.t2 !== null, mika);
+  } assert.ok(n > 25);
+  for (const [id, s] of Object.entries({ p20270206: 471, p20270802: 383, p20280126: 627, p20280722: 310, p20300601: 321, p20320509: 22, p20330330: 157, p20340320: 249 })) { const p = PIMENNYKSET.find(q => q.id === id), r = P.paikalla(p, p.lat, p.lon); assert.ok(Math.abs((r.t3 - r.t2) / 1e3 - s) < 1.6, "kesto NASAn taulukossa " + id); } } // eclipse.gsfc.nasa.gov/SEgoogle/SEgoogle2021.html
+
 const kansio = await mkdtemp(join(tmpdir(), "kohde-")); await cp(join(juuri, "tools"), join(kansio, "tools"), { recursive: true }); for (const f of ["events.json", "astro.js", "lennot.js"]) await cp(join(juuri, "site", f), join(kansio, "site", f));
 const rikki = new Set(), pyynnot = [], palvelin = createServer(async (r, v) => {
   const u = decodeURIComponent(decodeURIComponent(r.url)); pyynnot.push(u); const loppu = (c, b) => { v.statusCode = c; v.end(b); };
@@ -59,5 +68,14 @@ assert.ok(!id(a, "2026afsg"), "yli 60 päivää vanha havainto");
 const f9 = a.events.find(e => e.n === "Starlink Group 15-21"); assert.deepEqual([f9.inc, f9.etela, f9.h, f9.c, f9.tarkka], [70, true, "Falcon 9, SpaceX", "Vandenberg, Kalifornia", true]); assert.equal(a.events.find(e => e.n === "USSF-494").inc, null); assert.ok(!a.events.some(e => /Kosmos|LOXSAT/.test(e.n)), "epätarkat ja jo lentäneet pois");
 assert.equal(id(a, "s2026-291").n, "Starlink-juna 31-3"); assert.ok(Math.abs(a.ryhmat["31"] - 53.05) < .06); assert.ok(id(a, "iss"));
 rikki.add("snactive"); rikki.add("cobs"); const b = await aja("2026-12-25T04:20:00Z"); assert.equal(b.sources.sn.ok, false); assert.equal(b.sources.sn.at, a.sources.sn.at); const osa = j => j.events.filter(e => ["sn", "nova", "kom"].includes(e.k)).length; assert.equal(osa(b), osa(a), "vanhat tiedot säilyvät"); assert.ok(b.sources.tcrb.ok);
-rikki.clear(); b.events = b.events.filter(e => e.id !== "at2026apjr"); await writeFile(join(kansio, "site", "events.json"), JSON.stringify(b)); const c = await aja("2026-12-25T16:20:00Z"); assert.equal(id(c, "at2026apjr").added, "2026-12-25"); assert.ok(c.sources.sn.ok);
+const lue = async () => JSON.parse(await readFile(join(kansio, "site", "muutokset.json"), "utf8")); assert.deepEqual((await lue()).rivit.filter(r => ["sn", "nova", "kom"].includes(r.k)), [], "alhaalla oleva lähde ei tuota muutoksia");
+rikki.clear(); { const e = b.events.find(x => x.id === "2026sqf"), l = await lue(); e.mag = 14; l.viite["2026sqf"] = 14; await writeFile(join(kansio, "site", "muutokset.json"), JSON.stringify(l)); b.events.push({ ...e, id: "2026zzz", n: "SN 2026zzz" }); } b.events = b.events.filter(e => e.id !== "at2026apjr"); await writeFile(join(kansio, "site", "events.json"), JSON.stringify(b)); const c = await aja("2026-12-25T16:20:00Z"); assert.equal(id(c, "at2026apjr").added, "2026-12-25"); assert.ok(c.sources.sn.ok);
+{ const r = (await lue()).rivit, x = id => r.find(q => q.id === id); assert.equal(x("at2026apjr").l, "uusi"); assert.equal(x("2026zzz").l, "pois"); assert.deepEqual([x("2026sqf").l, x("2026sqf").a, x("2026sqf").b], ["kirkkaus", 14, 13.4]); }
+
+// Muutosloki yksinään: uusi nimi, siirtynyt lähtö, hidas himmeneminen, ensimmäinen ajo ja vanhojen rivien poistuminen
+{ const T = Date.parse("2026-12-25T04:20:00Z"), sn = (id, n, mag, muu) => ({ id, k: "sn", n, mag, ...muu }), len = t => ({ id: "l1", k: "len", n: "Starlink", t, tarkka: true });
+  assert.deepEqual(vertaa(null, [], [sn("a", "A", 15)], T, true).rivit, []);
+  const l = vertaa(null, [sn("at2026abc", "AT 2026abc", 16), len("2026-12-26T10:00:00Z")], [sn("2026abc", "SN 2026abc", 15.8), len("2026-12-27T10:00:00Z")], T); assert.deepEqual(l.rivit.map(r => r.l), ["nimi", "aika"]); assert.equal(l.viite["2026abc"], 16);
+  const m = vertaa(l, [sn("2026abc", "SN 2026abc", 15.8)], [sn("2026abc", "SN 2026abc", 15.7)], T + 432e5); assert.deepEqual([m.rivit[0].l, m.rivit[0].a, m.rivit[0].b, m.viite["2026abc"]], ["kirkkaus", 16, 15.7, 15.7]);
+  assert.equal(vertaa(m, [], [], T + 11 * 864e5).rivit.length, 0); assert.deepEqual(JSON.parse(lokiksi(m)).rivit, m.rivit); }
 palvelin.close(); if (process.env.TALLENNA) await writeFile(process.env.TALLENNA, JSON.stringify(a)); console.log("Testit kunnossa:", a.events.length, "ilmiötä,", new Set(pyynnot).size, "erilaista hakua");

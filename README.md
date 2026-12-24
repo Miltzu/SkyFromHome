@@ -2,7 +2,7 @@
 
 Sivun suomenkielinen nimi on Kohdemaapallo.
 
-Näkyykö tuore supernova, nova, komeetta, rakettilaukaisu tai tähdenlentoparvi sinun taivaallasi, ja milloin? Realistinen 3D-maapallo, joka päivittyy itsestään kahdesti päivässä.
+Näkyykö tuore supernova, nova, komeetta, rakettilaukaisu, tähdenlentoparvi tai auringonpimennys sinun taivaallasi, ja milloin? Realistinen 3D-maapallo, joka päivittyy itsestään kahdesti päivässä.
 
 ## Käyttöönotto
 
@@ -33,6 +33,7 @@ Uuden haun saa käyntiin milloin vain: **Actions > Päivitä ilmiöt ja julkaise
 | Tulevat laukaisut | [Launch Library 2](https://thespacedevs.com/) | 2 krt/vrk ja sivua avattaessa |
 | Starlink-junien ja ISS:n radat | [CelesTrak](https://celestrak.org/) | 2 krt/vrk |
 | Tähdenlentoparvet | vuosikalenteri tiedostossa `tools/lahteet.mjs` | vakio |
+| Auringonpimennykset 2027–2036 | laskettu [astronomy-enginella](https://github.com/cosinekitty/astronomy), näkyvyys lasketaan selaimessa | vakio |
 | Taivaskuvat kohdenäkymään | [CDS hips2fits](https://alasky.cds.unistra.fr/hips-image-services/hips2fits), Digitized Sky Survey | kohdetta katsottaessa |
 | Pilvikuva | [Live cloud maps](https://github.com/matteason/live-cloud-maps), contains modified EUMETSAT data | sivua avattaessa |
 | Pilviennuste paikallesi | [Open-Meteo](https://open-meteo.com/), CC BY 4.0, vain ei-kaupalliseen käyttöön | sivua avattaessa |
@@ -45,6 +46,14 @@ Etusivun pieni taivaskuva ja nappi "Avaa kohdenäkymä" avaavat kohteen kolmessa
 
 Koordinaatit kopioituvat napista tai C-näppäimellä. Muotoina ovat J2000 (kaksoispisteet, h m s tai asteet) ja JNow. Komeetan paikka lasketaan aikasäätimellä valitulle hetkelle Maan keskipisteestä katsottuna, joten lähellä olevan komeetan paikassa voi olla joitakin kaarisekunteja eroa.
 
+## Auringonpimennykset
+
+Taulukko `site/pimennykset.js` sisältää jokaisesta pimennyksestä Auringon ja Kuun paikat puolen tunnin välein. Sivu laskee niistä varjon, reitin ja sen, mitä valitulla paikalla näkyy. Testit vertaavat tulosta astronomy-engineen kahdeksalla paikkakunnalla ja täydellisen vaiheen kestoa [NASAn taulukkoon](https://eclipse.gsfc.nasa.gov/SEgoogle/SEgoogle2021.html). Lisää vuosia saa muuttamalla `LOPPU`-päivää tiedostossa `tools/pimennykset.mjs` ja ajamalla sen. Testit muistuttavat, kun taulukkoa on jäljellä alle vuosi.
+
+## Päivitykset-osio
+
+Jokainen haku vertaa listaa edelliseen ja kirjaa muutokset tiedostoon `site/muutokset.json`: uudet ja poistuneet kohteet, vähintään 0,3 magnitudin kirkkausmuutokset, siirtyneet lähdöt ja vaihtuneet nimet. Loki pitää kymmenen viime päivän muutokset. Sivun omat uudistukset ovat kohdassa `UUTTA` tiedostossa `site/index.html`.
+
 ## Sijainti ja yksityisyys
 
 Repossa ja sivulla ei ole kenenkään omaa sijaintia: oletuspaikka on Helsinki ja valmiit paikat ovat kaupunkeja. "Käytä sijaintiani" pyöristää sijainnin heti yhden desimaalin tarkkuuteen (noin 10 km), ja se tallentuu vain kävijän omaan selaimeen. Pyöristetyt koordinaatit lähtevät vain Open-Meteolle pilviennustetta varten ja Clear Outsideen, jos kävijä avaa sen linkin.
@@ -55,12 +64,14 @@ Raketin rata arvioidaan laukaisupaikasta, kaltevuudesta ja tyypillisestä ratako
 
 ## Tiedostot
 
-- `site/`: itse sivu. Haku kirjoittaa tänne tiedoston `events.json`.
+- `site/`: itse sivu. Haku kirjoittaa tänne tiedostot `events.json` ja `muutokset.json`.
 - `site/kohde.js`: kohdenäkymä ja koordinaattien kopiointi. `site/tahtikartta.js`: tähdet, galaksit ja tähdistöjen nimet.
 - `site/lennot.js`: laukaisujen ja satelliittien näkyvyyden laskenta.
+- `site/pimennys.js`: auringonpimennysten laskenta valitulle paikalle.
 - `site/musiikki.js`: selaimessa syntetisoitu taustamusiikki, ei äänitiedostoja. Oletuksena päällä hiljaisella, mutta selain sallii äänen vasta ensimmäisen napautuksen jälkeen.
 - `tools/update.mjs`: haku. Rajat, kuten himmein mukaan otettava kirkkaus, ovat alun kohdassa `RAJA`.
 - `tools/lahteet.mjs`: lähteiden muotojen tulkinta.
+- `tools/muutokset.mjs`: listan muutosten vertailu. `tools/pimennykset.mjs`: pimennystaulukon teko.
 - `tools/test.mjs`: testit ilman verkkoa. Testinäytteet ovat pieniä ja osin käsin täydennettyjä.
 - `.github/workflows/paivita.yml`: aikataulu ja julkaisu.
 

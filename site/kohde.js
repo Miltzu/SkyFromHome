@@ -95,7 +95,7 @@ const Kohdenakyma = A => {
   const Z = [.15, 115], zoomiin = () => { $("kZoom").value = Math.round(1000 * (1 - Math.log(fov / Z[0]) / Math.log(Z[1] / Z[0]))); }, asetaFov = v => { fov = Math.min(Z[1], Math.max(Z[0], v)); if (!keski) keski = null; zoomiin(); likainen = true; };
   const vaihda = m => { tila = m; keski = null; const k = kentta(); asetaFov(m === "koti" ? 95 : m === "kartta" ? 28 : Math.max(.22, Math.max(k[0], k[1]) * 1.35)); paneeli(); };
   const virkista = () => { if (auki) { paneeli(); likainen = true; } };
-  const avaa = m => { const e = A.cur(); if (e.k === "len") return; auki = true; lataa(); $("kohde").hidden = false; document.documentElement.style.overflow = "hidden"; $("kValinta").innerHTML = A.valikko(); $("kMm").value = cam.mm; $("kKenno").value = cam.kenno; $("kKierto").value = cam.kierto; vaihda(m || (A.plans()[e.id].ok && e.k !== "met" ? "kentta" : "koti")); $("kSulje").focus({ preventScroll: true }); requestAnimationFrame(silmukka); };
+  const avaa = m => { const e = A.cur(); if (e.k === "len" || e.k === "pim") return; auki = true; lataa(); $("kohde").hidden = false; document.documentElement.style.overflow = "hidden"; $("kValinta").innerHTML = A.valikko(); $("kMm").value = cam.mm; $("kKenno").value = cam.kenno; $("kKierto").value = cam.kierto; vaihda(m || (A.plans()[e.id].ok && e.k !== "met" ? "kentta" : "koti")); $("kSulje").focus({ preventScroll: true }); requestAnimationFrame(silmukka); };
   const sulje = () => { if (!auki) return; auki = false; $("kohde").hidden = true; document.documentElement.style.overflow = ""; A.palaa(); };
   const silmukka = () => { if (!auki) return; if (likainen) { likainen = false; piirra(); } requestAnimationFrame(silmukka); };
 

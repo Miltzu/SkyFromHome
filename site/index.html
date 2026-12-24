@@ -37,6 +37,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;m
 <symbol id="i-kom" viewBox="0 0 24 24"><circle cx="7" cy="17" r="3.8"/><path d="M10.5 13.5L21 3M7 10.5L14 3.5M13.5 17L20.5 10"/></symbol>
 <symbol id="i-len" viewBox="0 0 24 24"><path d="M12 2c3.5 3 4.5 7 4.5 10.5L15 17H9l-1.5-4.5C7.5 9 8.5 5 12 2zM7.5 12L4 16v3l5-2M16.5 12l3.5 4v3l-5-2M12 20v2.5"/><circle cx="12" cy="9.5" r="1.6"/></symbol>
 <symbol id="i-met" viewBox="0 0 24 24"><path d="M21 3L9 15M14 3.5L4.5 13M20.5 10L12 18.5M6.5 17.5l-2 2"/></symbol>
+<symbol id="i-pim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M17.6 5.5a7.6 7.6 0 1 0 1.9 10.8"/></symbol>
 </defs></svg>
 
 <style>
@@ -52,7 +53,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;m
 #panel{position:relative;z-index:1;padding:0 18px;margin-top:-26px}
 #now h2{font-size:clamp(28px,4vw,46px);text-shadow:0 2px 22px #05070a}#verdict{font-size:clamp(17px,1.7vw,21px);line-height:1.3;color:var(--dim);margin-top:4px;text-shadow:0 1px 14px #05070a}#verdict.yes{color:var(--mint)}
 #now{display:flex;gap:20px;align-items:flex-end}#now>div{min-width:0}#lisat{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:8px}#pilvi{color:#c9d4d9;text-shadow:0 1px 10px #05070a}
-#kuva{flex:none;position:relative;width:clamp(96px,10vw,148px);height:auto;aspect-ratio:1;padding:0;border-radius:18px;overflow:hidden;background:#0b1015;cursor:pointer}#kuva[hidden]{display:none}#kuva img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;filter:brightness(1.25)}#kuva img.on{opacity:1}#kuva::before,#kuva::after{content:"";position:absolute;z-index:1;background:var(--mint);opacity:.9}#kuva::before{left:50%;top:calc(50% - 20px);width:1.5px;height:12px;box-shadow:0 28px 0 var(--mint)}#kuva::after{top:50%;left:calc(50% - 20px);height:1.5px;width:12px;box-shadow:28px 0 0 var(--mint)}#kuva:hover{border-color:var(--mint)}
+#kuva{flex:none;position:relative;width:clamp(96px,10vw,148px);height:auto;aspect-ratio:1;padding:0;border-radius:18px;overflow:hidden;background:#0b1015;cursor:pointer}#kuva[hidden]{display:none}#kuva img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;filter:brightness(1.25)}#kuva img.on{opacity:1}#kuva::before,#kuva::after{content:"";position:absolute;z-index:1;background:var(--mint);opacity:.9}#kuva::before{left:50%;top:calc(50% - 20px);width:1.5px;height:12px;box-shadow:0 28px 0 var(--mint)}#kuva::after{top:50%;left:calc(50% - 20px);height:1.5px;width:12px;box-shadow:28px 0 0 var(--mint)}#kuva:hover{border-color:var(--mint)}#kuva.pim::before,#kuva.pim::after{display:none}#kuva.pim img{filter:none}
 #views,#views3{margin-top:8px}#koord{display:inline-flex;gap:10px;align-items:center;font-variant-numeric:tabular-nums;padding:0 16px}#koord[hidden]{display:none}#koord svg{color:var(--mint)}
 #time{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:12px}
 #views,#views3{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding:3px 18px}#views button,#views3 button{flex:none}@media(min-width:980px){#views{flex-wrap:wrap}}
@@ -79,7 +80,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;m
 @media(max-width:560px){#top form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;gap:6px 10px}#top label{display:grid;gap:3px}#top label:last-child{grid-column:1/-1;display:flex}#top select{width:100%}#top input{flex:1}}
 @media(min-width:980px){
 :root{--sivu:clamp(350px,30vw,480px);--reuna:max(28px,calc((100vw - 1880px)/2))}
-#chips{gap:0;justify-content:space-between}#chips button{font-size:15px}@media(max-width:1320px){#chips{gap:0 8px;flex-wrap:wrap}#chips button{font-size:14px}}#nimi,#verdict{width:fit-content}#list button{padding:11px 0 13px}
+#chips{gap:0 18px;flex-wrap:wrap}#chips button{font-size:15px;min-height:38px}#nimi,#verdict{width:fit-content}#list button{padding:11px 0 13px}
 #hero{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) var(--sivu);height:clamp(690px,100svh,1300px);padding:0 var(--reuna);column-gap:36px}
 #top{grid-area:1/1/2/3;padding:16px 0}#title{grid-area:2/2;padding:22px 0 0}h1{font-size:clamp(30px,2.7vw,42px)}
 #viewer{position:absolute;inset:0;margin:0}#stage{position:absolute;inset:0;height:auto}
@@ -109,7 +110,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;m
       <div id="views"><button id="openK" class="pri">Avaa kohdenäkymä</button><button id="open3d">Avaa 3D-näkymä</button><button id="home">Oma paikka</button><button id="where">Missä kohde näkyy</button><button id="geo" hidden>Käytä sijaintiani</button><button id="pick" aria-pressed="false">Valitse pallolta</button></div>
       <div id="views3" role="group" aria-label="3D-näkymän kuvakulmat"><button data-v="koko">Koko pallo</button><button data-v="rata">Kiertoradalta</button><button data-v="kohti">Kohti kohdetta</button><button data-v="sielta">Kohteesta katsoen</button><button data-v="nousu">Auringonnousu</button><button id="spin" aria-pressed="true">Pyörintä</button><button id="figs" aria-pressed="true">Tähtikuviot</button><button id="deco" aria-pressed="true">Koristepilvet</button></div>
       <div id="vol" class="s" hidden><label>Musiikki <select id="tyyli"><option value="revontulet">Revontulet</option><option value="kiertorata">Kiertorata</option><option value="tyyni">Tyyni</option></select></label><label>Voimakkuus <input id="voima" type="range" min="0" max="100" value="32"></label></div>
-      <p class="s" id="legend"><span id="clock"></span> Vihertävällä alueella kohde näkyy. <span id="cloudNote" hidden>Pilvet ovat kuvitusta, eivät tämän hetken säätä.</span></p>
+      <p class="s" id="legend"><span id="clock"></span> <span id="selite"></span> <span id="cloudNote" hidden>Pilvet ovat kuvitusta, eivät tämän hetken säätä.</span></p>
     </div>
     <button id="close3d">Sulje 3D</button>
   </div>
@@ -125,14 +126,31 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;m
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,5vw,80px);align-items:start}
 #kuvaus{font-size:clamp(17px,1.5vw,19px);line-height:1.5;margin-top:16px;color:#cfd9dd;max-width:36em}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 22px;margin:22px 0}dt,dd{padding:8px 0;border-top:1px solid var(--line)}dt{color:var(--dim)}dd{margin:0;font-variant-numeric:tabular-nums}
+#varo{margin-top:16px;padding:14px 18px;border-radius:14px;background:rgba(255,190,90,.11);color:#ffd9a0;line-height:1.45;max-width:36em}
+#kiekot{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px}#kiekot[hidden]{display:none}#kiekot button{display:grid;gap:1px;justify-items:center;min-width:0;padding:8px 2px 10px;border:0;border-radius:14px;background:none;font-variant-numeric:tabular-nums}#kiekot button:hover,#kiekot [aria-current=true]{background:rgba(155,231,208,.1)}#kiekot svg{width:100%;max-width:104px;height:auto}#kiekot b{font-weight:500}#kiekot span{color:var(--dim);font-size:15px}
+#muualla{margin:30px 0 0;font-size:20px;font-weight:500}
+@media(max-width:759px){#kiekot{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #chart{display:block;width:100%;height:340px;margin-top:10px;border-radius:14px}#chart text{font-size:13px;fill:#c9d4d9}
 #passes{display:grid;margin-top:12px}#passes button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;text-align:start;padding:14px 2px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}#passes button:hover b{color:var(--mint)}#passes b{font-weight:500;font-size:19px}#passes span{color:var(--dim);font-size:15px}#passes i{grid-column:1/-1;height:3px;border-radius:2px;margin-top:10px;background:linear-gradient(90deg,var(--mint) var(--a),#18212a var(--a))}
 @media(min-width:980px){#chart{height:500px}}
 @media(max-width:759px){.two{grid-template-columns:minmax(0,1fr)}#chart{height:270px}}
 </style>
 <section class="band" id="info"><div class="two">
-  <div><h2 id="infoOts"></h2><p id="kuvaus"></p><dl id="facts"></dl></div>
-  <div><p class="s" id="chartOts"></p><div id="passes" hidden></div><svg id="chart" role="img" aria-label="Kohteen ja Kuun korkeus seuraavan vuorokauden aikana"></svg></div>
+  <div><h2 id="infoOts"></h2><p id="kuvaus"></p><p id="varo" hidden></p><dl id="facts"></dl></div>
+  <div><p class="s" id="chartOts"></p><div id="kiekot" hidden></div><h3 id="muualla" hidden></h3><div id="passes" hidden></div><svg id="chart" role="img" aria-label="Kohteen ja Kuun korkeus seuraavan vuorokauden aikana"></svg></div>
+</div></section>
+
+<style>
+#paivitykset{border-top:1px solid var(--line)}
+#muutokset h3,#lahteet h3{margin:26px 0 4px;font-size:15px;font-weight:500;color:var(--dim)}#muutokset h3:first-child,#lahteet h3:first-child{margin-top:0}
+#muutokset ul,#lahteet ul{list-style:none;margin:0;padding:0}#muutokset li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:0 14px;padding:12px 0;border-bottom:1px solid var(--line);line-height:1.4}#muutokset svg{width:22px;height:22px;margin-top:1px;fill:none;stroke:var(--mint);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}#muutokset time{color:var(--dim);font-variant-numeric:tabular-nums}
+#muutokset li button{min-height:0;border:0;border-radius:4px;background:none;padding:0;font-weight:600;color:var(--ink);text-align:start;text-decoration:underline;text-decoration-color:rgba(155,231,208,.5);text-underline-offset:4px}#muutokset li button:hover{color:var(--mint)}
+#lahteet li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:10px 0;border-bottom:1px solid var(--line)}#lahteet li span{color:var(--dim);font-variant-numeric:tabular-nums}#lahteet li.ei span{color:#ffc27a}#lahteet .uutta li{display:block;line-height:1.45}
+#milloin{margin:16px 0 28px;font-size:clamp(17px,1.5vw,19px);line-height:1.5;color:#cfd9dd}#kaikkiM{margin-top:16px}#kaikkiM[hidden]{display:none}
+</style>
+<section class="band" id="paivitykset"><div class="two">
+  <div><h2>Päivitykset</h2><p id="milloin"></p><div id="lahteet"></div></div>
+  <div><div id="muutokset"></div><button id="kaikkiM" hidden></button></div>
 </div></section>
 
 <style>
@@ -192,24 +210,29 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
 <p><b>Mikä on reaaliaikaista</b>Auringon, Kuun ja kohteiden paikat lasketaan selaimessa juuri tälle hetkelle. <span id="lista"></span></p>
 <p><b>Näin näkyvyys lasketaan</b>Taivas lasketaan pimeäksi, kun Aurinko on yli 12° horisontin alapuolella. Kellonajat ovat laitteesi ajassa. Kirkkaudet ovat viimeisiä ilmoitettuja arvoja ja voivat muuttua nopeasti. Komeettojen kirkkaus on harrastajahavaintojen mediaani ja paikka NASAn JPL:n laskema. Oma sijaintisi pyöristetään noin 10 kilometrin tarkkuuteen ja tallentuu vain omaan selaimeesi. Pilviennustetta varten pyöristetyt koordinaatit lähetetään Open-Meteolle.</p>
 <p><b>Laukaisut</b>Raketin rata arvioidaan laukaisupaikasta ja radan kaltevuudesta, joten kellonaika voi heittää parikymmentä minuuttia. Mukaan otetaan ylilennot, jotka nousevat yli 10° korkeuteen, kun raketti on auringonvalossa ja taivas hämärä. Pelkkä ylilento ei takaa näytöstä: näyttävin on hetki, jolloin raketti päästää polttoainetta.</p>
+<p><b>Auringonpimennykset</b>Varjo ja kellonajat lasketaan selaimessa Kuun ja Auringon paikoista. Kestot vastaavat NASAn taulukkoa parin sekunnin tarkkuudella, mutta aivan reitin reunalla kesto riippuu kilometreistä. Oma sijainti on pyöristetty, joten tarkista reunan paikat erikseen.</p>
 <p><b>Lähteet</b><a href="https://www.rochesterastronomy.org/supernova.html">Latest Supernovae</a> (supernovat ja purkaukset), <a href="https://cobs.si/">COBS</a> ja <a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a> (komeetat), <a href="https://www.aavso.org/">AAVSO</a> (T CrB), <a href="https://thespacedevs.com/">Launch Library 2</a> (laukaisut), <a href="https://celestrak.org/">CelesTrak</a> (satelliittien radat), <a href="https://open-meteo.com/">Open-Meteo</a> (pilviennuste), <a href="https://alasky.cds.unistra.fr/hips-image-services/hips2fits">CDS hips2fits</a> (taivaskuvat, Digitized Sky Survey), <a href="https://github.com/matteason/live-cloud-maps">Live cloud maps</a> (pilvikuva, sisältää muokattua EUMETSAT-dataa / contains modified EUMETSAT data). Maapallon kuvat: NASA. Tähdet ja kuviot: d3-celestial.</p>
 </div></footer>
 
 <script src="astro.js"></script>
 <script src="lennot.js"></script>
+<script src="pimennys.js"></script>
+<script src="pimennykset.js"></script>
 <script src="textures.js"></script>
 <script src="sky.js"></script>
 <script src="musiikki.js"></script>
 <script src="kohde.js"></script>
 <script>
 (async () => {
-const DATA = await fetch("events.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
+const [DATA, LOKI] = await Promise.all(["events.json", "muutokset.json"].map(u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null)));
 if (!DATA?.events?.length) { document.getElementById("otsikko").textContent = "Ilmiölistaa ei saatu ladattua"; document.getElementById("tila").textContent = "Lataa sivu hetken päästä uudelleen. Jos avasit tiedoston suoraan levyltä, sivu tarvitsee palvelimen."; return; }
 const EVENTS = DATA.events;
+const PIMLAJI = { total: "Täydellinen", annular: "Rengasmainen", hybrid: "Vaihteleva", partial: "Osittainen" };
+EVENTS.push(...PIMENNYKSET.map(p => { const [y, m, d] = p.huippu.slice(0, 10).split("-").map(Number); return { ...p, k: "pim", n: `Auringonpimennys ${d}.${m}.${y}`, c: "", h: PIMLAJI[p.tyyppi] }; }));
 const $ = id => document.getElementById(id), R = Astro.R, HOUR = 36e5, STEP = 3e5, N = 288, DARK = -12;
 const CITIES = [["Helsinki",60.17,24.94],["Espoo",60.21,24.66],["Hämeenlinna",61.00,24.46],["Joensuu",62.60,29.76],["Jyväskylä",62.24,25.75],["Kajaani",64.23,27.73],["Kokkola",63.84,23.13],["Kouvola",60.87,26.70],["Kuopio",62.89,27.68],["Lahti",60.98,25.66],["Lappeenranta",61.06,28.19],["Maarianhamina",60.10,19.94],["Mikkeli",61.69,27.27],["Oulu",65.01,25.47],["Pori",61.49,21.80],["Rovaniemi",66.50,25.73],["Seinäjoki",62.79,22.84],["Tampere",61.50,23.76],["Turku",60.45,22.27],["Utsjoki",69.91,27.03],["Vaasa",63.10,21.62]];
 const OBS = [["Mauna Kea",19.83,-155.47],["Siding Spring",-31.27,149.07],["Xinglong",40.40,117.58],["Hanle",32.78,78.96],["Wise, Israel",30.60,34.76],["Sutherland",-32.38,20.81],["La Palma",28.76,-17.89],["Paranal",-24.63,-70.40],["Kitt Peak",31.96,-111.60]];
-const KINDS = [["all","Kaikki"],["sn","Supernovat"],["nova","Novat"],["kom","Komeetat"],["len","Lennot"],["met","Tähdenlennot"]];
+const KINDS = [["all","Kaikki"],["sn","Supernovat"],["nova","Novat"],["kom","Komeetat"],["len","Lennot"],["met","Tähdenlennot"],["pim","Pimennykset"]];
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const st = { sel: null, off: 0, kind: "all", sort: "best", place: ["Helsinki",60.17,24.94], gear: 17, raja: 25 };
 const D0 = 3.18, FOC = 2.747; let full = false, spin = false, figs = true, deco = true;
@@ -228,7 +251,7 @@ const dur = ms => { const m = Math.round(ms / 6e4); return Math.floor(m / 60) + 
 const utc = s => Date.parse(s + "T00:00:00Z"), ago = s => Math.max(0, Math.floor((t0 - utc(s)) / 864e5));
 
 // --- laskenta
-for (const e of EVENTS) if (e.k === "len") continue; else if (e.eph) e.tab = e.eph.map(r => ({ t: utc(r[0]), ra: r[1], dec: r[2] })); else e.p = { ra: Astro.hms(e.ra), dec: Astro.dms(e.de) };
+for (const e of EVENTS) if (e.k === "len" || e.k === "pim") continue; else if (e.eph) e.tab = e.eph.map(r => ({ t: utc(r[0]), ra: r[1], dec: r[2] })); else e.p = { ra: Astro.hms(e.ra), dec: Astro.dms(e.de) };
 const at = (e, t) => {
   if (!e.tab) return { ...e.p, mag: e.mag };
   return { ...Astro.valissa(e.tab, t), mag: e.mag };
@@ -249,7 +272,15 @@ const track = (e, la, lo, lim) => {
 };
 const whenD = t => { const d = Math.round((day0(t) - day0(t0)) / 864e5); return d < 2 ? when(t) : dm(t); };
 const RATA = new Map(), rata = e => { if (!RATA.has(e)) RATA.set(e, Lennot.rata(e)); return RATA.get(e); };
-const gone = e => e.k === "len" && e.t && t0 > Date.parse(e.t) + Lennot.SEURANTA;
+const gone = e => e.k === "len" ? e.t && t0 > Date.parse(e.t) + Lennot.SEURANTA : e.k === "pim" && Date.now() > ikkuna(e)[1];
+// Auringonpimennykset: koko laskenta tehdään valitulle paikalle sivulla itsellään
+const PAIKAT = new Map(), pimP = (e, la, lo) => { const k = e.id + la + "," + lo; if (!PAIKAT.has(k)) PAIKAT.set(k, Pimennys.paikalla(e, la, lo)); return PAIKAT.get(k); }, ikkuna = e => e.ikk ??= Pimennys.kesto(e), reitti = e => e.reitti ??= e.tyyppi === "partial" ? [] : Pimennys.rata(e);
+const dmy = t => dm(t) + new Date(t).getFullYear(), pros = p => p >= .99999 ? "100 %" : p < .01 ? "alle 1 %" : Math.min(99, Math.round(p * 100)) + " %", kesto = ms => { const s = Math.round(ms / 1e3); return (s >= 60 ? Math.floor(s / 60) + "\u00a0min\u00a0" : "") + s % 60 + "\u00a0s"; };
+const pimNyt = () => cur().k === "pim" ? cur() : null, KESKI = { total: "Täydellinen", annular: "Rengasmainen" };
+const judgePim = e => {
+  const [, la, lo] = st.place, r = pimP(e, la, lo), T = Date.parse(e.huippu); if (!r.nakyy) return { ok: false, v: r.osuu ? "Ei näy: Aurinko on silloin horisontin alapuolella" : "Ei näy: Kuun varjo ei osu tänne", win: [], when: T, pim: r };
+  return { ok: true, pim: r, now: t0 >= r.alku && t0 <= r.loppu, win: r.alku - Date.now() < 72 * HOUR ? [[r.alku, r.loppu]] : [], when: r.suurin.t, v: (r.keski ? KESKI[r.keski] + " klo " + hm(r.t2) + ", kestää " + kesto(r.t3 - r.t2) : "Osittainen klo " + hm(r.alku) + "–" + hm(r.loppu) + ", Auringosta peittyy " + pros(Math.min(r.suurin.peitto, .99))) };
+};
 const judgeLen = e => {
   const [, la, lo] = st.place, T = e.t ? Date.parse(e.t) : t0, no = v => ({ ok: false, v, lista: [], win: [], when: T });
   if (!e.gp && e.inc == null) return no("Näkyvyyttä ei voi arvioida: rataa ei ole kerrottu"); if (!e.gp && !e.tarkka) return no("Lähtöaika tarkentuu myöhemmin");
@@ -259,7 +290,7 @@ const judgeLen = e => {
   return { ...r, ok: true, now, win: r.lista.map(q => [q.a, q.b]), when: e.gp ? p.a : T, v: (e.gp ? (now ? "Näkyy nyt" : "Näkyy " + whenD(p.a) + " klo " + hm(p.a) + "–" + hm(p.b)) : "Voi näkyä " + whenD(best.a) + " noin klo " + hm(best.a) + "–" + hm(best.b)) + ", enintään " + Math.round((e.gp ? p : best).top.alt) + "° " + dir((e.gp ? p : best).top.az) + (e.gp && n > 1 ? ", yhteensä " + n + " ylilentoa" : "") };
 };
 const judge = e => {
-  if (e.k === "len") return judgeLen(e);
+  if (e.k === "len") return judgeLen(e); if (e.k === "pim") return judgePim(e);
   const [, la, lo] = st.place, r = track(e, la, lo, st.raja), mag = at(e, t0).mag; r.mag = mag; r.now = r.win.length > 0 && r.win[0][0] === t0;
   const span = r.win.map((w, i) => { const z = i === r.win.length - 1 ? r.end : w[1]; return w[0] === t0 ? "klo " + hm(z) + " asti" : when(w[0]) + " klo " + hm(w[0]) + "–" + hm(z); });
   const no = v => Object.assign(r, { ok: false, v });
@@ -295,8 +326,9 @@ if (gl) {
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); return o; };
   const prog = (v, f) => { const p = gl.createProgram(), u = {}; gl.attachShader(p, sh(gl.VERTEX_SHADER, "#version 300 es\n" + v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, "#version 300 es\nprecision highp float; out vec4 o;\n" + f)); gl.linkProgram(p); return { p, u: n => n in u ? u[n] : (u[n] = gl.getUniformLocation(p, n)) }; };
   U = prog(`void main(){vec2 p=vec2(gl_VertexID%2,gl_VertexID/2)*4.-1.;gl_Position=vec4(p,0,1);}`, `
-  uniform vec2 uRes; uniform float uH,uFo,uMin,uCl,uSky,uDa,uFi; uniform vec3 uE,uU,uW,uC,uS,uO,uM; uniform sampler2D tD,tN,tT,tC;
+  uniform vec2 uRes; uniform float uH,uFo,uMin,uCl,uSky,uDa,uFi,uPi; uniform vec3 uE,uU,uW,uC,uS,uO,uM,uSd; uniform sampler2D tD,tN,tT,tC;
   const vec3 G=vec3(.42,.93,.76);
+  float peitto(float a,float b,float d){ if(d>=a+b) return 0.; if(d<=b-a) return 1.; if(d<=a-b) return b*b/(a*a); float x=(d*d+a*a-b*b)/(2.*d), y=sqrt(max(0.,a*a-x*x)); return (a*a*acos(clamp(x/a,-1.,1.))+b*b*acos(clamp((d-x)/b,-1.,1.))-d*y)/(3.14159265*a*a); }
   void main(){
     vec2 q=(gl_FragCoord.xy-uRes)/uH; vec3 rd=normalize(q.x*uE+q.y*uU+uFo*uW);
     float b=dot(uC,rd), r=length(uC-b*rd), px=max(-b,.2)/(uH*uFo); vec3 side=normalize(uC-b*rd);
@@ -317,11 +349,14 @@ if (gl) {
     float city=max(n.r-.55*n.b,0.); c+=(1.-day)*(d*vec3(.055,.07,.12)+vec3(.006,.008,.018)+vec3(1.,.72,.42)*pow(city*2.6,1.3)*2.1);
     if(uCl>0.){ vec2 sh=vec2(dot(uS,ea),-dot(uS,no))*vec2(.0016,.0032); float k=smoothstep(.04,.95,texture(tC,uv).r)*uCl, w=smoothstep(.1,.75,texture(tC,uv+sh).r)*uCl;
       c*=1.-.45*w*day; vec3 cc=mix(vec3(1.,.62,.4),vec3(1.),smoothstep(.0,.3,s))*1.02*pow(max(s,0.),.7)+vec3(.010,.014,.024); c=mix(c,cc,k*mix(.42,.86,day)); }
-    c=mix(c,air*(.06+.9*day),pow(1.-z,3.2)*(.18+.6*lit)); c=pow(c,vec3(1./2.1));
+    float ob=0., re=0.; if(uPi>.5){ float kk=.9933056; vec3 O=vec3(P.xy,P.z*kk)/sqrt(P.x*P.x+P.y*P.y+kk*P.z*P.z), m=uM-O, su=uSd-O; float dm=length(m), ds=length(su), a=109.1223/ds, bb=.2725076/dm, sep=length(cross(m/dm,su/ds)), w=max(fwidth(sep),1e-7);
+      ob=peitto(a,bb,sep); re=(1.-smoothstep(.4,1.3,abs(a+bb-sep)/w))*step(0.,s); c*=1.-day*(1.-pow(max(1.-ob*.99,0.),1.7)); }
+    c=mix(c,air*(.06+.9*day*(1.-ob)),pow(1.-z,3.2)*(.18+.6*lit*(1.-ob))); c=pow(c,vec3(1./2.1));
     float sa=asin(clamp(s,-1.,1.))*57.29578, oa=asin(clamp(dot(P,uO),-1.,1.))*57.29578;
     float m1=(uDa-sa)/max(fwidth(sa),1e-4), m2=(oa-uMin)/max(fwidth(oa),1e-4), m=min(m1,m2), v=clamp(m+.5,0.,1.);
     c=mix(c,G,v*mix(.13+.15*smoothstep(uMin,75.,oa),.045,1.-uFi)); c=mix(c,vec3(.72,1.,.9),v*(1.-smoothstep(1.2,2.6,m))*.95*smoothstep(.03,.22,z));
     c=mix(c,vec3(1.),(1.-smoothstep(.5,1.4,abs(m2)))*(1.-v)*.42*smoothstep(.03,.22,z));
+    c=mix(c,vec3(1.),re*.5*smoothstep(.03,.22,z));
     if(uSky>.5){ float sb=dot(uC,uS), sr=length(uC-sb*uS), vis=sb>0.?1.:smoothstep(.997,1.004,sr); c+=vec3(1.,.86,.66)*(pow(max(dot(rd,uS),0.),300.)*.5+pow(max(dot(rd,uS),0.),30.)*.10)*vis; }
     float e=b<0.?clamp((1.-r)/px+.5,0.,1.):0.; o=vec4(mix(bg,c,e),mix(ba,1.,e));
   }`);
@@ -345,13 +380,13 @@ if (gl) {
   const cl = new Image(); cl.crossOrigin = "anonymous"; cl.onload = () => { put(3, tasaa(cl)); live = true; $("deco").textContent = "Pilvet"; note(); dirty = true; }; cl.src = "https://clouds.matteason.co.uk/images/2048x1024/clouds.jpg"; // toimii vain, kun sivu saa hakea ulkoa
   const dc = new Image(); dc.onload = () => { if (!live) put(3, dc); decoIn = true; dirty = true; }; dc.src = SKY.clouds;
 }
-const note = () => { $("cloudNote").hidden = !full || !deco || live; };
+const note = () => { $("cloudNote").hidden = !full || !deco || live || !!pimNyt(); };
 const time = () => (st.off ? t0 : Date.now()) + st.off * 6e4;
 const cur = () => EVENTS.find(e => e.id === st.sel) || EVENTS[0];
 const draw = () => {
   const w = ov.clientWidth, h = ov.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2), t = time(); if (!w || !h) return;
   const gs = Math.min(dpr, Math.sqrt(2.4e6 / (w * h))), size = (c, k) => { const a = Math.round(w * k), b = Math.round(h * k); if (c.width !== a || c.height !== b) { c.width = a; c.height = b; } }; size(cv, gs); size(ov, dpr);
-  const K = cam(), Q = frame(), H = Q.H, ear = (p, tt) => { const q = Astro.under(p, tt); return vec(q.lat, q.lon); }, S = ear(Astro.sun(t), t), M = ear(Astro.moon(t), t).map(v => v * 60.3), F = cur().k === "len", E = cur(), sat = F ? rata(E)(t) : null, pj = F ? null : at(E, t), pn = F ? null : Astro.precess(pj, t), ob = F ? sat || (E.pad ? { lat: E.pad[0], lon: E.pad[1] } : { lat: 0, lon: 0 }) : Astro.under(pn, t), O = vec(ob.lat, ob.lon), OJ = F ? null : ear(pj, t);
+  const K = cam(), Q = frame(), H = Q.H, ear = (p, tt) => { const q = Astro.under(p, tt); return vec(q.lat, q.lon); }, E = cur(), F = E.k === "len", PM = E.k === "pim" ? Pimennys.taivas(E, t) : null, S = PM ? PM.s.map(v => v / Math.hypot(...PM.s)) : ear(Astro.sun(t), t), M = PM ? PM.m : ear(Astro.moon(t), t).map(v => v * 60.3), sat = F ? rata(E)(t) : null, pj = F || PM ? null : at(E, t), pn = pj && Astro.precess(pj, t), ob = PM ? { lat: 0, lon: 0 } : F ? sat || (E.pad ? { lat: E.pad[0], lon: E.pad[1] } : { lat: 0, lon: 0 }) : Astro.under(pn, t), O = vec(ob.lat, ob.lon), OJ = pj && ear(pj, t);
   if (U && ready === 3) {
     const v3 = (p, o) => { for (const k in o) gl.uniform3fv(p.u(k), o[k]); }, f1 = (p, o) => { for (const k in o) gl.uniform1f(p.u(k), o[k]); };
     gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND);
@@ -359,7 +394,7 @@ const draw = () => {
     f1(SK, { uFo: FOC, uG: Astro.gmst(t), uPx: gs, uLn: 1 }); if (full && figs) { gl.bindBuffer(gl.ARRAY_BUFFER, SK.ln); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.LINES, 0, SKY.lines.length / 2); }
     f1(SK, { uLn: 0 }); gl.bindBuffer(gl.ARRAY_BUFFER, SK.st); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.POINTS, 0, SKY.stars.length / 4);
     gl.disableVertexAttribArray(0); gl.useProgram(U.p); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform2f(U.u("uRes"), Q.x * gs, (h - Q.y) * gs);
-    f1(U, { uH: H * gs, uFo: FOC, uMin: F ? (sat ? 90 - Lennot.nakoala(sat.h) : 91) : st.raja, uDa: F ? Lennot.HAMARA : DARK, uSky: 1, uFi: full ? 0 : .62, uCl: live && (!full || deco) ? .82 : full && deco && decoIn ? .85 : 0 }); v3(U, { uE: K.E, uU: K.U, uW: K.W, uC: K.C, uS: S, uO: O, uM: M }); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    f1(U, { uH: H * gs, uFo: FOC, uPi: +!!PM, uMin: PM ? 200 : F ? (sat ? 90 - Lennot.nakoala(sat.h) : 91) : st.raja, uDa: PM ? -999 : F ? Lennot.HAMARA : DARK, uSky: 1, uFi: full ? 0 : .62, uCl: PM && Math.abs(t - Date.now()) > 432e5 ? 0 : live && (!full || deco) ? .82 : full && deco && decoIn ? .85 : 0 }); v3(U, { uE: K.E, uU: K.U, uW: K.W, uC: K.C, uS: S, uO: O, uM: M, uSd: PM ? PM.s : S }); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   c2.setTransform(dpr, 0, 0, dpr, 0, 0); c2.clearRect(0, 0, w, h); c2.font = '500 14.5px "Familjen Grotesk",system-ui,sans-serif'; c2.textBaseline = "middle"; c2.lineCap = "round"; c2.lineJoin = "round";
   if (!gl) { c2.fillStyle = "#9fadb5"; c2.fillText("Selaimesi ei tue WebGL 2 -grafiikkaa, joten palloa ei voi piirtää.", 12, h / 2); return; }
@@ -373,11 +408,16 @@ const draw = () => {
   const sees = (P, lim) => dot(P, O) > Math.sin(lim * R) && dot(P, S) < Math.sin(DARK * R);
   const beam = (P, wide, col) => { let a = null; const far = full ? 9 : .9, n = 44; for (let i = 0; i <= n; i++) { const v = mix(mix(P, 1.002, O, far * (i / n) ** 2), 1, K.C, -1), b = behind(v) ? null : scr(v); if (a && b) { c2.globalAlpha = (1 - i / (n + 1)) ** 1.3; c2.strokeStyle = col; c2.lineWidth = wide; c2.beginPath(); c2.moveTo(...a); c2.lineTo(...b); c2.stroke(); } a = b; } c2.globalAlpha = 1; };
   const mark = (la, lo, name, kind) => {
-    const P = vec(la, lo), lim = kind === "own" ? st.raja : 25, on = F ? !!sat && Lennot.kulma(sat, la, lo).alt >= Lennot.ALARAJA && dot(P, S) < Math.sin(Lennot.HAMARA * R) : sees(P, lim);
-    if (!F) if (kind === "own" ? dot(P, O) > 0 : on && kind === "obs") beam(P, kind === "own" ? 3 : 1.4, on ? "#9be7d0" : "#9fadb5"); if (dot(P, K.C) < 1.04) return; const p = scr(mix(P, 1, K.C, -1)); if (!inside(p)) return;
-    c2.beginPath(); c2.arc(p[0], p[1], kind === "own" ? 6 : kind === "top" ? 3 : 4, 0, 7); c2.fillStyle = kind === "top" ? "#fff" : on ? "#9be7d0" : "#080a0d"; c2.fill(); c2.lineWidth = kind === "own" ? 2.5 : 1.5; c2.strokeStyle = "#fff"; c2.stroke(); label(p[0], p[1], name, 12);
+    const P = vec(la, lo), lim = kind === "own" ? st.raja : 25, pq = PM && Pimennys.tila(E, t, la, lo), on = PM ? pq.peitto > 0 && pq.alt > -.83 : F ? !!sat && Lennot.kulma(sat, la, lo).alt >= Lennot.ALARAJA && dot(P, S) < Math.sin(Lennot.HAMARA * R) : sees(P, lim);
+    if (!F && !PM) if (kind === "own" ? dot(P, O) > 0 : on && kind === "obs") beam(P, kind === "own" ? 3 : 1.4, on ? "#9be7d0" : "#9fadb5"); if (dot(P, K.C) < 1.04) return; const p = scr(mix(P, 1, K.C, -1)); if (!inside(p)) return;
+    c2.beginPath(); c2.arc(p[0], p[1], kind === "own" ? 6 : kind === "top" ? 3 : 4, 0, 7); c2.fillStyle = kind === "top" ? "#fff" : on ? "#9be7d0" : "#080a0d"; c2.fill(); c2.lineWidth = kind === "own" ? 2.5 : 1.5; c2.strokeStyle = "#fff"; c2.stroke(); label(p[0], p[1], on && PM && kind !== "top" ? name + " " + pros(pq.peitto) : name, 12);
   };
-  if (F) {
+  if (PM) {
+    const X = q => mix(vec(q.lat, q.lon), 1.0015, K.C, -1), c = Pimennys.syvin(E, t); let ed = null; c2.strokeStyle = "#9be7d0";
+    for (const q of reitti(E)) { const v = X(q), p = behind(v) || dot(vec(q.lat, q.lon), K.C) < 1.01 ? null : scr(v); if (ed && p) { c2.globalAlpha = q.t <= t ? .95 : .6; c2.lineWidth = q.t <= t ? 3 : 1.6; c2.beginPath(); c2.moveTo(...ed); c2.lineTo(...p); c2.stroke(); } ed = p; } c2.globalAlpha = 1;
+    const v = X(c), p = behind(v) || dot(vec(c.lat, c.lon), K.C) < 1.02 ? null : scr(v); if (inside(p) && t >= ikkuna(E)[0] && t <= ikkuna(E)[1]) { c2.beginPath(); c2.arc(p[0], p[1], 9, 0, 7); c2.lineWidth = 2; c2.strokeStyle = c.keski ? "#9be7d0" : "#fff"; c2.stroke(); }
+    mark(st.place[1], st.place[2], st.place[0], "own"); if (inside(p)) label(p[0], p[1], c.keski ? "Varjon keskikohta" : "Varjo syvimmillään", 15); for (const q of muualla(E).slice(0, full ? 14 : 8)) if (q.c[0] !== st.place[0]) mark(q.c[1], q.c[2], q.c[0], "obs");
+  } else if (F) {
     const f = rata(E), T = E.t && Date.parse(E.t), a = E.gp ? t - 3e5 : T, b = E.gp ? t + 95 * 6e4 : T + Lennot.SEURANTA, X = q => mix(vec(q.lat, q.lon), 1 + q.h / 6371, K.C, -1), W = plans[E.id].win; let prev = null;
     for (let i = 0; i <= 260; i++) { const tt = a + (b - a) * i / 260, q = f(tt), v = q && X(q), p = v && !behind(v) ? scr(v) : null, see = W.some(w => tt >= w[0] - 2e4 && tt <= w[1] + 2e4); if (prev && p) { c2.globalAlpha = see ? 1 : .55 * (1 - i / 360); c2.strokeStyle = see ? "#9be7d0" : "#fff"; c2.lineWidth = see ? 4 : 1.5; c2.beginPath(); c2.moveTo(...prev); c2.lineTo(...p); c2.stroke(); } prev = p; } c2.globalAlpha = 1;
     mark(st.place[1], st.place[2], st.place[0], "own"); if (E.pad) mark(E.pad[0], E.pad[1], sat ? E.c.split(",")[0] : E.c.split(",")[0] + ", lähtö " + whenD(T) + (E.tarkka ? " klo " + hm(T) : ""), "obs");
@@ -392,8 +432,9 @@ const turn = (lat, lon, d, tilt) => { goal = { lat: Math.max(-80, Math.min(80, l
 const zoomBy = k => { const d = 1 + ((goal?.d ?? view.d) - 1) / k; if (goal) goal.d = undefined; view.d = Math.max(full ? 1.12 : 1.25, Math.min(full ? 14 : D0, d)); dirty = true; };
 
 // --- näkymät
+let seuraava = null; // seuraava valitulla paikalla näkyvä pimennys pääsee myös Kaikki-listalle
 const listed = () => {
-  const a = EVENTS.filter(e => !gone(e) && (st.kind === "all" ? e.k !== "len" || plans[e.id].ok : e.k === st.kind)), P = plans, f = e => e.found ? utc(e.found) : 0, g = e => e.k === "len" ? -100 + (P[e.id].when - t0) / 1e9 : e.wait ? 98 : P[e.id].mag ?? 99;
+  const a = EVENTS.filter(e => !gone(e) && (st.kind === "all" ? e.k === "pim" ? e.id === seuraava : e.k !== "len" || plans[e.id].ok : e.k === st.kind)), P = plans, f = e => e.found ? utc(e.found) : 0, g = e => e.k === "len" ? -100 + (P[e.id].when - t0) / 1e9 : e.k === "pim" ? 100 + (P[e.id].when - t0) / 1e13 : e.wait ? 98 : P[e.id].mag ?? 99;
   const by = { best: (x, y) => P[y.id].ok - P[x.id].ok || g(x) - g(y), new: (x, y) => (y.k === "len") - (x.k === "len") || f(y) - f(x), mag: (x, y) => g(x) - g(y) };
   return a.sort(by[st.sort]);
 };
@@ -403,13 +444,13 @@ const sky = a => { // taivaan väri Auringon korkeudesta
 };
 const bar = w => w.map(q => { const a = Math.max(0, (q[0] - t0) / 864e3), b = Math.min(100, (q[1] - t0) / 864e3); return a < 100 ? `<s style="left:${a.toFixed(2)}%;width:${Math.max(0, b - a).toFixed(2)}%"></s>` : ""; }).join("");
 let showAll = false;
-const row = e => { const r = plans[e.id], T = e.t && Date.parse(e.t), right = e.k === "len" ? (T ? (e.tarkka ? hm(T) : dm(T)) : "") : r.mag == null ? "" : num(r.mag) + " mag", meta = [e.found || e.k === "len" ? e.h : e.k === "kom" ? "komeetta, " + e.c : e.c, e.k === "len" ? (T ? "lähtö " + whenD(T) : e.found ? "laukaistu " + dm(utc(e.found)) : "") : e.found ? ago(e.found) + " pv sitten" : e.wait ? "ei vielä purkautunut" : e.k === "met" ? "huippu " + e.peak : ""].filter(Boolean).join(" · ");
-  return `<li><button data-id="${e.id}" class="${r.ok ? "yes" : "no"}" aria-current="${e.id === st.sel}"><svg aria-hidden="true"><use href="#i-${e.k}"/></svg><b>${esc(e.n)}</b><b>${right}</b><i>${e.added && ago(e.added) < 2 ? "<em>uusi</em>" : ""}${esc(meta)}</i><span class="v">${r.v}</span>${r.ok ? `<u>${bar(r.win)}</u>` : ""}</button></li>`; };
+const row = e => { const r = plans[e.id], T = e.t && Date.parse(e.t), right = e.k === "len" ? (T ? (e.tarkka ? hm(T) : dm(T)) : "") : e.k === "pim" ? (r.ok ? pros(r.pim.suurin.peitto) : "") : r.mag == null ? "" : num(r.mag) + " mag", meta = e.k === "pim" ? e.h + " · " + e.alue : [e.found || e.k === "len" ? e.h : e.k === "kom" ? "komeetta, " + e.c : e.c, e.k === "len" ? (T ? "lähtö " + whenD(T) : e.found ? "laukaistu " + dm(utc(e.found)) : "") : e.found ? ago(e.found) + " pv sitten" : e.wait ? "ei vielä purkautunut" : e.k === "met" ? "huippu " + e.peak : ""].filter(Boolean).join(" · ");
+  return `<li><button data-id="${e.id}" class="${r.ok ? "yes" : "no"}" aria-current="${e.id === st.sel}"><svg aria-hidden="true"><use href="#i-${e.k}"/></svg><b>${esc(e.n)}</b><b>${right}</b><i>${e.added && ago(e.added) < 2 ? "<em>uusi</em>" : ""}${esc(meta)}</i><span class="v">${r.v}</span>${r.ok && r.win.length ? `<u>${bar(r.win)}</u>` : ""}</button></li>`; };
 const showList = () => {
   const a = listed(), yes = a.filter(e => plans[e.id].ok), no = a.filter(e => !plans[e.id].ok), open = showAll || !yes.length || no.some(e => e.id === st.sel);
   $("list").innerHTML = yes.map(row).join("") + (yes.length && no.length ? `<li class="more"><button id="more" aria-expanded="${open}">${open ? "Piilota" : "Näytä"} ${no.length} ilmiötä, jotka eivät näy sinulta</button></li>` : "") + (open ? no.map(row).join("") : "");
-  $("kohde3d").innerHTML = [[1, "Näkyy sinulta"], [0, "Ei näy sinulta"]].map(g => `<optgroup label="${g[1]}">${EVENTS.filter(e => !gone(e) && +plans[e.id].ok === g[0]).map(e => `<option value="${e.id}">${esc(e.n)}</option>`).join("")}</optgroup>`).join(""); $("kohde3d").value = st.sel;
-  const n = EVENTS.filter(e => !gone(e) && plans[e.id].ok && (e.k !== "len" || plans[e.id].win[0][0] < t0 + 24 * HOUR)).length, nn = EVENTS.filter(e => !gone(e) && plans[e.id].ok && plans[e.id].now).length;
+  $("kohde3d").innerHTML = [[1, "Näkyy sinulta"], [0, "Ei näy sinulta"], [2, "Auringonpimennykset"]].map(g => `<optgroup label="${g[1]}">${EVENTS.filter(e => !gone(e) && (e.k === "pim" ? 2 : +plans[e.id].ok) === g[0]).map(e => `<option value="${e.id}">${esc(e.n)}</option>`).join("")}</optgroup>`).join(""); $("kohde3d").value = st.sel;
+  const n = EVENTS.filter(e => !gone(e) && plans[e.id].ok && (e.k !== "len" && e.k !== "pim" || plans[e.id].win[0]?.[0] < t0 + 24 * HOUR)).length, nn = EVENTS.filter(e => !gone(e) && plans[e.id].ok && plans[e.id].now).length;
   $("otsikko").textContent = n ? `${n} ${n === 1 ? "ilmiö" : "ilmiötä"} näkyy sinulta vuorokauden sisällä` + (nn ? (n === nn ? ", myös juuri nyt" : `, ${nn} juuri nyt`) : "") : "Mikään listan ilmiöistä ei näy sinulta vuorokauden sisällä";
 };
 const showLen = () => {
@@ -421,8 +462,33 @@ const showLen = () => {
   $("chartOts").textContent = r.ok ? (sat ? "Näkyvät ylilennot kahden vuorokauden aikana. Napauta, niin pallo siirtyy siihen hetkeen." : "Arvio ylilennosta, jos lähtö tapahtuu ajallaan. Napauta, niin pallo siirtyy siihen hetkeen.") : "Ei näkyviä ylilentoja valitulta paikalta.";
   $("passes").innerHTML = r.lista.slice(0, 8).map(p => `<button data-t="${p.top.t}" style="--a:${Math.round(p.top.alt / .9)}%"><b>${whenD(p.a)} klo ${hm(p.a)}–${hm(p.b)}</b><b>${Math.round(p.top.alt)}°</b><span>${dir(p.az).replace(/ssa$/, "sta").replace(/ssä$/, "stä")}, korkeimmillaan ${dir(p.top.az)}</span><i></i></button>`).join("");
 };
+// Aurinko ja Kuu sellaisina kuin ne näkyvät valitulta paikalta
+let kid = 0; const kiekko = (q, koko) => {
+  const k = 30 / q.a, x = (q.oik * k).toFixed(2), y = (-q.ylos * k).toFixed(2), m = (q.b * k).toFixed(2), i = "k" + ++kid, alla = q.alt < -.83, taysi = q.peitto >= .99999;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100"${koko ? ` width="${koko}" height="${koko}"` : ' aria-hidden="true"'}><defs><radialGradient id="${i}a"><stop offset=".55" stop-color="#fff2cf"/><stop offset=".86" stop-color="#ffc96b"/><stop offset="1" stop-color="#f59a35"/></radialGradient><radialGradient id="${i}b"><stop offset=".6" stop-color="#eef6ff" stop-opacity=".95"/><stop offset=".72" stop-color="#cfe0f2" stop-opacity=".35"/><stop offset="1" stop-color="#cfe0f2" stop-opacity="0"/></radialGradient><radialGradient id="${i}d"><stop offset=".55" stop-color="#ffb14d" stop-opacity=".34"/><stop offset="1" stop-color="#ffb14d" stop-opacity="0"/></radialGradient><clipPath id="${i}c"><circle r="30"/></clipPath></defs>${koko ? '<path fill="#070b10" d="M-50-50h100v100h-100z"/>' : ""}<g${alla ? ' opacity=".22"' : ""}>${taysi ? `<circle r="49" fill="url(#${i}b)"/><circle cx="${x}" cy="${y}" r="${m}" fill="#05070a"/>` : `<circle r="48" fill="url(#${i}d)" opacity="${(1 - q.peitto * .7).toFixed(2)}"/><circle r="30" fill="url(#${i}a)"/><g clip-path="url(#${i}c)"><circle cx="${x}" cy="${y}" r="${m}" fill="#0a0e13"/></g>`}</g></svg>`;
+};
+const MUUALLA = [["Helsinki",60.17,24.94],["Oulu",65.01,25.47],["Utsjoki",69.91,27.03],["Tukholma",59.33,18.07],["Reykjavik",64.15,-21.94],["Lontoo",51.51,-.13],["Málaga",36.72,-4.42],["Rooma",41.9,12.5],["Ateena",37.98,23.73],["Istanbul",41.01,28.98],["Teneriffa",28.29,-16.63],["Luxor",25.7,32.64],["Dubai",25.2,55.27],["Nairobi",-1.29,36.82],["Kapkaupunki",-33.93,18.42],["Accra",5.6,-.19],["Delhi",28.61,77.21],["Bangkok",13.76,100.5],["Singapore",1.35,103.82],["Peking",39.9,116.4],["Tokio",35.68,139.69],["Sapporo",43.06,141.35],["Perth",-31.95,115.86],["Sydney",-33.87,151.21],["Auckland",-36.85,174.76],["Honolulu",21.31,-157.86],["Anchorage",61.22,-149.9],["Los Angeles",34.05,-118.24],["Mexico City",19.43,-99.13],["New York",40.71,-74.01],["Quito",-.18,-78.47],["Lima",-12.05,-77.04],["Santiago",-33.45,-70.67],["Buenos Aires",-34.6,-58.38],["Rio de Janeiro",-22.91,-43.17],["Etelämanner, McMurdo",-77.85,166.67]];
+const muualla = e => e.muualla ??= MUUALLA.map(c => ({ c, r: pimP(e, c[1], c[2]) })).filter(q => q.r.nakyy).sort((a, b) => b.r.suurin.peitto - a.r.suurin.peitto || (b.r.t3 - b.r.t2) - (a.r.t3 - a.r.t2));
+const aste = (la, lo) => num(Math.abs(la)) + "° " + (la < 0 ? "eteläistä" : "pohjoista") + " leveyttä, " + num(Math.abs(lo)) + "° " + (lo < 0 ? "läntistä" : "itäistä") + " pituutta";
+let pimPiir = ""; const showPim = () => {
+  const e = cur(), P = plans[e.id], r = P.pim, [, la, lo] = st.place, t = time(), T = Date.parse(e.huippu), q = Pimennys.tila(e, t, la, lo), z = r.suurin;
+  for (const i of ["verdict", "v3d"]) { $(i).textContent = P.v; $(i).className = P.ok ? "yes" : ""; } $("nimi").textContent = e.n; $("kohde3d").value = e.id; $("infoOts").textContent = e.h + " auringonpimennys"; pilviRivi(P);
+  $("kuvaus").textContent = { total: "Kuu peittää Auringon kokonaan kapealla reitillä, joka on pallolla vihreänä viivana. Siellä päivä pimenee hetkeksi ja Auringon korona tulee näkyviin.", annular: "Kuu on tavallista kauempana eikä peitä Aurinkoa kokonaan. Vihreän viivan kohdalla Kuun ympärille jää kirkas rengas.", hybrid: "Vihreän viivan päissä Kuun ympärille jää kirkas rengas, ja viivan keskiosassa Aurinko peittyy kokonaan.", partial: "Kuun täysvarjo menee Maan ohi, joten pimennys on kaikkialla osittainen." }[e.tyyppi] + (e.tyyppi === "partial" ? "" : " Viivan ulkopuolella, tummalla alueella, pimennys on osittainen.");
+  $("varo").textContent = "Katso Aurinkoa vain pimennyslaseilla (ISO 12312-2). Kameraan, kiikariin ja kaukoputkeen tarvitaan aurinkosuodin putken etupäähän." + (["total", "hybrid"].includes(e.tyyppi) ? " Ilman suojaa saa katsoa vain silloin, kun Aurinko on peittynyt kokonaan." : " Suojaa tarvitaan koko pimennyksen ajan.");
+  const max = e.lat === null ? null : pimP(e, e.lat, e.lon), f = [[{ total: "Täydellisenä", annular: "Renkaana" }[e.tyyppi] ?? (e.tyyppi === "hybrid" ? "Varjon reitti" : "Näkyy"), e.alue], ["Syvin hetki maapallolla", dmy(T) + " klo " + hm(T) + (max?.t2 ? ", " + (max.keski === "total" ? "täysi vaihe " : "rengas ") + kesto(max.t3 - max.t2) : "")]];
+  if (e.lat !== null) f.push(["Syvin kohta", aste(e.lat, e.lon)]);
+  if (P.ok) f.push(["Alkaa täällä", "klo " + hm(r.alku) + (r.alku - r.t1 > 6e4 ? ", kun Aurinko nousee" : "")], ...(r.keski ? [[KESKI[r.keski] + " vaihe", "klo " + hm(r.t2) + "–" + hm(r.t3) + ", " + kesto(r.t3 - r.t2)]] : []), ["Syvin hetki täällä", "klo " + hm(z.t) + ", peittyy " + pros(z.peitto) + (z.alt < 1 ? ", Aurinko horisontissa " : ", Aurinko " + Math.round(z.alt) + "° korkealla ") + dir(z.az)], ["Päättyy täällä", "klo " + hm(r.loppu) + (r.t4 - r.loppu > 6e4 ? ", kun Aurinko laskee" : "")], ["Klo " + hm(t), q.alt < -.83 ? "Aurinko on horisontin alapuolella" : q.peitto > 0 ? "peitossa " + pros(q.peitto) : "Aurinko on kokonaan näkyvissä"]);
+  $("facts").innerHTML = f.map(q => `<dt>${q[0]}</dt><dd>${esc(q[1])}</dd>`).join("") + (P.win.length ? `<dt>Pilvet</dt><dd>${cloudText(P)}</dd>` : ""); kuvake();
+  const avain = e.id + la + "," + lo; if (pimPiir !== avain) { pimPiir = avain;
+    $("chartOts").textContent = P.ok ? st.place[0] + ": tältä Aurinko näyttää suotimen läpi. Napauta kuvaa, niin pallo siirtyy siihen hetkeen." : "Valitulta paikalta tämä pimennys ei näy.";
+    let k = []; if (P.ok) { const reuna = z.t - r.alku < 3 * 6e4 || r.loppu - z.t < 3 * 6e4; for (let i = 0; i < 7; i++) k.push(reuna ? r.alku + (r.loppu - r.alku) * i / 6 : i < 3 ? r.alku + (z.t - r.alku) * i / 3 : i === 3 ? z.t : z.t + (r.loppu - z.t) * (i - 3) / 3); }
+    $("kiekot").innerHTML = k.map(x => { const q = Pimennys.tila(e, x, la, lo); return `<button data-t="${Math.round(x)}" title="Siirry tähän hetkeen">${kiekko(q)}<b>${hm(x)}</b><span>${q.peitto > 0 ? pros(q.peitto) : "0 %"}</span></button>`; }).join("");
+    const m = muualla(e).filter(q => q.c[0] !== st.place[0]), koti = m.filter(q => q.c[0] === "Helsinki" || q.c[0] === "Utsjoki"), L = [...new Set([...m.slice(0, 7 - koti.length), ...koti])]; $("muualla").textContent = L.length ? "Muualla maailmassa" : "Näkyy vain syrjäisillä alueilla";
+    $("passes").innerHTML = L.map(({ c, r }) => `<button data-t="${r.suurin.t}" data-p="${c[1]},${c[2]}" style="--a:${(r.suurin.peitto * 100).toFixed(1)}%"><b>${c[0]}</b><b>${pros(r.suurin.peitto)}</b><span>${r.keski ? KESKI[r.keski].toLowerCase() + " klo " + hm(r.t2) + ", kestää " + kesto(r.t3 - r.t2) : "syvimmillään klo " + hm(r.suurin.t)}</span><i></i></button>`).join(""); }
+  let lahin = null; for (const b of $("kiekot").children) { b.removeAttribute("aria-current"); if (!lahin || Math.abs(b.dataset.t - t) < Math.abs(lahin.dataset.t - t)) lahin = b; } if (lahin && Math.abs(lahin.dataset.t - t) < 9e4) lahin.setAttribute("aria-current", true);
+};
 const showInfo = () => {
-  const len = cur().k === "len"; $("passes").hidden = !len; $("chart").style.display = len ? "none" : ""; $("ketju").hidden = len; if (len) return showLen(); $("chartOts").textContent = "Korkeus taivaalla seuraavan vuorokauden aikana valitulta paikalta";
+  const len = cur().k === "len", pim = cur().k === "pim"; $("passes").hidden = !len && !pim; $("chart").style.display = len || pim ? "none" : ""; $("ketju").hidden = len || pim; $("kiekot").hidden = $("muualla").hidden = $("varo").hidden = !pim; if (!pim) pimPiir = ""; if (len) return showLen(); if (pim) return showPim(); $("chartOts").textContent = "Korkeus taivaalla seuraavan vuorokauden aikana valitulta paikalta";
   const e = cur(), r = plans[e.id], t = time(), [, la, lo] = st.place, p = at(e, t), a = Astro.altaz(Astro.precess(p, t), t, la, lo), b = r.best, bt = b ? b.t : t, mo = Astro.moon(bt), ma = Astro.altaz(mo, bt, la, lo), lit = Math.round(Astro.lit(bt) * 100);
   $("nimi").textContent = e.n; $("infoOts").textContent = e.k === "met" ? "Parvi taivaalla" : e.k === "kom" ? "Komeetta taivaalla" : "Näin löydät sen"; $("verdict").textContent = r.v; $("verdict").className = r.ok ? "yes" : ""; $("kuvaus").textContent = e.d;
   const f = [...(e.found && e.h !== "ei emogalaksia" ? [["Galaksi", e.h]] : []), ["Tähdistö", e.c], ["Ajankohta", e.k === "met" ? "huippu " + e.peak : e.k === "kom" ? "viimeksi havaittu " + dm(utc(e.seen)) : age(e)]];
@@ -442,7 +508,7 @@ const cloudText = r => {
   const v = pilvia(r); return v !== null ? "keskimäärin " + v + " % näkyvyyden aikana, " + link : "katso " + link;
 };
 const showChart = () => {
-  if (cur().k === "len") return;
+  if (cur().k === "len" || cur().k === "pim") return;
   const s = $("chart"), w = s.clientWidth, h = s.clientHeight || 340, r = plans[cur().id], [, la, lo] = st.place, B = 30, L = 0, x = i => L + (w - L) * i / N, y = a => 14 + (h - 14 - B) * (1 - a / 90); if (!w) return;
   const path = a => { let d = "", up = false; a.forEach((v, i) => { if (v >= 0) { d += (up ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); up = true; } else up = false; }); return d; };
   let g = `<defs><linearGradient id="taivas" gradientUnits="userSpaceOnUse" x1="0" x2="${w}">${r.sun.filter((_, i) => i % 6 === 0).map((a, i) => `<stop offset="${(i * 6 / N * 100).toFixed(1)}%" stop-color="${sky(a)}"/>`).join("")}</linearGradient><linearGradient id="maa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#05070a" stop-opacity="0"/><stop offset="1" stop-color="#05070a" stop-opacity=".55"/></linearGradient><linearGradient id="hehku" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9be7d0" stop-opacity=".42"/><stop offset="1" stop-color="#9be7d0" stop-opacity="0"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#taivas)"/><rect y="${h * .45}" width="${w}" height="${h * .55}" fill="url(#maa)"/>`;
@@ -459,7 +525,7 @@ const showChart = () => {
 };
 const cursor = () => { const c = $("cursor"), w = $("chart").clientWidth, o = Math.min(1440, st.off), q = w * o / 1440, h = $("chart").clientHeight || 340, a = plans[st.sel]?.alt?.[Math.round(o / 5)] ?? -1, z = $("piste"); if (c) { c.setAttribute("x1", q + 1); c.setAttribute("x2", q + 1); z.setAttribute("cx", q + 1); z.setAttribute("cy", 14 + (h - 44) * (1 - a / 90)); z.style.display = a >= 0 ? "" : "none"; } $("chain").style.setProperty("--cur", `calc(${(o / 14.4).toFixed(2)}% - ${st.off > 1430 ? 2 : 0}px)`); };
 const showChain = () => {
-  if (cur().k === "len") return;
+  if (cur().k === "len" || cur().k === "pim") return;
   const e = cur(), rows = [[...st.place, "own"], ...OBS].map(o => { const own = o[3] === "own", tr = track(e, o[1], o[2], own ? st.raja : 25), win = tr.win; return { o, own, win: tr.win, sun: tr.sun, sum: win.reduce((a, w) => a + w[1] - w[0], 0) }; });
   let cover = 0, gap = null, i0 = null; for (let i = 0; i < N; i++) { const t = t0 + i * STEP + 1, on = rows.some(r => !r.own && r.win.some(w => t >= w[0] && t < w[1])); if (on) cover++; }
   $("ketjuOts").textContent = cover ? `Observatoriot voivat seurata kohdetta ${dur(cover * STEP)} vuorokaudesta` : "Yksikään näistä observatorioista ei näe kohdetta vuorokauden aikana";
@@ -467,17 +533,23 @@ const showChain = () => {
   $("chain").onclick = ev => { const q = ev.target.closest("button"); if (q) { const o = rows[q.dataset.i].o; turn(o[1], o[2]); (WIDE.matches ? $("hero") : $("stage")).scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); } };
   $("ticks").innerHTML = [0, 6, 12, 18, 24].map(h => `<span>${hm(t0 + h * HOUR)}</span>`).join(""); cursor();
 };
-const showClock = () => { const t = time(); $("clock").textContent = (st.off ? dm(t) + " klo " : "Nyt klo ") + hm(t) + "."; };
-const pickOne = (id, scroll) => { st.sel = id; showList(); showInfo(); showChart(); showChain(); coordButton(); K.virkista(); dirty = true; if (scroll && !WIDE.matches) $("stage").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); };
-const compute = () => { t0 = st.off || playing ? t0 : Date.now(); plans = {}; for (const e of EVENTS) plans[e.id] = judge(e); if (!st.sel) { const q = listed(); st.sel = (q.find(e => e.id === "tcrb" && !e.wait && plans[e.id].ok) || q.find(e => e.k === "sn" && plans[e.id].ok) || q[0]).id; } pickOne(st.sel); showClock(); };
-const setOff = v => { st.off = v; $("slide").value = v; showClock(); showInfo(); cursor(); dirty = true; };
+const showClock = () => { const t = time(); $("clock").textContent = (st.off ? (pimNyt() ? dmy(t) : dm(t)) + " klo " : "Nyt klo ") + hm(t) + "."; };
+// Pimennyksen aikana liukusäädin kattaa koko pimennyksen, muuten seuraavan vuorokauden
+const liuku = () => { const e = pimNyt(), s = $("slide"), q = e && ikkuna(e); s.max = q ? Math.round((q[1] - q[0]) / 6e4) : 1440; s.step = q ? 1 : 5; s.value = q ? (time() - q[0]) / 6e4 : st.off; s.setAttribute("aria-label", q ? "Aika pimennyksen aikana" : "Aika seuraavan vuorokauden aikana"); $("nyt").textContent = q ? "Syvin hetki" : "Nyt"; $("where").textContent = q ? "Missä varjo on" : "Missä kohde näkyy"; $("selite").textContent = !q ? "Vihertävällä alueella kohde näkyy." : "Tumma alue on Kuun varjo" + (e.tyyppi === "partial" ? "." : " ja vihreä viiva sen keskikohdan reitti."); $("deco").hidden = !!e; for (const [v, a, b] of [["kohti", "Kohti kohdetta", "Kohti Aurinkoa"], ["sielta", "Kohteesta katsoen", "Auringosta katsoen"]]) document.querySelector(`#views3 [data-v=${v}]`).textContent = e ? b : a; note(); };
+const pimHetki = e => { const [a, b] = ikkuna(e), n = Date.now(), r = plans[e.id].pim; return n > a && n < b ? 0 : ((r.nakyy ? r.suurin.t : Date.parse(e.huippu)) - t0) / 6e4; };
+const pimKaanna = e => { const c = Pimennys.syvin(e, time()), r = plans[e.id].pim; if (!r.nakyy) return turn(c.lat, c.lon); const v = mix(vec(c.lat, c.lon), 1, vec(st.place[1], st.place[2]), 1.2); turn(Math.atan2(v[2], Math.hypot(v[0], v[1])) / R - 6, Math.atan2(v[1], v[0]) / R); };
+const laske = () => { plans = {}; for (const e of EVENTS) plans[e.id] = judge(e); seuraava = EVENTS.find(e => e.k === "pim" && !gone(e) && plans[e.id].ok)?.id ?? null; };
+let pimTila = null; const vaihda = id => { const e = EVENTS.find(q => q.id === id), p = e?.k === "pim"; if (p ? pimTila === id : !pimTila) return false; stop(); if (p) { st.off = pimHetki(e); } else { st.off = 0; t0 = Date.now(); laske(); } pimTila = p ? id : null; return true; };
+const pickOne = (id, scroll) => { const uusi = vaihda(id); st.sel = id; if (uusi) { showClock(); if (pimTila) pimKaanna(cur()); else turn(st.place[1] - 12, st.place[2]); } liuku(); showList(); showInfo(); showChart(); showChain(); coordButton(); K.virkista(); dirty = true; if (scroll && !WIDE.matches) $("stage").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); };
+const compute = () => { t0 = st.off || playing ? t0 : Date.now(); laske(); if (!st.sel) { const q = listed(); st.sel = (q.find(e => e.id === "tcrb" && !e.wait && plans[e.id].ok) || q.find(e => e.k === "sn" && plans[e.id].ok) || q[0]).id; } pickOne(st.sel); showClock(); };
+const setOff = v => { st.off = v; liuku(); showClock(); showInfo(); cursor(); dirty = true; };
 const fillPlaces = () => { const own = !CITIES.some(c => c[0] === st.place[0]); $("paikka").innerHTML = (own ? [st.place] : []).concat(CITIES).map(c => `<option>${esc(c[0])}</option>`).join(""); $("paikka").value = st.place[0]; };
-const setPlace = p => { st.place = p; save(); fillPlaces(); clouds = null; compute(); turn(p[1] - 12, p[2]); getClouds(); };
+const setPlace = p => { st.place = p; save(); fillPlaces(); clouds = null; compute(); if (pimNyt()) { if (plans[st.sel].ok) setOff(pimHetki(cur())); pimKaanna(cur()); } else turn(p[1] - 12, p[2]); getClouds(); };
 const liveLaunches = async () => { // lähtöajat siirtyvät usein, joten ne tarkistetaan sivua avattaessa (enintään kerran tunnissa)
   if (!DATA.auto) return; try {
     let c = null; try { c = JSON.parse(localStorage.getItem("kohdemaapallo-lennot")); } catch (e) {}
     if (!c || Date.now() - c.at > 36e5) { const j = await (await fetch("https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=30&mode=normal&format=json")).json(); if (!Array.isArray(j.results)) return; c = { at: Date.now(), e: Lennot.tulkitse(j, Date.now(), DATA.ryhmat) }; try { localStorage.setItem("kohdemaapallo-lennot", JSON.stringify(c)); } catch (e) {} }
-    if (!c.e.length) return; for (let i = EVENTS.length; i--;) if (EVENTS[i].k === "len" && !EVENTS[i].gp) EVENTS.splice(i, 1); EVENTS.push(...c.e); if (!EVENTS.some(e => e.id === st.sel)) st.sel = null; if (!st.off) compute();
+    if (!c.e.length) return; for (let i = EVENTS.length; i--;) if (EVENTS[i].k === "len" && !EVENTS[i].gp) EVENTS.splice(i, 1); EVENTS.push(...c.e); if (!EVENTS.some(e => e.id === st.sel)) st.sel = null; if (!st.off) compute(); else for (const e of EVENTS) plans[e.id] ??= judge(e);
   } catch (e) {}
 };
 const getClouds = async () => { // onnistuu vain, kun sivu saa hakea ulkoa (esim. omalla palvelimella)
@@ -488,19 +560,20 @@ const getClouds = async () => { // onnistuu vain, kun sivu saa hakea ulkoa (esim
 $("chips").innerHTML = KINDS.map(k => `<button data-k="${k[0]}" aria-pressed="${k[0] === st.kind}">${k[1]}</button>`).join("");
 $("chips").onclick = ev => { const b = ev.target.closest("button"); if (!b) return; st.kind = b.dataset.k; chips(); showList(); };
 const chips = () => { for (const q of $("chips").children) q.setAttribute("aria-pressed", q.dataset.k === st.kind); };
-$("passes").onclick = ev => { const b = ev.target.closest("button"); if (!b) return; stop(); const t = +b.dataset.t; setOff((t - t0) / 6e4); turn(st.place[1] - 8, st.place[2]); if (!full) (WIDE.matches ? $("hero") : $("stage")).scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); };
+$("passes").onclick = ev => { const b = ev.target.closest("button"); if (!b) return; stop(); const t = +b.dataset.t, p = b.dataset.p?.split(",").map(Number); setOff((t - t0) / 6e4); if (p) turn(p[0] - 6, p[1]); else turn(st.place[1] - 8, st.place[2]); if (!full) (WIDE.matches ? $("hero") : $("stage")).scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); };
+$("kiekot").onclick = ev => { const b = ev.target.closest("button"); if (b) { stop(); setOff((+b.dataset.t - t0) / 6e4); pimKaanna(cur()); } };
 $("sort").onchange = ev => { st.sort = ev.target.value; showList(); };
 $("list").onclick = ev => { const b = ev.target.closest("button"); if (b?.id === "more") { const y = $("list").scrollTop; showAll = b.getAttribute("aria-expanded") !== "true"; if (!showAll && !plans[st.sel].ok) { const q = listed().find(e => plans[e.id].ok); if (q) pickOne(q.id); } showList(); $("list").scrollTop = y; return; } if (b) { const y = $("list").scrollTop; pickOne(b.dataset.id, true); $("list").scrollTop = y; $("list").querySelector("[aria-current=true]")?.focus({ preventScroll: true }); } };
 $("paikka").onchange = ev => { const c = CITIES.find(q => q[0] === ev.target.value); if (c) setPlace(c); };
 $("kalusto").onchange = ev => { st.gear = +ev.target.value; save(); compute(); };
 $("raja").oninput = ev => { st.raja = +ev.target.value; $("rajaTxt").textContent = st.raja + "°"; save(); compute(); };
-$("slide").oninput = ev => { stop(); setOff(+ev.target.value); };
+$("slide").oninput = ev => { stop(); const e = pimNyt(); setOff(e ? (ikkuna(e)[0] - t0) / 6e4 + +ev.target.value : +ev.target.value); };
 const stop = () => { playing = false; $("play").setAttribute("aria-pressed", false); $("play").textContent = "Toista"; };
 $("play").onclick = () => { if (playing) return stop(); playing = true; $("play").setAttribute("aria-pressed", true); $("play").textContent = "Pysäytä"; };
-$("nyt").onclick = () => { stop(); setOff(0); compute(); };
+$("nyt").onclick = () => { stop(); const e = pimNyt(); if (e) { const r = plans[e.id].pim; setOff(((r.nakyy ? r.suurin.t : Date.parse(e.huippu)) - t0) / 6e4); return pimKaanna(e); } setOff(0); compute(); };
 $("home").onclick = () => turn(st.place[1] - 12, st.place[2]);
 $("where").onclick = () => {
-  if (cur().k === "len") { const p = spot(time()); return turn(p.lat, p.lon); }
+  if (cur().k === "len") { const p = spot(time()); return turn(p.lat, p.lon); } if (pimNyt()) { const p = Pimennys.syvin(cur(), time()); return turn(p.lat, p.lon); }
   const t = time(), s = Astro.under(Astro.sun(t), t), o = Astro.under(Astro.precess(at(cur(), t), t), t), S = vec(s.lat, s.lon), O = vec(o.lat, o.lon), q = [0, 0, 0]; let n = 0;
   for (let la = -86; la < 90; la += 4) for (let lo = -180; lo < 180; lo += 4) { const P = vec(la, lo); if (dot(P, O) > Math.sin(st.raja * R) && dot(P, S) < Math.sin(DARK * R)) { const c = Math.cos(la * R); n++; for (let i = 0; i < 3; i++) q[i] += P[i] * c; } }
   if (n) turn(Math.atan2(q[2], Math.hypot(q[0], q[1])) / R, Math.atan2(q[1], q[0]) / R); else turn(o.lat, o.lon);
@@ -511,15 +584,17 @@ $("pick").onclick = () => { const on = $("pick").getAttribute("aria-pressed") !=
 const ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>';
 // Pieni taivaskuva nimen vieressä: vihje siitä, mitä kohdenäkymässä on
 const kuvake = () => {
-  const e = cur(), b = $("kuva"), i = b.firstElementChild, oma = DATA.kuvat?.[e.id]; if (e.k === "len" || e.k === "met" || !(oma || DATA.auto)) { b.hidden = true; return; }
+  const e = cur(), b = $("kuva"), i = b.firstElementChild, oma = DATA.kuvat?.[e.id]; b.classList.toggle("pim", e.k === "pim"); b.title = e.k === "pim" ? "Katso pimennyksen vaiheet" : "Avaa kohdenäkymä"; b.setAttribute("aria-label", e.k === "pim" ? "Aurinko valitulta paikalta tällä hetkellä. Katso pimennyksen vaiheet" : "Avaa kohdenäkymä: taivaskuva, tähtikartta ja kuvakenttä");
+  if (e.k === "pim") { b.hidden = !plans[e.id].ok; if (b.hidden) return; i.onload = i.onerror = null; i.className = "on"; delete b.dataset.u; i.src = "data:image/svg+xml," + encodeURIComponent(kiekko(Pimennys.tila(e, time(), st.place[1], st.place[2]), 320)); return; }
+  if (e.k === "len" || e.k === "met" || !(oma || DATA.auto)) { b.hidden = true; return; }
   const p = at(e, time()), n = e.tab ? 1 : 5, u = oma ? oma[0][1] : `https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&ra=${p.ra.toFixed(n)}&dec=${p.dec.toFixed(n)}&fov=${e.tab ? 1 : .3}&width=320&height=320&projection=STG&format=jpg`;
   b.hidden = false; if (b.dataset.u === u) return; b.dataset.u = u; i.className = ""; i.onload = () => { i.className = "on"; }; i.onerror = () => { b.hidden = true; delete b.dataset.u; }; i.src = u;
 };
-$("kuva").onclick = () => K.avaa();
-const coordButton = () => { kuvake();  const b = $("koord"), e = cur(), no = e.k === "len" || e.k === "met"; b.hidden = no; $("openK").hidden = e.k === "len"; if (!no && !b.dataset.v) b.innerHTML = "<span>" + K.koord().join(" ") + "</span>" + ICON; };
-const K = Kohdenakyma({ $, esc, num, calm, cur, at, time, hm, dm, dir, when, sky, setOff: v => { stop(); setOff(v); }, off: () => st.off, plans: () => plans, place: () => st.place, raja: () => st.raja, DATA, valitse: id => pickOne(id), valikko: () => [...$("kohde3d").querySelectorAll("optgroup")].map(g => `<optgroup label="${g.label}">${[...g.children].filter(o => EVENTS.find(e => e.id === o.value)?.k !== "len").map(o => o.outerHTML).join("")}</optgroup>`).join(""), palaa: () => $("openK").focus({ preventScroll: true }), paivitaNappi: () => coordButton() });
+$("kuva").onclick = () => pimNyt() ? $("info").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }) : K.avaa();
+const coordButton = () => { kuvake();  const b = $("koord"), e = cur(), no = ["len", "met", "pim"].includes(e.k); b.hidden = no; $("openK").hidden = e.k === "len" || e.k === "pim"; if (!no && !b.dataset.v) b.innerHTML = "<span>" + K.koord().join(" ") + "</span>" + ICON; };
+const K = Kohdenakyma({ $, esc, num, calm, cur, at, time, hm, dm, dir, when, sky, setOff: v => { stop(); setOff(v); }, off: () => st.off, plans: () => plans, place: () => st.place, raja: () => st.raja, DATA, valitse: id => pickOne(id), valikko: () => [...$("kohde3d").querySelectorAll("optgroup")].filter(g => g.label !== "Auringonpimennykset").map(g => `<optgroup label="${g.label}">${[...g.children].filter(o => EVENTS.find(e => e.id === o.value)?.k !== "len").map(o => o.outerHTML).join("")}</optgroup>`).join(""), palaa: () => $("openK").focus({ preventScroll: true }), paivitaNappi: () => coordButton() });
 $("koord").onclick = () => K.kopioi(K.koord().join(" "), $("koord")); $("openK").onclick = () => K.avaa();
-addEventListener("keydown", ev => { if (ev.key.toLowerCase() !== "c" || ev.ctrlKey || ev.metaKey || ev.altKey || /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName) || ["len", "met"].includes(cur().k)) return; const b = K.auki ? document.querySelector('#kYht [data-c]') : $("koord"); K.kopioi(K.koord().join(" "), b); });
+addEventListener("keydown", ev => { if (ev.key.toLowerCase() !== "c" || ev.ctrlKey || ev.metaKey || ev.altKey || /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName) || ["len", "met", "pim"].includes(cur().k)) return; const b = K.auki ? document.querySelector('#kYht [data-c]') : $("koord"); K.kopioi(K.koord().join(" "), b); });
 $("zin").onclick = () => zoomBy(1.4); $("zout").onclick = () => zoomBy(1 / 1.4);
 // Taustamusiikki: käynnistyy vain napista ja hiljenee, kun välilehti on piilossa
 const VOL = "kohdemaapallo-musiikki"; try { const [v, q] = (localStorage.getItem(VOL) || "").split(","); if (+v > 0) $("voima").value = v; if (q) $("tyyli").value = q; } catch (e) {} if (!$("tyyli").value) $("tyyli").value = "revontulet";
@@ -536,7 +611,7 @@ document.addEventListener("visibilitychange", () => { if (!alkanut || !soiko()) 
   if (halu) ["click", "keydown"].forEach(n => document.addEventListener(n, alku, true)); }
 // 3D-näkymä
 const setSpin = v => { spin = v; $("spin").setAttribute("aria-pressed", v); };
-const spot = t => cur().k === "len" ? rata(cur())(t) || { lat: cur().pad?.[0] ?? 0, lon: cur().pad?.[1] ?? 0 } : Astro.under(Astro.precess(at(cur(), t), t), t);
+const spot = t => cur().k === "len" ? rata(cur())(t) || { lat: cur().pad?.[0] ?? 0, lon: cur().pad?.[1] ?? 0 } : pimNyt() ? Astro.under(Astro.sun(t), t) : Astro.under(Astro.precess(at(cur(), t), t), t);
 const fly = v => {
   const t = time(), o = spot(t), [, la, lo] = st.place;
   if (v === "koko") turn(la - 18, lo, 3.6, 0);
@@ -580,7 +655,7 @@ ov.addEventListener("wheel", ev => { if (!ev.ctrlKey && !full) return; ev.preven
 let last = 0, lastLive = 0;
 const loop = now => {
   const dt = Math.min(100, now - last); last = now;
-  if (playing) { let v = st.off + dt * .06; if (v >= 1440) v = 0; st.off = v; $("slide").value = v; showClock(); cursor(); dirty = true; if (now - lastLive > 250) { lastLive = now; showInfo(); } }
+  if (playing) { const e = pimNyt(); let v = st.off + dt * (e ? .02 : .06); if (e) { const [a, b] = ikkuna(e).map(x => (x - t0) / 6e4); if (v >= b || v < a) v = a; } else if (v >= 1440) v = 0; st.off = v; $("slide").value = e ? (t0 + v * 6e4 - ikkuna(e)[0]) / 6e4 : v; showClock(); cursor(); dirty = true; if (now - lastLive > 250) { lastLive = now; showInfo(); } }
   else if (!st.off && now - lastLive > 1e4) { lastLive = now; showClock(); dirty = true; if (Date.now() - t0 > 3e5 && document.activeElement?.closest?.("#list,#chain") == null) compute(); }
   if (goal) {
     const k = 1 - Math.exp(-dt / (full ? 420 : 160)), dl = Astro.mod(goal.lon - view.lon + 180, 360) - 180; let far = Math.abs(dl);
@@ -591,9 +666,24 @@ const loop = now => {
 };
 const showState = () => {
   const u = Date.parse(DATA.updated), d = (day0(Date.now()) - day0(u)) / 864e5, day = d < .5 ? "tänään" : d < 1.5 ? "eilen" : dm(u), bad = Object.values(DATA.sources || {}).filter(q => !q.ok);
-  $("tila").textContent = (DATA.auto ? "Ilmiöt päivitetty " + day + " klo " + hm(u) + "." : "Ilmiölista koottu " + dm(u) + new Date(u).getFullYear() + ".") + (DATA.auto && d > 2.5 ? " Lista on " + Math.round(d) + " päivää vanha, joten automaattinen päivitys on katkennut." : "") + bad.map(q => " " + q.name + " ei vastannut" + (q.at ? ", siltä tiedot ovat päivältä " + dm(Date.parse(q.at)) : ".")).join("");
+  $("tila").textContent = (DATA.auto ? "Ilmiöt päivitetty " + day + " klo " + hm(u) + "." : "Ilmiölista koottu " + dm(u) + new Date(u).getFullYear() + ".") + (DATA.auto && d > 2.5 ? " Lista on " + Math.round(d) + " päivää vanha, joten automaattinen päivitys on katkennut." : "") + bad.map(q => " " + q.name + " ei vastannut" + (q.at ? ", sen edellinen haku onnistui " + paiva(Date.parse(q.at)) + " klo " + hm(Date.parse(q.at)) + "." : ".")).join("");
   $("lista").textContent = DATA.auto ? "Ilmiölista haetaan lähteistä itsestään kahdesti päivässä." : "Ilmiölista on koottu käsin, eikä se päivity tässä versiossa itsestään."; $("geo").hidden = !(DATA.auto && navigator.geolocation);
+  if (DATA.auto) { const a = document.createElement("a"); a.href = "#paivitykset"; a.textContent = "Katso muutokset"; $("tila").append(" ", a); } showUpdates();
 };
+// Päivitykset: milloin tiedot haettiin, mitkä lähteet vastasivat ja mikä listalla muuttui
+const RYHMA = { sn: "Supernovat ja novat", kom: "Komeetat", tcrb: "T CrB", len: "Lennot", met: "Tähdenlennot" }, UUTTA = [["2026-12-24", ["Auringonpimennykset vuoteen 2036 asti ja niiden näkyvyys valitulla paikalla.", "Päivitykset-osio, jossa näkyvät listan muutokset.", "Kohdenäkymä: taivaskuva, tähtikartta ja kuvakenttä omalle kameralle."]]];
+let kaikkiM = false; const paiva = t => { const d = Math.round((day0(Date.now()) - day0(t)) / 864e5); return d === 0 ? "tänään" : d === 1 ? "eilen" : dm(t); }, iso = v => v[0].toUpperCase() + v.slice(1);
+const muutos = m => { const g = x => x == null ? "" : num(x) + " mag", h = t => dm(t) + " klo " + hm(t), id = m.id.replace(/^at(?=\d)/, ""), e = EVENTS.find(e => e.id.replace(/^at(?=\d)/, "") === id), n = e ? `<button data-id="${e.id}">${esc(e.n)}</button>` : `<b>${esc(m.n)}</b>`;
+  return n + ({ uusi: () => " tuli listalle" + (m.b == null ? "" : ", " + g(m.b)) + (m.c ? ", tähdistö " + esc(m.c) : ""), pois: () => " poistui listalta" + (m.a == null ? "" : ", viimeksi " + g(m.a)), kirkkaus: () => (m.b < m.a ? " kirkastui, " : " himmeni, ") + num(m.a) + " → " + g(m.b), nimi: () => " oli aiemmin " + esc(m.a), aika: () => " siirtyi, uusi lähtöaika " + h(Date.parse(m.b)) + ", aiemmin " + h(Date.parse(m.a)), purkaus: () => " purkautui" + (m.b == null ? "" : ", " + g(m.b)) }[m.l]?.() ?? ""); };
+const showUpdates = () => {
+  const u = Date.parse(DATA.updated), n = Date.now(), d = new Date(n), S = [0, 1].flatMap(p => [4, 16].map(h => Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + p, h, 20))).find(t => t > n), rivit = LOKI?.rivit ?? [], L = kaikkiM ? rivit : rivit.slice(0, 10);
+  $("milloin").textContent = DATA.auto ? "Tiedot haettiin " + paiva(u) + " klo " + hm(u) + ". Seuraava haku on " + (day0(S) === day0(n) ? "tänään" : "huomenna") + " noin klo " + hm(S) + "." : "Ilmiölista on koottu " + dmy(u) + ".";
+  $("lahteet").innerHTML = "<h3>Lähteet</h3><ul>" + Object.entries(DATA.sources || {}).map(([k, q]) => { const a = q.at && Date.parse(q.at); return `<li class="${q.ok ? "" : "ei"}">${RYHMA[k] ?? esc(q.name)}<span>${!DATA.auto ? "" : q.ok ? paiva(a) + " klo " + hm(a) : "ei vastannut" + (a ? ", tiedot " + dm(a) + " klo " + hm(a) : "")}</span></li>`; }).join("") + (DATA.auto ? "<li>Pilvet<span>aina, kun avaat sivun</span></li>" : "") + `<li>Pimennykset<span>laskettu vuoteen ${PIMENNYKSET.at(-1).huippu.slice(0, 4)}</span></li></ul>` + UUTTA.map(([p, v]) => `<h3>Uutta sivulla ${dmy(utc(p))}</h3><ul class="uutta">${v.map(x => `<li>${x}</li>`).join("")}</ul>`).join("");
+  let ed = ""; $("muutokset").innerHTML = L.length ? L.map(m => { const t = Date.parse(m.t), p = iso(paiva(t)), o = p === ed ? "" : (ed ? "</ul>" : "") + `<h3>${p}</h3><ul>`; ed = p; return o + `<li><svg aria-hidden="true"><use href="#i-${esc(m.k)}"/></svg><span>${muutos(m)}</span><time>${hm(t)}</time></li>`; }).join("") + "</ul>" : `<p class="s">Listalla ei ole ollut muutoksia viimeisen kymmenen päivän aikana.</p>`;
+  $("kaikkiM").hidden = rivit.length <= 10; $("kaikkiM").textContent = kaikkiM ? "Näytä vähemmän" : "Näytä kaikki " + rivit.length + " muutosta";
+};
+$("kaikkiM").onclick = () => { kaikkiM = !kaikkiM; showUpdates(); };
+$("muutokset").onclick = ev => { const b = ev.target.closest("[data-id]"); if (b) { pickOne(b.dataset.id); $("hero").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); } };
 const start = s => {
   if (s && s.place) Object.assign(st, s); showState();
   fillPlaces(); chips(); $("sort").value = st.sort; $("kalusto").value = String(st.gear); $("raja").value = st.raja; $("rajaTxt").textContent = st.raja + "°"; view.lat = st.place[1] - 12; view.lon = st.place[2];
