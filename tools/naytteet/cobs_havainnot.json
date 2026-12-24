@@ -1,0 +1,481 @@
+{
+"info": {
+"page": 1,
+"pages": 1
+},
+"objects": [
+{
+"type": "C",
+"obs_date": "2026-12-24 13:00:00",
+"comet": {
+"name": "C/2026 A2",
+"fullname": "C/2026 A2 (Bok)",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.8"
+},
+{
+"type": "C",
+"obs_date": "2026-12-24 04:00:00",
+"comet": {
+"name": "C/2026 A2",
+"fullname": "C/2026 A2 (Bok)",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "13.5"
+},
+{
+"type": "C",
+"obs_date": "2026-12-23 19:00:00",
+"comet": {
+"name": "C/2026 A2",
+"fullname": "C/2026 A2 (Bok)",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.4"
+},
+{
+"type": "C",
+"obs_date": "2026-12-23 10:00:00",
+"comet": {
+"name": "C/2026 A2",
+"fullname": "C/2026 A2 (Bok)",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.7"
+},
+{
+"type": "C",
+"obs_date": "2026-12-23 01:00:00",
+"comet": {
+"name": "C/2026 A2",
+"fullname": "C/2026 A2 (Bok)",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.7"
+},
+{
+"type": "C",
+"obs_date": "2026-12-22 16:00:00",
+"comet": {
+"name": "C/2026 A2",
+"fullname": "C/2026 A2 (Bok)",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.5"
+},
+{
+"type": "C",
+"obs_date": "2026-12-22 07:00:00",
+"comet": {
+"name": "C/2026 A2",
+"fullname": "C/2026 A2 (Bok)",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.6"
+},
+{
+"type": "C",
+"obs_date": "2026-12-21 22:00:00",
+"comet": {
+"name": "C/2026 A2",
+"fullname": "C/2026 A2 (Bok)",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.7"
+},
+{
+"type": "C",
+"obs_date": "2026-12-24 13:00:00",
+"comet": {
+"name": "2P",
+"fullname": "2P/Encke",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.1"
+},
+{
+"type": "C",
+"obs_date": "2026-12-24 04:00:00",
+"comet": {
+"name": "2P",
+"fullname": "2P/Encke",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.2"
+},
+{
+"type": "C",
+"obs_date": "2026-12-23 19:00:00",
+"comet": {
+"name": "2P",
+"fullname": "2P/Encke",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "13.4"
+},
+{
+"type": "C",
+"obs_date": "2026-12-23 10:00:00",
+"comet": {
+"name": "2P",
+"fullname": "2P/Encke",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "13.3"
+},
+{
+"type": "C",
+"obs_date": "2026-12-23 01:00:00",
+"comet": {
+"name": "2P",
+"fullname": "2P/Encke",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "13.3"
+},
+{
+"type": "C",
+"obs_date": "2026-12-22 16:00:00",
+"comet": {
+"name": "2P",
+"fullname": "2P/Encke",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "13.2"
+},
+{
+"type": "C",
+"obs_date": "2026-12-22 07:00:00",
+"comet": {
+"name": "2P",
+"fullname": "2P/Encke",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "13.1"
+},
+{
+"type": "C",
+"obs_date": "2026-12-22 16:19:00",
+"comet": {
+"name": "78P",
+"fullname": "78P/Gehrels",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "14.8"
+},
+{
+"type": "C",
+"obs_date": "2026-12-22 07:19:00",
+"comet": {
+"name": "78P",
+"fullname": "78P/Gehrels",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "14.9"
+},
+{
+"type": "C",
+"obs_date": "2026-12-21 22:19:00",
+"comet": {
+"name": "78P",
+"fullname": "78P/Gehrels",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "14.7"
+},
+{
+"type": "C",
+"obs_date": "2026-12-21 13:19:00",
+"comet": {
+"name": "78P",
+"fullname": "78P/Gehrels",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "14.8"
+},
+{
+"type": "C",
+"obs_date": "2026-12-21 04:19:00",
+"comet": {
+"name": "78P",
+"fullname": "78P/Gehrels",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "14.9"
+},
+{
+"type": "C",
+"obs_date": "2026-12-20 19:19:00",
+"comet": {
+"name": "78P",
+"fullname": "78P/Gehrels",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "14.7"
+},
+{
+"type": "C",
+"obs_date": "2026-12-24 13:00:00",
+"comet": {
+"name": "C/2024 T5",
+"fullname": "C/2024 T5 (ATLAS)",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.8"
+},
+{
+"type": "C",
+"obs_date": "2026-12-24 04:00:00",
+"comet": {
+"name": "C/2024 T5",
+"fullname": "C/2024 T5 (ATLAS)",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.7"
+},
+{
+"type": "C",
+"obs_date": "2026-12-23 19:00:00",
+"comet": {
+"name": "C/2024 T5",
+"fullname": "C/2024 T5 (ATLAS)",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.5"
+},
+{
+"type": "C",
+"obs_date": "2026-12-23 10:00:00",
+"comet": {
+"name": "C/2024 T5",
+"fullname": "C/2024 T5 (ATLAS)",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.9"
+},
+{
+"type": "C",
+"obs_date": "2026-12-23 01:00:00",
+"comet": {
+"name": "C/2024 T5",
+"fullname": "C/2024 T5 (ATLAS)",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.9"
+},
+{
+"type": "C",
+"obs_date": "2026-12-22 16:00:00",
+"comet": {
+"name": "C/2024 T5",
+"fullname": "C/2024 T5 (ATLAS)",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.7"
+},
+{
+"type": "C",
+"obs_date": "2026-12-22 07:00:00",
+"comet": {
+"name": "C/2024 T5",
+"fullname": "C/2024 T5 (ATLAS)",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.4"
+},
+{
+"type": "C",
+"obs_date": "2026-12-22 18:28:00",
+"comet": {
+"name": "29P",
+"fullname": "29P/Schwassmann-Wachmann",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.1"
+},
+{
+"type": "C",
+"obs_date": "2026-12-22 09:28:00",
+"comet": {
+"name": "29P",
+"fullname": "29P/Schwassmann-Wachmann",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.4"
+},
+{
+"type": "C",
+"obs_date": "2026-12-22 00:28:00",
+"comet": {
+"name": "29P",
+"fullname": "29P/Schwassmann-Wachmann",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.5"
+},
+{
+"type": "C",
+"obs_date": "2026-12-24 13:00:00",
+"comet": {
+"name": "161P",
+"fullname": "161P/Hartley-IRAS",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "11.2"
+},
+{
+"type": "C",
+"obs_date": "2026-12-24 04:00:00",
+"comet": {
+"name": "161P",
+"fullname": "161P/Hartley-IRAS",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.1"
+},
+{
+"type": "C",
+"obs_date": "2026-12-23 19:00:00",
+"comet": {
+"name": "161P",
+"fullname": "161P/Hartley-IRAS",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "12.2"
+},
+{
+"type": "C",
+"obs_date": "2026-12-23 10:00:00",
+"comet": {
+"name": "161P",
+"fullname": "161P/Hartley-IRAS",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "11.9"
+},
+{
+"type": "C",
+"obs_date": "2026-12-21 20:24:00",
+"comet": {
+"name": "C/2026 X2",
+"fullname": "C/2026 X2 (Liao-Gao)",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "14.5"
+},
+{
+"type": "C",
+"obs_date": "2026-12-21 11:24:00",
+"comet": {
+"name": "C/2026 X2",
+"fullname": "C/2026 X2 (Liao-Gao)",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "13.9"
+},
+{
+"type": "C",
+"obs_date": "2026-12-22 19:26:00",
+"comet": {
+"name": "123P",
+"fullname": "123P/West-Hartley",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "17.4"
+},
+{
+"type": "C",
+"obs_date": "2026-12-22 10:26:00",
+"comet": {
+"name": "123P",
+"fullname": "123P/West-Hartley",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "17.2"
+},
+{
+"type": "C",
+"obs_date": "2026-12-21 09:35:00",
+"comet": {
+"name": "C/2024 J3",
+"fullname": "C/2024 J3 (ATLAS)",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "14.4"
+},
+{
+"type": "C",
+"obs_date": "2026-12-21 00:35:00",
+"comet": {
+"name": "C/2024 J3",
+"fullname": "C/2024 J3 (ATLAS)",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "14.0"
+},
+{
+"type": "C",
+"obs_date": "2026-12-21 23:46:00",
+"comet": {
+"name": "10P",
+"fullname": "10P/Tempel",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "14.0"
+},
+{
+"type": "C",
+"obs_date": "2026-12-21 14:46:00",
+"comet": {
+"name": "10P",
+"fullname": "10P/Tempel",
+"component": null
+},
+"comet_visibility": null,
+"magnitude": "13.9"
+}
+]
+}

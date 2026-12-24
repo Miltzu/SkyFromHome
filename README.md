@@ -1,0 +1,67 @@
+# SkyFromHome
+
+Sivun suomenkielinen nimi on Kohdemaapallo.
+
+Näkyykö tuore supernova, nova, komeetta, rakettilaukaisu tai tähdenlentoparvi sinun taivaallasi, ja milloin? Realistinen 3D-maapallo, joka päivittyy itsestään kahdesti päivässä.
+
+## Käyttöönotto
+
+1. Luo GitHubiin tyhjä **julkinen** repo: <https://github.com/new?name=SkyFromHome&visibility=public>. Älä lisää siihen README-tiedostoa.
+2. Avaa repossa **Settings > Pages** ja valitse kohtaan Source **GitHub Actions**.
+3. Työnnä tämän kansion sisältö repoon:
+
+   ```
+   git init -b main
+   git add .
+   git commit -m "Ensimmäinen versio"
+   git remote add origin https://github.com/Miltzu/SkyFromHome.git
+   git push -u origin main
+   ```
+
+4. Ensimmäinen haku ja julkaisu käynnistyvät heti. Sivu on osoitteessa <https://miltzu.github.io/SkyFromHome/>.
+
+Uuden haun saa käyntiin milloin vain: **Actions > Päivitä ilmiöt ja julkaise > Run workflow**.
+
+## Mistä tiedot tulevat
+
+| Tieto | Lähde | Milloin |
+| --- | --- | --- |
+| Supernovat, novat ja muut purkaukset | [Latest Supernovae](https://www.rochesterastronomy.org/snimages/snactive.html), ohjelmille tarkoitettu lista | 2 krt/vrk |
+| Komeettojen kirkkaus | [COBS](https://cobs.si/), harrastajahavaintojen mediaani | 2 krt/vrk |
+| Komeettojen paikat | [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) | 2 krt/vrk |
+| T CrB:n kirkkaus ja mahdollinen purkaus | [AAVSO](https://www.aavso.org/) | 2 krt/vrk |
+| Tulevat laukaisut | [Launch Library 2](https://thespacedevs.com/) | 2 krt/vrk ja sivua avattaessa |
+| Starlink-junien ja ISS:n radat | [CelesTrak](https://celestrak.org/) | 2 krt/vrk |
+| Tähdenlentoparvet | vuosikalenteri tiedostossa `tools/lahteet.mjs` | vakio |
+| Taivaskuvat kohdenäkymään | [CDS hips2fits](https://alasky.cds.unistra.fr/hips-image-services/hips2fits), Digitized Sky Survey | kohdetta katsottaessa |
+| Pilvikuva | [Live cloud maps](https://github.com/matteason/live-cloud-maps), contains modified EUMETSAT data | sivua avattaessa |
+| Pilviennuste paikallesi | [Open-Meteo](https://open-meteo.com/), CC BY 4.0, vain ei-kaupalliseen käyttöön | sivua avattaessa |
+
+Jos jokin lähde ei vastaa, sen edelliset tiedot jäävät voimaan ja sivu kertoo siitä. Jos lähde on poissa yli kolme päivää, ajo merkitään epäonnistuneeksi.
+
+## Kohdenäkymä ja koordinaatit
+
+"Katso kohdetta" avaa kohteen kolmessa näkymässä: kameran kuvakenttä taivaskuvan päällä, tähtikartta 8 magnitudiin ja taivas omalta paikalta. Polttoväli ja kenno jäävät selaimen muistiin. Kennot ovat tiedoston `site/kohde.js` alussa kohdassa `KENNOT`.
+
+Koordinaatit kopioituvat napista tai C-näppäimellä. Muotoina ovat J2000 (kaksoispisteet, h m s tai asteet) ja JNow. Komeetan paikka lasketaan aikasäätimellä valitulle hetkelle Maan keskipisteestä katsottuna, joten lähellä olevan komeetan paikassa voi olla joitakin kaarisekunteja eroa.
+
+## Laukaisujen näkyvyys
+
+Raketin rata arvioidaan laukaisupaikasta, kaltevuudesta ja tyypillisestä ratakorkeudesta. Testit tarkistavat, että malli toistaa kaksi oikeasti Euroopassa nähtyä ylilentoa (SAOCOM 1A 2018 ja Landsat 9 2021) 10 minuutin tarkkuudella. Kolmannessa vertailussa (NROL-69, 2025) ero oli noin 20 minuuttia. Jos radan kaltevuutta ei ole julkaistu, sivu ei arvaa.
+
+## Tiedostot
+
+- `site/`: itse sivu. Haku kirjoittaa tänne tiedoston `events.json`.
+- `site/kohde.js`: kohdenäkymä ja koordinaattien kopiointi. `site/tahtikartta.js`: tähdet, galaksit ja tähdistöjen nimet.
+- `site/lennot.js`: laukaisujen ja satelliittien näkyvyyden laskenta.
+- `site/musiikki.js`: selaimessa syntetisoitu taustamusiikki, ei äänitiedostoja.
+- `tools/update.mjs`: haku. Rajat, kuten himmein mukaan otettava kirkkaus, ovat alun kohdassa `RAJA`.
+- `tools/lahteet.mjs`: lähteiden muotojen tulkinta.
+- `tools/test.mjs`: testit ilman verkkoa. Testinäytteet ovat pieniä ja osin käsin täydennettyjä.
+- `.github/workflows/paivita.yml`: aikataulu ja julkaisu.
+
+Kokeilu omalla koneella (Node 22 tai uudempi): `node tools/update.mjs` ja sitten `npx serve site`.
+
+## Muiden työtä
+
+Maapallon kuvat: NASA, [three-globe](https://github.com/vasturiano/three-globe)-paketista (MIT). Tähdet ja kuviot: [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD-3-Clause). Kirjasin: Familjen Grotesk (SIL Open Font License, `tools/vendor/familjen-LICENSE.txt`). Tähdistöt: [Astronomy Engine](https://github.com/cosinekitty/astronomy) (MIT).

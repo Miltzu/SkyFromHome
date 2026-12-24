@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kohdemaapallo</title>
+<meta name="claude:search" content="Suomenkielinen taivastyökalu: tuoreet supernovat, novat, komeetat, rakettilaukaisut ja tähdenlentoparvet sekä tieto siitä, näkyvätkö ne valitulta paikalta ja milloin. Realistinen maapallo avaruudessa näyttää yön, päivän ja alueen, jolla kohde näkyy. Kohdenäkymä näyttää kohteen taivaskuvan, tähtikartan ja kameran kuvakentän sekä kopioitavat koordinaatit. Mukana 3D-näkymä, aikajana, korkeuskäyrä, observatorioiden viestiketju ja taustamusiikki. Transient visibility globe, supernova, comet and launch planner.">
+<meta name="description" content="Näkyvätkö tuoreet supernovat, novat, komeetat, rakettilaukaisut ja tähdenlentoparvet sinun taivaallasi, ja milloin? Realistinen 3D-maapallo, joka päivittyy itsestään.">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%230c2b3f'/%3E%3Cpath d='M16 5a11 11 0 0 1 0 22 16 16 0 0 0 0-22z' fill='%239be7d0'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Familjen Grotesk";src:url(data:font/woff2;base64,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) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:dark;--bg:#05070a;--field:#0b1015;--line:#1c252d;--ink:#f0f4f5;--dim:#98a7b0;--mint:#9be7d0;--deep:#08201a;--glass:rgba(12,17,22,.62);--edge:rgba(255,255,255,.13)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{font-weight:500;letter-spacing:-.018em;text-wrap:balance}h2{font-size:clamp(26px,3.1vw,40px);line-height:1.08}
+.band{padding:clamp(40px,6vw,88px) max(18px,calc((100vw - 1240px)/2))}
+a{color:var(--mint);text-underline-offset:3px}.s{font-size:14px;color:var(--dim)}
+button,select,input{font:inherit;color:inherit}
+button,select{min-height:44px;border:1px solid var(--edge);border-radius:22px;background:var(--glass);padding:0 18px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+button:hover,select:hover{border-color:rgba(255,255,255,.38)}
+select{appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2398a7b0' stroke-width='1.8'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+option,optgroup{background:#10171d;color:var(--ink)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+input[type=range]{appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,255,255,.26)}input[type=range]::-moz-range-track{height:2px;background:rgba(255,255,255,.26)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;margin-top:-7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px rgba(155,231,208,.16)}input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px rgba(155,231,208,.16)}
+[aria-pressed=true]{background:rgba(155,231,208,.16);border-color:var(--mint)}
+.pri{background:var(--mint);color:var(--deep);border-color:var(--mint);font-weight:600}.pri:hover{background:#b9f1e0;border-color:#b9f1e0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-sn" viewBox="0 0 24 24"><path d="M12 1.5v7M12 15.5v7M1.5 12h7M15.5 12h7M5 5l4.2 4.2M14.8 14.8L19 19M19 5l-4.2 4.2M9.2 14.8L5 19"/></symbol>
+<symbol id="i-nova" viewBox="0 0 24 24"><path d="M12 2c.8 6.5 3.5 9.2 10 10-6.5.8-9.2 3.5-10 10-.8-6.5-3.5-9.2-10-10 6.5-.8 9.2-3.5 10-10z"/></symbol>
+<symbol id="i-kom" viewBox="0 0 24 24"><circle cx="7" cy="17" r="3.8"/><path d="M10.5 13.5L21 3M7 10.5L14 3.5M13.5 17L20.5 10"/></symbol>
+<symbol id="i-len" viewBox="0 0 24 24"><path d="M12 2c3.5 3 4.5 7 4.5 10.5L15 17H9l-1.5-4.5C7.5 9 8.5 5 12 2zM7.5 12L4 16v3l5-2M16.5 12l3.5 4v3l-5-2M12 20v2.5"/><circle cx="12" cy="9.5" r="1.6"/></symbol>
+<symbol id="i-met" viewBox="0 0 24 24"><path d="M21 3L9 15M14 3.5L4.5 13M20.5 10L12 18.5M6.5 17.5l-2 2"/></symbol>
+</defs></svg>
+
+<style>
+#hero{position:relative;display:flex;flex-direction:column;padding:0 18px}
+#top{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;padding:12px 0;position:relative;z-index:2}
+#top strong{font-weight:600;font-size:18px;letter-spacing:-.01em;margin-inline-end:auto}
+#top form{display:flex;flex-wrap:wrap;gap:4px clamp(12px,1.7vw,24px);align-items:center}#top label{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--dim);white-space:nowrap}#top select{color:var(--ink);font-size:16px}#top input{width:clamp(76px,8vw,120px)}#top b{color:var(--ink);font-weight:500;font-size:16px;display:inline-block;width:2.1em}
+#title{position:relative;z-index:2;padding:6px 0 4px}h1{font-size:clamp(31px,5.4vw,50px);line-height:1.04}h1+p{margin-top:12px}
+#viewer{position:relative;margin-inline:-18px}
+#stage{position:relative;height:min(104vw,66svh,640px);min-height:330px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}#stage.pick{cursor:crosshair}
+#zoom{position:absolute;right:16px;top:10px;display:grid;gap:8px;z-index:2}#zoom button{width:44px;padding:0;font-size:20px;display:grid;place-items:center}#musa[aria-pressed=false] #aallot,#musa[aria-pressed=true] #risti{display:none}#musa[aria-pressed=true]{color:var(--mint)}
+#panel{position:relative;z-index:1;padding:0 18px;margin-top:-26px}
+#now h2{font-size:clamp(28px,4vw,46px);text-shadow:0 2px 22px #05070a}#verdict{font-size:clamp(17px,1.7vw,21px);line-height:1.3;color:var(--dim);margin-top:4px;text-shadow:0 1px 14px #05070a}#verdict.yes{color:var(--mint)}
+#views,#views3{margin-top:8px}#koord{margin-top:8px;display:inline-flex;gap:10px;align-items:center;font-variant-numeric:tabular-nums;padding:0 16px}#koord[hidden]{display:none}#koord svg{color:var(--mint)}
+#time{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:12px}
+#views,#views3{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding:3px 18px}#views button,#views3 button{flex:none}
+#clock{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}#legend{margin-top:8px}
+#vol{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:4px}#vol[hidden]{display:none}#vol label{display:flex;gap:10px;align-items:center}#vol label:last-child{flex:1 1 200px;max-width:340px}#vol input{flex:1}#vol select{color:var(--ink);font-size:16px}
+#hud,#views3,#close3d{display:none}
+#viewer.full{position:fixed;inset:0;z-index:9;margin:0;background:var(--bg)}
+#viewer.full #stage{position:absolute;inset:0;height:auto;touch-action:none}
+#viewer.full #zoom{top:72px}#viewer.full #views,#viewer.full #now{display:none}#viewer.full #views3{display:flex}
+#viewer.full #panel{position:absolute;inset:auto 0 0;margin:0;padding:50px 18px 14px;background:linear-gradient(transparent,rgba(5,7,10,.86) 55%);pointer-events:none}#viewer.full #panel>*{pointer-events:auto}
+#viewer.full #hud{display:block;position:absolute;z-index:2;left:18px;top:14px;right:140px;pointer-events:none}#hud select{pointer-events:auto;max-width:100%;font-weight:600;font-size:17px}#v3d{margin-top:8px;max-width:34em;text-shadow:0 1px 8px #000,0 0 2px #000}#v3d.yes{color:var(--mint)}
+#viewer.full #close3d{display:block;position:absolute;right:16px;top:14px;z-index:2}
+#side{position:relative;z-index:1;margin-top:34px}
+#chips{display:flex;gap:clamp(13px,3.4vw,24px);overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}#chips button{flex:none;border:0;border-radius:0;background:none;padding:0;color:var(--dim);border-bottom:2px solid transparent;margin-bottom:-1px}#chips button:hover{color:var(--ink)}#chips [aria-pressed=true]{color:var(--ink);border-color:var(--mint)}
+#order{display:flex;justify-content:flex-end;align-items:center;padding-top:6px}#order select{border:0;background-color:transparent;font-size:16px;color:var(--dim);padding-left:0}
+#list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 34px;align-content:start}
+#list button{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:0 14px;width:100%;height:100%;align-content:start;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 0 15px}
+#list svg{width:22px;height:22px;margin-top:2px;fill:none;stroke:var(--dim);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}#list button:hover svg,#list .yes svg,#list [aria-current=true] svg{stroke:var(--mint)}
+#list b{font-weight:500;font-size:18px;letter-spacing:-.01em;line-height:1.3}#list b+b{font-size:16px;font-variant-numeric:tabular-nums;color:var(--dim);letter-spacing:0;padding-top:1px}#list button:hover b:first-of-type{color:#fff}
+#list i{font-style:normal;color:var(--dim);font-size:14px;grid-column:2/-1}#list .v{grid-column:2/-1;font-size:15px;color:var(--ink)}#list .no b,#list .no .v{color:var(--dim)}#list em{font-style:normal;color:var(--deep);background:var(--mint);border-radius:9px;padding:0 8px;margin-inline-end:6px}
+#list u{grid-column:2/-1;position:relative;height:3px;margin-top:9px;border-radius:2px;background:#18212a;overflow:hidden}#list u s{position:absolute;inset-block:0;min-width:3px;background:var(--mint)}
+#list [aria-current=true]{background:linear-gradient(90deg,rgba(155,231,208,.13),rgba(155,231,208,.02));box-shadow:-14px 0 0 rgba(155,231,208,.13),inset 0 0 0 0}#list [aria-current=true] b{color:#fff}
+#list li.more{grid-column:1/-1}#list .more button{display:block;height:auto;color:var(--dim);border:0}#list .more button:hover{color:var(--ink)}
+@media(max-width:560px){#top form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;gap:6px 10px}#top label{display:grid;gap:3px}#top label:last-child{grid-column:1/-1;display:flex}#top select{width:100%}#top input{flex:1}}
+@media(min-width:980px){
+#chips{gap:0;justify-content:space-between}#chips button{font-size:15px}#list button{padding:11px 0 13px}
+#hero{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) minmax(350px,30vw);height:clamp(690px,100svh,1040px);padding:0 max(28px,calc((100vw - 1500px)/2)) 0;column-gap:36px}
+#top{grid-area:1/1/2/3;padding:16px 0}#title{grid-area:2/2;padding:22px 0 0}h1{font-size:clamp(30px,2.7vw,42px)}
+#viewer{position:absolute;inset:0;margin:0}#stage{position:absolute;inset:0;height:auto}
+#viewer:not(.full)::after{content:"";position:absolute;inset:0 0 0 auto;width:calc(max(350px,30vw) + 130px);background:linear-gradient(90deg,transparent,rgba(5,7,10,.8) 34%);pointer-events:none}
+#viewer:not(.full) #panel{position:absolute;left:max(28px,calc((100vw - 1500px)/2));right:calc(max(350px,30vw) + 64px + max(0px,(100vw - 1556px)/2));bottom:0;margin:0;padding:70px 0 20px;pointer-events:none}#viewer:not(.full) #panel>*{pointer-events:auto}
+#viewer:not(.full)::before{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(5,7,10,.9) 72%,var(--bg));pointer-events:none;z-index:1}
+#viewer:not(.full) #zoom{top:78px;left:max(28px,calc((100vw - 1500px)/2));right:auto}
+#side{grid-area:3/2;margin-top:20px;display:flex;flex-direction:column;min-height:0;padding-bottom:18px}#list{flex:1;overflow-y:auto;grid-template-columns:minmax(0,1fr);padding:0 10px 24px 0;scrollbar-width:thin;scrollbar-color:#2a353e transparent;mask-image:linear-gradient(#000 calc(100% - 46px),transparent)}#list [aria-current=true]{box-shadow:none;padding-left:12px;border-radius:10px;border-color:transparent}
+}
+</style>
+<main>
+<section id="hero">
+  <header id="top"><strong>Kohdemaapallo</strong>
+    <form onsubmit="return false">
+      <label>Paikka <select id="paikka"></select></label>
+      <label>Kalusto <select id="kalusto"><option value="6">Paljain silmin</option><option value="9.5">Kiikarit</option><option value="13">Kaukoputki, katsoen</option><option value="17" selected>Kaukoputki ja kamera</option></select></label>
+      <label>Taivas auki yli <b id="rajaTxt">25°</b> <input id="raja" type="range" min="5" max="50" step="1" value="25" aria-label="Esteetön taivas alkaen, astetta"></label>
+    </form></header>
+  <div id="title"><h1 id="otsikko">Mitkä tuoreet taivaan ilmiöt näkyvät sinulta?</h1><p class="s" id="tila"></p></div>
+  <div id="viewer">
+    <div id="hud"><select id="kohde3d" aria-label="Kohde"></select><p id="v3d"></p></div>
+    <div id="stage"><canvas id="gl"></canvas><canvas id="ov" role="img" aria-label="Maapallo, jossa näkyy yö, päivä ja valitun kohteen näkyvyysalue"></canvas></div>
+    <div id="zoom"><button id="zin" aria-label="Lähennä">+</button><button id="zout" aria-label="Loitonna">−</button><button id="musa" aria-label="Taustamusiikki" title="Taustamusiikki" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path id="aallot" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path id="risti" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div>
+    <div id="panel">
+      <div id="now"><h2 id="nimi"></h2><p id="verdict"></p><button id="koord" title="Kopioi koordinaatit (C)"></button></div>
+      <div id="time"><button id="play" aria-pressed="false">Toista</button><input id="slide" type="range" min="0" max="1440" step="5" value="0" aria-label="Aika seuraavan vuorokauden aikana"><button id="nyt">Nyt</button></div>
+      <div id="views"><button id="openK" class="pri">Katso kohdetta</button><button id="open3d">Avaa 3D-näkymä</button><button id="home">Oma paikka</button><button id="where">Missä kohde näkyy</button><button id="geo" hidden>Käytä sijaintiani</button><button id="pick" aria-pressed="false">Valitse paikka pallolta</button></div>
+      <div id="views3" role="group" aria-label="3D-näkymän kuvakulmat"><button data-v="koko">Koko pallo</button><button data-v="rata">Kiertoradalta</button><button data-v="kohti">Kohti kohdetta</button><button data-v="sielta">Kohteesta katsoen</button><button data-v="nousu">Auringonnousu</button><button id="spin" aria-pressed="true">Pyörintä</button><button id="figs" aria-pressed="true">Tähtikuviot</button><button id="deco" aria-pressed="true">Koristepilvet</button></div>
+      <div id="vol" class="s" hidden><label>Musiikki <select id="tyyli"><option value="revontulet">Revontulet</option><option value="kiertorata">Kiertorata</option><option value="tyyni">Tyyni</option></select></label><label>Voimakkuus <input id="voima" type="range" min="0" max="100" value="50"></label></div>
+      <p class="s" id="legend"><span id="clock"></span> Vihertävällä alueella kohde näkyy. <span id="cloudNote" hidden>Pilvet ovat kuvitusta, eivät tämän hetken säätä.</span></p>
+    </div>
+    <button id="close3d">Sulje 3D</button>
+  </div>
+  <div id="side">
+    <div id="chips" role="group" aria-label="Rajaa ilmiöitä"></div>
+    <div id="order"><select id="sort" aria-label="Järjestys"><option value="best">Sinulle parhaat ensin</option><option value="new">Tuoreimmat ensin</option><option value="mag">Kirkkaimmat ensin</option></select></div>
+    <ul id="list"></ul>
+  </div>
+</section>
+
+<style>
+#info{border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,5vw,80px);align-items:start}
+#kuvaus{font-size:clamp(17px,1.5vw,19px);line-height:1.5;margin-top:16px;color:#cfd9dd;max-width:36em}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 22px;margin:22px 0}dt,dd{padding:8px 0;border-top:1px solid var(--line)}dt{color:var(--dim)}dd{margin:0;font-variant-numeric:tabular-nums}
+#chart{display:block;width:100%;height:340px;margin-top:10px;border-radius:14px}#chart text{font-size:13px;fill:#c9d4d9}
+#passes{display:grid;margin-top:12px}#passes button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;text-align:start;padding:14px 2px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}#passes button:hover b{color:var(--mint)}#passes b{font-weight:500;font-size:19px}#passes span{color:var(--dim);font-size:15px}#passes i{grid-column:1/-1;height:3px;border-radius:2px;margin-top:10px;background:linear-gradient(90deg,var(--mint) var(--a),#18212a var(--a))}
+@media(min-width:980px){#chart{height:500px}}
+@media(max-width:759px){.two{grid-template-columns:minmax(0,1fr)}#chart{height:270px}}
+</style>
+<section class="band" id="info"><div class="two">
+  <div><h2 id="infoOts"></h2><p id="kuvaus"></p><dl id="facts"></dl></div>
+  <div><p class="s" id="chartOts"></p><div id="passes" hidden></div><svg id="chart" role="img" aria-label="Kohteen ja Kuun korkeus seuraavan vuorokauden aikana"></svg></div>
+</div></section>
+
+<style>
+#ketju{border-top:1px solid var(--line)}#ketju h2{max-width:20em}#ketju h2+p{margin-top:12px}
+#chain{display:grid;margin-top:30px}
+#chain button{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4em;gap:18px;align-items:center;text-align:start;background:none;border:0;border-radius:0;padding:0;font-size:17px}
+#chain button:hover span:first-child{color:var(--mint)}#chain .own{font-weight:600}
+.track{position:relative;height:18px;border-radius:9px;overflow:hidden;box-shadow:inset 0 0 0 1px #1d2831}.track i{position:absolute;inset-block:4px;border-radius:5px;background:var(--mint);box-shadow:0 0 14px rgba(155,231,208,.55)}.track u{position:absolute;inset-block:0;width:2px;background:#fff;left:var(--cur,0%)}
+#chain span:last-child{text-align:end;font-variant-numeric:tabular-nums;color:var(--dim)}
+#axis{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4em;gap:18px;color:var(--dim);font-size:17px;margin-top:4px}#axis div{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:560px){#chain button,#axis{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.2em;gap:10px;font-size:15px}}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px clamp(24px,4vw,60px)}footer b{display:block;color:var(--ink);font-weight:500;font-size:16px;margin-bottom:4px}
+</style>
+<section class="band" id="ketju">
+  <h2 id="ketjuOts"></h2><p class="s">Sama kohde observatorioista katsottuna, kun rajana on 25° korkeus. Taustan väri kertoo, milloin paikalla on yö. Pilviä ei ole huomioitu.</p>
+  <div id="chain"></div><div id="axis"><span></span><div id="ticks"></div><span></span></div>
+</section>
+</main>
+
+<style>
+#kohde{position:fixed;inset:0;z-index:10;background:var(--bg);overflow:hidden}#kohde[hidden]{display:none}
+#kSky{position:absolute;inset:0;overflow:hidden}#dss,#dss0{position:absolute;display:none;max-width:none;user-select:none;pointer-events:none;filter:brightness(1.3)}#taivas2{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#kTop{position:absolute;left:18px;top:14px;right:110px;pointer-events:none;z-index:1}#kTop select{pointer-events:auto;font-size:17px;font-weight:600;max-width:100%}#kSulje{position:absolute;right:18px;top:14px;z-index:3}
+#kPaneeli{position:absolute;right:18px;top:72px;bottom:18px;width:354px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2a353e transparent;background:rgba(7,10,13,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--edge);border-radius:18px;padding:20px 20px 16px;z-index:2}
+#kPaneeli h2{font-size:28px}#kVerdict{color:var(--dim);margin:4px 0 14px}#kVerdict.yes{color:var(--mint)}
+.kr{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:7px 0}.kr span{color:var(--dim)}.kr b{font-weight:500;font-size:21px;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}.kr button{padding:0 14px}
+#kYht{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding:10px 0 16px}#kYht select{width:100%;padding-left:14px;font-size:15px;background-position:right 10px center;padding-right:26px}#kYht button{padding:0 8px}
+#kPaneeli dl{margin:0 0 14px}#kPaneeli dt,#kPaneeli dd{padding:6px 0}
+#kPar{border-top:1px solid var(--line);padding:12px 0 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px 10px}#kPar[hidden]{display:none}#kPar label{display:grid;gap:3px;font-size:14px;color:var(--dim)}#kPar label:nth-of-type(3){grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px}#kPar input[type=number]{width:100%;min-height:44px;border:1px solid var(--edge);border-radius:22px;background:var(--glass);padding:0 14px;font-size:16px;color:var(--ink)}#kPar select{width:100%;font-size:15px;color:var(--ink);padding-left:14px}#kPar p{grid-column:1/-1;font-variant-numeric:tabular-nums}
+#kLinkit{display:flex;flex-wrap:wrap;gap:6px 20px;border-top:1px solid var(--line);padding-top:12px}
+#kPalkki{position:absolute;left:18px;right:390px;bottom:16px;z-index:1;display:grid;gap:8px}
+#kTilat{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px 0}#kTilat button{flex:none}#kTilat [hidden]{display:none}
+.kl{display:grid;grid-template-columns:7.4em minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px;color:#c9d4d9}#kAika{font-variant-numeric:tabular-nums;white-space:nowrap}#kPalkki,#kTieto{text-shadow:0 1px 6px #05070a}
+#kohde::after{content:"";position:absolute;inset:auto 0 0;height:210px;background:linear-gradient(transparent,rgba(5,7,10,.82) 70%);pointer-events:none}
+@media(max-width:859px){#kohde{overflow-y:auto}#kohde::after{display:none}#kSky{position:relative;inset:auto;height:46svh;min-height:300px}#kPalkki{position:relative;inset:auto;padding:10px 18px 4px}#kPaneeli{position:relative;inset:auto;width:auto;margin:10px 18px 24px;overflow:visible}}
+</style>
+<section id="kohde" hidden role="dialog" aria-label="Kohdenäkymä">
+  <div id="kTop"><select id="kValinta" aria-label="Kohde"></select></div><button id="kSulje">Sulje</button>
+  <div id="kSky"><img id="dss0" alt=""><img id="dss" alt=""><canvas id="taivas2" role="img" aria-label="Taivas kohteen ympärillä"></canvas></div>
+  <div id="kPalkki">
+    <div id="kTilat" role="group" aria-label="Näkymä"><button data-m="kentta">Kuvakenttä</button><button data-m="kartta">Tähtikartta</button><button data-m="koti">Kotitaivas</button></div>
+    <label class="kl">Zoomaus<input id="kZoom" type="range" min="0" max="1000" value="500"><span></span></label>
+    <div class="kl"><span id="kAika"></span><input id="kSlide" type="range" min="0" max="1440" step="5" value="0" aria-label="Aika seuraavan vuorokauden aikana"><button id="kNyt">Nyt</button></div>
+    <p class="s" id="kTieto"></p>
+  </div>
+  <div id="kPaneeli">
+    <h2 id="kNimi"></h2><p id="kVerdict"></p>
+    <div class="kr"><span>RA</span><b id="kRa"></b><button data-c="ra">Kopioi</button></div>
+    <div class="kr"><span>Dek</span><b id="kDec"></b><button data-c="dec">Kopioi</button></div>
+    <div id="kYht"><button class="pri" data-c="both">Kopioi molemmat</button><select id="kMuoto" aria-label="Koordinaattien muoto"><option value="kaksoispiste">J2000, 10:38:47</option><option value="hms">J2000, 10h 38m 47s</option><option value="aste">J2000, asteina</option><option value="jnow">JNow, 10:38:47</option></select></div>
+    <dl id="kFaktat"></dl>
+    <div id="kPar"><label>Polttoväli, mm<input id="kMm" type="number" min="10" max="20000" step="1" inputmode="numeric"></label><label>Kenno<select id="kKenno"></select></label><label>Kierto<input id="kKierto" type="range" min="0" max="180" step="1"></label><p class="s">Kuvakenttä <b id="kKentta" style="color:var(--ink);font-weight:500"></b></p></div>
+    <div id="kLinkit"></div>
+  </div>
+</section>
+<footer class="band s" style="border-top:1px solid var(--line)"><div class="cols">
+<p><b>Mikä on reaaliaikaista</b>Auringon, Kuun ja kohteiden paikat lasketaan selaimessa juuri tälle hetkelle. <span id="lista"></span></p>
+<p><b>Näin näkyvyys lasketaan</b>Taivas lasketaan pimeäksi, kun Aurinko on yli 12° horisontin alapuolella. Kellonajat ovat laitteesi ajassa. Kirkkaudet ovat viimeisiä ilmoitettuja arvoja ja voivat muuttua nopeasti. Komeettojen kirkkaus on harrastajahavaintojen mediaani ja paikka NASAn JPL:n laskema. Paikkasi pysyy selaimessasi. Pilviennustetta varten sen koordinaatit lähetetään Open-Meteolle.</p>
+<p><b>Laukaisut</b>Raketin rata arvioidaan laukaisupaikasta ja radan kaltevuudesta, joten kellonaika voi heittää parikymmentä minuuttia. Mukaan otetaan ylilennot, jotka nousevat yli 10° korkeuteen, kun raketti on auringonvalossa ja taivas hämärä. Pelkkä ylilento ei takaa näytöstä: näyttävin on hetki, jolloin raketti päästää polttoainetta.</p>
+<p><b>Lähteet</b><a href="https://www.rochesterastronomy.org/supernova.html">Latest Supernovae</a> (supernovat ja purkaukset), <a href="https://cobs.si/">COBS</a> ja <a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a> (komeetat), <a href="https://www.aavso.org/">AAVSO</a> (T CrB), <a href="https://thespacedevs.com/">Launch Library 2</a> (laukaisut), <a href="https://celestrak.org/">CelesTrak</a> (satelliittien radat), <a href="https://open-meteo.com/">Open-Meteo</a> (pilviennuste), <a href="https://alasky.cds.unistra.fr/hips-image-services/hips2fits">CDS hips2fits</a> (taivaskuvat, Digitized Sky Survey), <a href="https://github.com/matteason/live-cloud-maps">Live cloud maps</a> (pilvikuva, sisältää muokattua EUMETSAT-dataa / contains modified EUMETSAT data). Maapallon kuvat: NASA. Tähdet ja kuviot: d3-celestial.</p>
+</div></footer>
+
+<script src="astro.js"></script>
+<script src="lennot.js"></script>
+<script src="textures.js"></script>
+<script src="sky.js"></script>
+<script src="musiikki.js"></script>
+<script src="kohde.js"></script>
+<script>
+(async () => {
+const DATA = await fetch("events.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
+if (!DATA?.events?.length) { document.getElementById("otsikko").textContent = "Ilmiölistaa ei saatu ladattua"; document.getElementById("tila").textContent = "Lataa sivu hetken päästä uudelleen. Jos avasit tiedoston suoraan levyltä, sivu tarvitsee palvelimen."; return; }
+const EVENTS = DATA.events;
+const $ = id => document.getElementById(id), R = Astro.R, HOUR = 36e5, STEP = 3e5, N = 288, DARK = -12;
+const CITIES = [["Helsinki",60.17,24.94],["Espoo",60.21,24.66],["Hämeenlinna",61.00,24.46],["Joensuu",62.60,29.76],["Jyväskylä",62.24,25.75],["Kajaani",64.23,27.73],["Kokkola",63.84,23.13],["Kouvola",60.87,26.70],["Kuopio",62.89,27.68],["Lahti",60.98,25.66],["Lappeenranta",61.06,28.19],["Maarianhamina",60.10,19.94],["Mikkeli",61.69,27.27],["Oulu",65.01,25.47],["Pori",61.49,21.80],["Rovaniemi",66.50,25.73],["Seinäjoki",62.79,22.84],["Tampere",61.50,23.76],["Turku",60.45,22.27],["Utsjoki",69.91,27.03],["Vaasa",63.10,21.62]];
+const OBS = [["Mauna Kea",19.83,-155.47],["Siding Spring",-31.27,149.07],["Xinglong",40.40,117.58],["Hanle",32.78,78.96],["Wise, Israel",30.60,34.76],["Sutherland",-32.38,20.81],["La Palma",28.76,-17.89],["Paranal",-24.63,-70.40],["Kitt Peak",31.96,-111.60]];
+const KINDS = [["all","Kaikki"],["sn","Supernovat"],["nova","Novat"],["kom","Komeetat"],["len","Lennot"],["met","Tähdenlennot"]];
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const st = { sel: null, off: 0, kind: "all", sort: "best", place: ["Helsinki",60.17,24.94], gear: 17, raja: 25 };
+const D0 = 3.18, FOC = 2.747; let full = false, spin = false, figs = true, deco = true;
+let t0 = Date.now(), view = { lat: 45, lon: 25, d: D0, tilt: 0 }, goal = null, dirty = true, playing = false, clouds = null, plans = {};
+try { const s = JSON.parse(localStorage.getItem("kohdemaapallo") || "{}"); if (Array.isArray(s.place)) st.place = s.place; if (s.gear) st.gear = +s.gear; if (s.raja) st.raja = +s.raja; } catch (e) {}
+const save = () => { try { localStorage.setItem("kohdemaapallo", JSON.stringify({ place: st.place, gear: st.gear, raja: st.raja })); } catch (e) {} };
+
+// --- muotoilu
+const p2 = n => String(n).padStart(2, "0"), hm = t => { const d = new Date(t); return p2(d.getHours()) + "." + p2(d.getMinutes()); };
+const dm = t => { const d = new Date(t); return d.getDate() + "." + (d.getMonth() + 1) + "."; };
+const num = (x, n = 1) => x.toFixed(n).replace(".", ","), esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const day0 = t => new Date(new Date(t).toDateString()).getTime();
+const when = t => day0(t) === day0(t0) ? "tänään" : new Date(t).getHours() < 9 ? "ensi yönä" : "huomenna";
+const dir = a => ["pohjoisessa","koillisessa","idässä","kaakossa","etelässä","lounaassa","lännessä","luoteessa"][Math.round(a / 45) % 8];
+const dur = ms => { const m = Math.round(ms / 6e4); return Math.floor(m / 60) + " h" + (m % 60 ? " " + m % 60 + " min" : ""); };
+const utc = s => Date.parse(s + "T00:00:00Z"), ago = s => Math.max(0, Math.floor((t0 - utc(s)) / 864e5));
+
+// --- laskenta
+for (const e of EVENTS) if (e.k === "len") continue; else if (e.eph) e.tab = e.eph.map(r => ({ t: utc(r[0]), ra: r[1], dec: r[2] })); else e.p = { ra: Astro.hms(e.ra), dec: Astro.dms(e.de) };
+const at = (e, t) => {
+  if (!e.tab) return { ...e.p, mag: e.mag };
+  return { ...Astro.valissa(e.tab, t), mag: e.mag };
+};
+const suns = new Map();
+const sunGrid = (la, lo) => { const k = la + "," + lo + "," + t0; if (!suns.has(k)) { if (suns.size > 40) suns.clear(); suns.set(k, Array.from({ length: N + 1 }, (_, i) => Astro.altaz(Astro.sun(t0 + i * STEP), t0 + i * STEP, la, lo).alt)); } return suns.get(k); };
+const track = (e, la, lo, lim) => {
+  const sun = sunGrid(la, lo), p = Astro.precess(at(e, t0 + 12 * HOUR), t0), alt = [], win = []; let max = -90, best = null, dark = false, on = null;
+  for (let i = 0; i <= N; i++) {
+    const t = t0 + i * STEP, a = Astro.altaz(p, t, la, lo), ok = a.alt >= lim && sun[i] < DARK;
+    alt.push(a.alt); if (a.alt > max) max = a.alt; if (sun[i] < DARK) dark = true;
+    if (ok && (!best || a.alt > best.alt)) best = { t, ...a };
+    if (ok && on === null) on = t; if (on !== null && (!ok || i === N)) { win.push([on, ok ? t : t - STEP]); on = null; }
+  }
+  const W = win.filter(w => w[1] > w[0]), l = W[W.length - 1]; let end = l ? l[1] : 0; // ikkuna voi jatkua vuorokauden rajan yli
+  if (l && end === t0 + N * STEP) for (let i = 1; i <= N; i++) { const t = end + STEP; if (Astro.altaz(p, t, la, lo).alt < lim || Astro.altaz(Astro.sun(t), t, la, lo).alt >= DARK) break; end = t; }
+  return { alt, sun, max, best, dark, win: W, end, p };
+};
+const whenD = t => { const d = Math.round((day0(t) - day0(t0)) / 864e5); return d < 2 ? when(t) : dm(t); };
+const RATA = new Map(), rata = e => { if (!RATA.has(e)) RATA.set(e, Lennot.rata(e)); return RATA.get(e); };
+const gone = e => e.k === "len" && e.t && t0 > Date.parse(e.t) + Lennot.SEURANTA;
+const judgeLen = e => {
+  const [, la, lo] = st.place, T = e.t ? Date.parse(e.t) : t0, no = v => ({ ok: false, v, lista: [], win: [], when: T });
+  if (!e.gp && e.inc == null) return no("Näkyvyyttä ei voi arvioida: rataa ei ole kerrottu"); if (!e.gp && !e.tarkka) return no("Lähtöaika tarkentuu myöhemmin");
+  const r = Lennot.ylilennot(e, la, lo, Math.max(t0, T), e.gp ? t0 + 48 * HOUR : T + Lennot.SEURANTA), p = r.lista[0], m = Math.round(r.max);
+  if (!p) return no(r.max < 0 ? "Ei näy: rata kulkee liian kaukaa" : !r.ylla ? "Ei näy: jää " + m + "° korkeuteen" : !r.pimea ? "Ei näy: ylilento osuu valoisaan aikaan" : "Ei näy: ylilennon aikana Maan varjossa");
+  const now = p.a <= t0 + 6e4, best = r.lista.reduce((a, b) => b.top.alt > a.top.alt ? b : a), n = r.lista.length;
+  return { ...r, ok: true, now, win: r.lista.map(q => [q.a, q.b]), when: e.gp ? p.a : T, v: (e.gp ? (now ? "Näkyy nyt" : "Näkyy " + whenD(p.a) + " klo " + hm(p.a) + "–" + hm(p.b)) : "Voi näkyä " + whenD(best.a) + " noin klo " + hm(best.a) + "–" + hm(best.b)) + ", enintään " + Math.round((e.gp ? p : best).top.alt) + "° " + dir((e.gp ? p : best).top.az) + (e.gp && n > 1 ? ", yhteensä " + n + " ylilentoa" : "") };
+};
+const judge = e => {
+  if (e.k === "len") return judgeLen(e);
+  const [, la, lo] = st.place, r = track(e, la, lo, st.raja), mag = at(e, t0).mag; r.mag = mag; r.now = r.win.length > 0 && r.win[0][0] === t0;
+  const span = r.win.map((w, i) => { const z = i === r.win.length - 1 ? r.end : w[1]; return w[0] === t0 ? "klo " + hm(z) + " asti" : when(w[0]) + " klo " + hm(w[0]) + "–" + hm(z); });
+  const no = v => Object.assign(r, { ok: false, v });
+  if (e.to && t0 > utc(e.to) + 864e5) return no("Parvi on ohi tältä vuodelta");
+  if (e.from && t0 < utc(e.from)) return no("Ei vielä aktiivinen: alkaa " + dm(utc(e.from)) + ", huippu " + e.peak);
+  if (r.max < 0) return no("Ei näy: ei nouse horisontin yläpuolelle");
+  if (r.max < st.raja) return no("Ei näy: nousee enintään " + Math.round(r.max) + "° korkeuteen");
+  if (!r.dark) return no("Ei näy: yö ei pimene tarpeeksi");
+  if (!r.win.length) return no("Ei näy: korkealla vain valoisaan aikaan");
+  if (mag > st.gear) return no("Liian himmeä valitulle kalustolle, muuten " + span.join(" ja "));
+  return Object.assign(r, { ok: true, v: (r.now ? "Näkyy nyt, " : "Näkyy ") + span.join(" ja ") });
+};
+
+// --- maapallo ja 3D-avaruus: perspektiivikamera, yksikkönä Maan säde
+const cv = $("gl"), ov = $("ov"), c2 = ov.getContext("2d"), gl = cv.getContext("webgl2", { antialias: false, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true });
+const vec = (la, lo) => [Math.cos(la * R) * Math.cos(lo * R), Math.cos(la * R) * Math.sin(lo * R), Math.sin(la * R)], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], mix = (a, x, b, y) => [0, 1, 2].map(i => a[i] * x + b[i] * y);
+const WIDE = matchMedia("(min-width:980px)");
+const frame = () => { // pallon keskipiste ja mittakaava näkymässä
+  const w = ov.clientWidth, h = ov.clientHeight; if (full) return { x: w / 2, y: (h - 60) / 2, H: Math.min(w, h - 90) / 2 };
+  if (!WIDE.matches) return { x: w / 2, y: h * .49, H: Math.min(w, h) / 2 };
+  const free = $("side").getBoundingClientRect().left - 20; return { x: free / 2, y: h * .43, H: Math.min(free * .52, h * .43) };
+}, half = () => frame().H;
+const cam = () => { // C = paikka, E = oikea, U = ylös, W = katselusuunta
+  const f = vec(view.lat, view.lon), E = [-Math.sin(view.lon * R), Math.cos(view.lon * R), 0], n = [f[1] * E[2] - f[2] * E[1], f[2] * E[0] - f[0] * E[2], f[0] * E[1] - f[1] * E[0]], c = Math.cos(view.tilt * R), s = Math.sin(view.tilt * R);
+  return { E, U: mix(n, c, f, s), W: mix(f, -c, n, s), C: mix(f, view.d, f, 0) };
+};
+const hit = (x, y) => { // ruudun piste -> maanpinnan piste
+  const K = cam(), m0 = frame(), h = m0.H, a = (x - m0.x) / h, b = (m0.y - y) / h, v = [0, 1, 2].map(i => a * K.E[i] + b * K.U[i] + FOC * K.W[i]), l = Math.hypot(...v), rd = v.map(q => q / l), m = dot(K.C, rd), q = m * m - view.d * view.d + 1;
+  return q <= 0 || m > 0 ? null : mix(K.C, 1, rd, -m - Math.sqrt(q));
+};
+let U = null, SK = null, ready = 0, live = false, decoIn = false;
+if (gl) {
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); return o; };
+  const prog = (v, f) => { const p = gl.createProgram(), u = {}; gl.attachShader(p, sh(gl.VERTEX_SHADER, "#version 300 es\n" + v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, "#version 300 es\nprecision highp float; out vec4 o;\n" + f)); gl.linkProgram(p); return { p, u: n => n in u ? u[n] : (u[n] = gl.getUniformLocation(p, n)) }; };
+  U = prog(`void main(){vec2 p=vec2(gl_VertexID%2,gl_VertexID/2)*4.-1.;gl_Position=vec4(p,0,1);}`, `
+  uniform vec2 uRes; uniform float uH,uFo,uMin,uCl,uSky,uDa,uFi; uniform vec3 uE,uU,uW,uC,uS,uO,uM; uniform sampler2D tD,tN,tT,tC;
+  const vec3 G=vec3(.42,.93,.76);
+  void main(){
+    vec2 q=(gl_FragCoord.xy-uRes)/uH; vec3 rd=normalize(q.x*uE+q.y*uU+uFo*uW);
+    float b=dot(uC,rd), r=length(uC-b*rd), px=max(-b,.2)/(uH*uFo); vec3 side=normalize(uC-b*rd);
+    float lit=smoothstep(-.35,.5,dot(side,uS)); vec3 air=vec3(.33,.6,1.);
+    // tausta: ilmakehän hehku, Aurinko ja Kuu
+    float halo=b<0.?exp(-max(r-1.,0.)*mix(26.,34.,uSky))*(.1+.75*lit):0.; vec3 bg=air*halo; float ba=clamp(halo,0.,1.);
+    if(uSky>.5){ float sd=max(dot(rd,uS),0.); vec3 sun=vec3(1.,.93,.8)*(smoothstep(.999975,.999985,sd)*2.+pow(sd,6000.)*.9+pow(sd,500.)*.35+pow(sd,40.)*.10); bg+=sun; ba=clamp(ba+sun.r,0.,1.);
+      vec3 oc=uC-uM; float mb=dot(oc,rd), mh=length(oc-mb*rd)/.2727; if(mb<0.&&mh<1.){ vec3 mn=normalize(oc-mb*rd-rd*sqrt(1.-mh*mh)*.2727); bg=vec3(.93,.9,.86)*(.04+pow(max(dot(mn,uS),0.),.6)); ba=1.; } }
+    float hq=max(0.,1.-r*r); vec3 P=(b<0.&&r<1.)?uC+(-b-sqrt(hq))*rd:side; float z=max(dot(P,-rd),0.);
+    float u=atan(P.y,P.x)/6.2831853+.5, u2=fract(u+.5)-.5; u=fwidth(u)<=fwidth(u2)+1e-6?u:u2; vec2 uv=vec2(u,.5-asin(clamp(P.z,-1.,1.))/3.14159265);
+    vec3 d=pow(texture(tD,uv).rgb,vec3(1.7)), n=texture(tN,uv).rgb;
+    vec2 e2=vec2(1./2048.,0.); float hx=texture(tT,uv+e2).r-texture(tT,uv-e2).r, hy=texture(tT,uv+e2.yx).r-texture(tT,uv-e2.yx).r;
+    vec3 ea=normalize(vec3(-P.y,P.x,1e-5)), no=cross(P,ea); vec3 Q=normalize(P-ea*hx*1.6+no*hy*1.6);
+    float s=dot(P,uS), day=smoothstep(-.12,.12,s), l=max(dot(Q,uS),0.), sea=smoothstep(.0,.05,d.b-d.r*1.25);
+    vec3 c=d*(.05+1.75*pow(l,.75))*day;
+    c+=sea*day*vec3(1.,.93,.8)*(pow(max(dot(reflect(-uS,P),-rd),0.),60.)*.45+pow(max(dot(reflect(-uS,P),-rd),0.),9.)*.05);
+    c+=vec3(1.,.45,.2)*d*exp(-s*s*160.)*.5;
+    float city=max(n.r-.55*n.b,0.); c+=(1.-day)*(d*vec3(.055,.07,.12)+vec3(.006,.008,.018)+vec3(1.,.72,.42)*pow(city*2.6,1.3)*2.1);
+    if(uCl>0.){ vec2 sh=vec2(dot(uS,ea),-dot(uS,no))*vec2(.0016,.0032); float k=smoothstep(.04,.95,texture(tC,uv).r)*uCl, w=smoothstep(.1,.75,texture(tC,uv+sh).r)*uCl;
+      c*=1.-.45*w*day; vec3 cc=mix(vec3(1.,.62,.4),vec3(1.),smoothstep(.0,.3,s))*(.018+1.02*pow(max(s,0.),.7)); c=mix(c,cc,k*.88); }
+    c=mix(c,air*(.06+.9*day),pow(1.-z,3.2)*(.18+.6*lit)); c=pow(c,vec3(1./2.1));
+    float sa=asin(clamp(s,-1.,1.))*57.29578, oa=asin(clamp(dot(P,uO),-1.,1.))*57.29578;
+    float m1=(uDa-sa)/max(fwidth(sa),1e-4), m2=(oa-uMin)/max(fwidth(oa),1e-4), m=min(m1,m2), v=clamp(m+.5,0.,1.);
+    c=mix(c,G,v*mix(.13+.15*smoothstep(uMin,75.,oa),.045,1.-uFi)); c=mix(c,vec3(.72,1.,.9),v*(1.-smoothstep(1.2,2.6,m))*.95*smoothstep(.03,.22,z));
+    c=mix(c,vec3(1.),(1.-smoothstep(.5,1.4,abs(m2)))*(1.-v)*.42*smoothstep(.03,.22,z));
+    if(uSky>.5){ float sb=dot(uC,uS), sr=length(uC-sb*uS), vis=sb>0.?1.:smoothstep(.997,1.004,sr); c+=vec3(1.,.86,.66)*(pow(max(dot(rd,uS),0.),300.)*.5+pow(max(dot(rd,uS),0.),30.)*.10)*vis; }
+    float e=b<0.?clamp((1.-r)/px+.5,0.,1.):0.; o=vec4(mix(bg,c,e),mix(ba,1.,e));
+  }`);
+  // oikeat tähdet ja kuvioviivat äärettömyydessä, Maa peittää ne
+  SK = prog(`layout(location=0) in vec4 a; uniform vec3 uE,uU,uW; uniform vec2 uAsp,uOff; uniform float uFo,uG,uPx; out vec3 s; out vec2 k;
+  void main(){ float lo=radians(a.x-uG), la=radians(a.y); s=vec3(cos(la)*cos(lo),cos(la)*sin(lo),sin(la)); float z=dot(s,uW); gl_Position=vec4(vec2(dot(s,uE),dot(s,uU))*uFo*uAsp+uOff*z,0.,z); gl_PointSize=clamp(1.9+(5.8-a.z)*.8,2.1,9.)*uPx; k=vec2(clamp(1.3-a.z*.12,.55,1.),a.w); if(z<=0.) gl_Position=vec4(2.,2.,2.,1.); }`,
+  `in vec3 s; in vec2 k; uniform vec3 uC; uniform float uLn; void main(){ vec3 rd=normalize(s); float b=dot(uC,rd), r=length(uC-b*rd); if(b<0.&&r<1.004) discard; float air=b<0.?1.-.75*exp(-(r-1.)*30.):1.;
+  if(uLn>.5){ o=vec4(.36,.46,.56,1.)*.6*air; return; } float g=smoothstep(.5,.08,length(gl_PointCoord-.5)); vec3 c=mix(vec3(.68,.8,1.),vec3(1.,.78,.55),smoothstep(-.1,1.5,k.y)); o=vec4(c,1.)*g*k.x*air; }`);
+  const buf = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(d), gl.STATIC_DRAW); return b; };
+  SK.st = buf(SKY.stars); SK.ln = buf(SKY.lines);
+  const put = (unit, img) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); const x = gl.getExtension("EXT_texture_filter_anisotropic"); if (x) gl.texParameteri(gl.TEXTURE_2D, x.TEXTURE_MAX_ANISOTROPY_EXT, 8); };
+  gl.useProgram(U.p); [["tD","day"],["tN","night"],["tT","topo"]].forEach(([u, k], i) => { gl.uniform1i(U.u(u), i); const im = new Image(); im.onload = () => { put(i, im); ready++; dirty = true; }; im.src = TEX[k]; }); gl.uniform1i(U.u("tC"), 3);
+  const cl = new Image(); cl.crossOrigin = "anonymous"; cl.onload = () => { put(3, cl); live = true; $("deco").textContent = "Pilvet"; note(); dirty = true; }; cl.src = "https://clouds.matteason.co.uk/images/2048x1024/clouds.jpg"; // toimii vain, kun sivu saa hakea ulkoa
+  const dc = new Image(); dc.onload = () => { if (!live) put(3, dc); decoIn = true; dirty = true; }; dc.src = SKY.clouds;
+}
+const note = () => { $("cloudNote").hidden = !full || !deco || live; };
+const time = () => (st.off ? t0 : Date.now()) + st.off * 6e4;
+const cur = () => EVENTS.find(e => e.id === st.sel) || EVENTS[0];
+const draw = () => {
+  const w = ov.clientWidth, h = ov.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2), t = time(); if (!w || !h) return;
+  const gs = Math.min(dpr, Math.sqrt(2.4e6 / (w * h))), size = (c, k) => { const a = Math.round(w * k), b = Math.round(h * k); if (c.width !== a || c.height !== b) { c.width = a; c.height = b; } }; size(cv, gs); size(ov, dpr);
+  const K = cam(), Q = frame(), H = Q.H, ear = (p, tt) => { const q = Astro.under(p, tt); return vec(q.lat, q.lon); }, S = ear(Astro.sun(t), t), M = ear(Astro.moon(t), t).map(v => v * 60.3), F = cur().k === "len", E = cur(), sat = F ? rata(E)(t) : null, pj = F ? null : at(E, t), pn = F ? null : Astro.precess(pj, t), ob = F ? sat || (E.pad ? { lat: E.pad[0], lon: E.pad[1] } : { lat: 0, lon: 0 }) : Astro.under(pn, t), O = vec(ob.lat, ob.lon), OJ = F ? null : ear(pj, t);
+  if (U && ready === 3) {
+    const v3 = (p, o) => { for (const k in o) gl.uniform3fv(p.u(k), o[k]); }, f1 = (p, o) => { for (const k in o) gl.uniform1f(p.u(k), o[k]); };
+    gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND);
+    gl.useProgram(SK.p); v3(SK, { uE: K.E, uU: K.U, uW: K.W, uC: K.C }); gl.uniform2f(SK.u("uAsp"), 2 * H / w, 2 * H / h); gl.uniform2f(SK.u("uOff"), 2 * Q.x / w - 1, 1 - 2 * Q.y / h); gl.blendFunc(gl.ONE, gl.ONE); gl.enableVertexAttribArray(0);
+    f1(SK, { uFo: FOC, uG: Astro.gmst(t), uPx: gs, uLn: 1 }); if (full && figs) { gl.bindBuffer(gl.ARRAY_BUFFER, SK.ln); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.LINES, 0, SKY.lines.length / 2); }
+    f1(SK, { uLn: 0 }); gl.bindBuffer(gl.ARRAY_BUFFER, SK.st); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.POINTS, 0, SKY.stars.length / 4);
+    gl.disableVertexAttribArray(0); gl.useProgram(U.p); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform2f(U.u("uRes"), Q.x * gs, (h - Q.y) * gs);
+    f1(U, { uH: H * gs, uFo: FOC, uMin: F ? (sat ? 90 - Lennot.nakoala(sat.h) : 91) : st.raja, uDa: F ? Lennot.HAMARA : DARK, uSky: 1, uFi: full ? 0 : .62, uCl: live && (!full || deco) ? 1 : full && deco && decoIn ? .85 : 0 }); v3(U, { uE: K.E, uU: K.U, uW: K.W, uC: K.C, uS: S, uO: O, uM: M }); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  c2.setTransform(dpr, 0, 0, dpr, 0, 0); c2.clearRect(0, 0, w, h); c2.font = '500 14.5px "Familjen Grotesk",system-ui,sans-serif'; c2.textBaseline = "middle"; c2.lineCap = "round"; c2.lineJoin = "round";
+  if (!gl) { c2.fillStyle = "#9fadb5"; c2.fillText("Selaimesi ei tue WebGL 2 -grafiikkaa, joten palloa ei voi piirtää.", 12, h / 2); return; }
+  const scr = v => { const z = dot(v, K.W); return z < .02 ? null : [Q.x + H * FOC * dot(v, K.E) / z, Q.y - H * FOC * dot(v, K.U) / z]; };
+  const behind = v => { const l = Math.hypot(...v), b = dot(K.C, v) / l; return b < 0 && view.d * view.d - b * b < 1 && l > -b; }, inside = p => p && p[0] > 0 && p[1] > 0 && p[0] < w && p[1] < h;
+  const used = [], label = (x, y, name, gap) => {
+    const tw = c2.measureText(name).width, bx = x + gap + tw > w - 4 ? x - gap - tw : x + gap; if (used.some(q => bx < q[0] + q[2] + 6 && bx + tw + 6 > q[0] && Math.abs(y - q[1]) < 18)) return;
+    used.push([bx, y, tw]); c2.lineWidth = 3.5; c2.strokeStyle = "rgba(4,6,8,.8)"; c2.strokeText(name, bx, y); c2.fillStyle = "#fff"; c2.fillText(name, bx, y);
+  };
+  const sees = (P, lim) => dot(P, O) > Math.sin(lim * R) && dot(P, S) < Math.sin(DARK * R);
+  const beam = (P, wide, col) => { let a = null; const far = full ? 9 : .9, n = 44; for (let i = 0; i <= n; i++) { const v = mix(mix(P, 1.002, O, far * (i / n) ** 2), 1, K.C, -1), b = behind(v) ? null : scr(v); if (a && b) { c2.globalAlpha = (1 - i / (n + 1)) ** 1.3; c2.strokeStyle = col; c2.lineWidth = wide; c2.beginPath(); c2.moveTo(...a); c2.lineTo(...b); c2.stroke(); } a = b; } c2.globalAlpha = 1; };
+  const mark = (la, lo, name, kind) => {
+    const P = vec(la, lo), lim = kind === "own" ? st.raja : 25, on = F ? !!sat && Lennot.kulma(sat, la, lo).alt >= Lennot.ALARAJA && dot(P, S) < Math.sin(Lennot.HAMARA * R) : sees(P, lim);
+    if (!F) if (kind === "own" ? dot(P, O) > 0 : on && kind === "obs") beam(P, kind === "own" ? 3 : 1.4, on ? "#9be7d0" : "#9fadb5"); if (dot(P, K.C) < 1.04) return; const p = scr(mix(P, 1, K.C, -1)); if (!inside(p)) return;
+    c2.beginPath(); c2.arc(p[0], p[1], kind === "own" ? 6 : kind === "top" ? 3 : 4, 0, 7); c2.fillStyle = kind === "top" ? "#fff" : on ? "#9be7d0" : "#080a0d"; c2.fill(); c2.lineWidth = kind === "own" ? 2.5 : 1.5; c2.strokeStyle = "#fff"; c2.stroke(); label(p[0], p[1], name, 12);
+  };
+  if (F) {
+    const f = rata(E), T = E.t && Date.parse(E.t), a = E.gp ? t - 3e5 : T, b = E.gp ? t + 95 * 6e4 : T + Lennot.SEURANTA, X = q => mix(vec(q.lat, q.lon), 1 + q.h / 6371, K.C, -1), W = plans[E.id].win; let prev = null;
+    for (let i = 0; i <= 260; i++) { const tt = a + (b - a) * i / 260, q = f(tt), v = q && X(q), p = v && !behind(v) ? scr(v) : null, see = W.some(w => tt >= w[0] - 2e4 && tt <= w[1] + 2e4); if (prev && p) { c2.globalAlpha = see ? 1 : .55 * (1 - i / 360); c2.strokeStyle = see ? "#9be7d0" : "#fff"; c2.lineWidth = see ? 4 : 1.5; c2.beginPath(); c2.moveTo(...prev); c2.lineTo(...p); c2.stroke(); } prev = p; } c2.globalAlpha = 1;
+    mark(st.place[1], st.place[2], st.place[0], "own"); if (E.pad) mark(E.pad[0], E.pad[1], sat ? E.c.split(",")[0] : E.c.split(",")[0] + ", lähtö " + whenD(T) + (E.tarkka ? " klo " + hm(T) : ""), "obs");
+    if (sat) { const v = X(sat), p = behind(v) ? null : scr(v), h = mix(vec(st.place[1], st.place[2]), 1.002, K.C, -1), g = behind(h) || dot(vec(st.place[1], st.place[2]), K.C) < 1.02 ? null : scr(h); if (p && g && Lennot.kulma(sat, st.place[1], st.place[2]).alt >= Lennot.ALARAJA) { c2.strokeStyle = "#9be7d0"; c2.lineWidth = 2; c2.beginPath(); c2.moveTo(...g); c2.lineTo(...p); c2.stroke(); } if (inside(p)) { c2.beginPath(); c2.arc(p[0], p[1], 6, 0, 7); c2.fillStyle = "#fff"; c2.fill(); c2.lineWidth = 3; c2.strokeStyle = "#9be7d0"; c2.stroke(); label(p[0], p[1], E.n, 14); } }
+  } else { mark(st.place[1], st.place[2], st.place[0], "own"); mark(ob.lat, ob.lon, cur().n + " zeniitissä", "top"); for (const q of OBS) mark(q[1], q[2], q[0], "obs"); }
+  if (full) {
+    const p = !OJ || behind(OJ) ? null : scr(OJ); if (inside(p)) { c2.strokeStyle = "#9be7d0"; c2.lineWidth = 2; c2.beginPath(); c2.arc(p[0], p[1], 13, 0, 7); c2.stroke(); c2.beginPath(); for (const [x, y] of [[1,0],[-1,0],[0,1],[0,-1]]) { c2.moveTo(p[0] + x * 13, p[1] + y * 13); c2.lineTo(p[0] + x * 20, p[1] + y * 20); } c2.stroke(); label(p[0], p[1], cur().n + ", " + cur().c, 26); }
+    for (const [v, n, g] of [[mix(M, 1, K.C, -1), "Kuu", 14], [S, "Aurinko", 26]]) { const q = behind(v) ? null : scr(v); if (inside(q)) label(q[0], q[1], n, g); }
+  }
+};
+const turn = (lat, lon, d, tilt) => { goal = { lat: Math.max(-80, Math.min(80, lat)), lon, d, tilt }; if (calm) { for (const k in goal) if (goal[k] !== undefined) view[k] = goal[k]; goal = null; } dirty = true; };
+const zoomBy = k => { const d = 1 + ((goal?.d ?? view.d) - 1) / k; if (goal) goal.d = undefined; view.d = Math.max(full ? 1.12 : 1.25, Math.min(full ? 14 : D0, d)); dirty = true; };
+
+// --- näkymät
+const listed = () => {
+  const a = EVENTS.filter(e => !gone(e) && (st.kind === "all" ? e.k !== "len" || plans[e.id].ok : e.k === st.kind)), P = plans, f = e => e.found ? utc(e.found) : 0, g = e => e.k === "len" ? -100 + (P[e.id].when - t0) / 1e9 : e.wait ? 98 : P[e.id].mag ?? 99;
+  const by = { best: (x, y) => P[y.id].ok - P[x.id].ok || g(x) - g(y), new: (x, y) => (y.k === "len") - (x.k === "len") || f(y) - f(x), mag: (x, y) => g(x) - g(y) };
+  return a.sort(by[st.sort]);
+};
+const age = e => e.wait ? "odottaa purkausta" : e.found ? "löydetty " + dm(utc(e.found)) + ", " + (ago(e.found) === 1 ? "1 päivä" : ago(e.found) + " päivää") + " sitten" : e.h;
+const sky = a => { // taivaan väri Auringon korkeudesta
+  const T = [[-18, 6, 9, 14], [-12, 11, 20, 31], [-6, 24, 47, 72], [-1.5, 122, 94, 92], [3, 88, 136, 172], [14, 104, 160, 198]]; let i = 0; while (i < 4 && a > T[i + 1][0]) i++; const f = Math.min(1, Math.max(0, (a - T[i][0]) / (T[i + 1][0] - T[i][0]))); return "rgb(" + [1, 2, 3].map(k => Math.round(T[i][k] + (T[i + 1][k] - T[i][k]) * f)) + ")";
+};
+const bar = w => w.map(q => { const a = Math.max(0, (q[0] - t0) / 864e3), b = Math.min(100, (q[1] - t0) / 864e3); return a < 100 ? `<s style="left:${a.toFixed(2)}%;width:${Math.max(0, b - a).toFixed(2)}%"></s>` : ""; }).join("");
+let showAll = false;
+const row = e => { const r = plans[e.id], T = e.t && Date.parse(e.t), right = e.k === "len" ? (T ? (e.tarkka ? hm(T) : dm(T)) : "") : r.mag == null ? "" : num(r.mag) + " mag", meta = [e.found || e.k === "len" ? e.h : e.k === "kom" ? "komeetta, " + e.c : e.c, e.k === "len" ? (T ? "lähtö " + whenD(T) : e.found ? "laukaistu " + dm(utc(e.found)) : "") : e.found ? ago(e.found) + " pv sitten" : e.wait ? "ei vielä purkautunut" : e.k === "met" ? "huippu " + e.peak : ""].filter(Boolean).join(" · ");
+  return `<li><button data-id="${e.id}" class="${r.ok ? "yes" : "no"}" aria-current="${e.id === st.sel}"><svg aria-hidden="true"><use href="#i-${e.k}"/></svg><b>${esc(e.n)}</b><b>${right}</b><i>${e.added && ago(e.added) < 2 ? "<em>uusi</em>" : ""}${esc(meta)}</i><span class="v">${r.v}</span>${r.ok ? `<u>${bar(r.win)}</u>` : ""}</button></li>`; };
+const showList = () => {
+  const a = listed(), yes = a.filter(e => plans[e.id].ok), no = a.filter(e => !plans[e.id].ok), open = showAll || !yes.length || no.some(e => e.id === st.sel);
+  $("list").innerHTML = yes.map(row).join("") + (yes.length && no.length ? `<li class="more"><button id="more" aria-expanded="${open}">${open ? "Piilota" : "Näytä"} ${no.length} ilmiötä, jotka eivät näy sinulta</button></li>` : "") + (open ? no.map(row).join("") : "");
+  $("kohde3d").innerHTML = [[1, "Näkyy sinulta"], [0, "Ei näy sinulta"]].map(g => `<optgroup label="${g[1]}">${EVENTS.filter(e => !gone(e) && +plans[e.id].ok === g[0]).map(e => `<option value="${e.id}">${esc(e.n)}</option>`).join("")}</optgroup>`).join(""); $("kohde3d").value = st.sel;
+  const n = EVENTS.filter(e => !gone(e) && plans[e.id].ok && (e.k !== "len" || plans[e.id].win[0][0] < t0 + 24 * HOUR)).length, nn = EVENTS.filter(e => !gone(e) && plans[e.id].ok && plans[e.id].now).length;
+  $("otsikko").textContent = n ? `${n} ${n === 1 ? "ilmiö" : "ilmiötä"} näkyy sinulta vuorokauden sisällä` + (nn ? (n === nn ? ", myös juuri nyt" : `, ${nn} juuri nyt`) : "") : "Mikään listan ilmiöistä ei näy sinulta vuorokauden sisällä";
+};
+const showLen = () => {
+  const e = cur(), r = plans[e.id], T = e.t && Date.parse(e.t), sat = !!e.gp;
+  $("nimi").textContent = e.n; $("infoOts").textContent = "Lähtö ja ylilennot"; if (sat) $("infoOts").textContent = "Seuraavat ylilennot"; for (const i of ["verdict", "v3d"]) { $(i).textContent = r.v; $(i).className = r.ok ? "yes" : ""; } $("kohde3d").value = e.id;
+  $("kuvaus").textContent = e.d || (e.inc == null ? "Laukaisun rataa ei ole julkaistu, joten sivu ei arvaa sen näkyvyyttä." : r.ok ? "Lähdön jälkeen raketin ylin vaihe kulkee taivaan yli kirkkaana pisteenä. Jos se päästää samalla polttoainetta, taivaalla näkyy laajeneva pilvi tai spiraali." : "Rata on arvio laukaisupaikan ja kaltevuuden perusteella.");
+  const f = sat ? [["Kohde", e.h], ["Radan kaltevuus", num(e.gp[3]) + "°"]] : [["Lähtö", dm(T) + (e.tarkka ? " klo " + hm(T) + (e.t2 && Date.parse(e.t2) - T > 9e5 ? ", viimeistään klo " + hm(Date.parse(e.t2)) : "") : "")], ["Raketti", e.h], ["Lähtöpaikka", e.c], ["Radan kaltevuus", e.inc == null ? "ei tiedossa" : num(e.inc) + "°"]];
+  $("facts").innerHTML = f.map(q => `<dt>${q[0]}</dt><dd>${esc(q[1])}</dd>`).join("") + (r.ok ? `<dt>Pilvet</dt><dd>${cloudText(r)}</dd>` : "");
+  $("chartOts").textContent = r.ok ? (sat ? "Näkyvät ylilennot kahden vuorokauden aikana. Napauta, niin pallo siirtyy siihen hetkeen." : "Arvio ylilennosta, jos lähtö tapahtuu ajallaan. Napauta, niin pallo siirtyy siihen hetkeen.") : "Ei näkyviä ylilentoja valitulta paikalta.";
+  $("passes").innerHTML = r.lista.slice(0, 8).map(p => `<button data-t="${p.top.t}" style="--a:${Math.round(p.top.alt / .9)}%"><b>${whenD(p.a)} klo ${hm(p.a)}–${hm(p.b)}</b><b>${Math.round(p.top.alt)}°</b><span>${dir(p.az).replace(/ssa$/, "sta").replace(/ssä$/, "stä")}, korkeimmillaan ${dir(p.top.az)}</span><i></i></button>`).join("");
+};
+const showInfo = () => {
+  const len = cur().k === "len"; $("passes").hidden = !len; $("chart").style.display = len ? "none" : ""; $("ketju").hidden = len; if (len) return showLen(); $("chartOts").textContent = "Korkeus taivaalla seuraavan vuorokauden aikana valitulta paikalta";
+  const e = cur(), r = plans[e.id], t = time(), [, la, lo] = st.place, p = at(e, t), a = Astro.altaz(Astro.precess(p, t), t, la, lo), b = r.best, bt = b ? b.t : t, mo = Astro.moon(bt), ma = Astro.altaz(mo, bt, la, lo), lit = Math.round(Astro.lit(bt) * 100);
+  $("nimi").textContent = e.n; $("infoOts").textContent = e.k === "met" ? "Parvi taivaalla" : e.k === "kom" ? "Komeetta taivaalla" : "Näin löydät sen"; $("verdict").textContent = r.v; $("verdict").className = r.ok ? "yes" : ""; $("kuvaus").textContent = e.d;
+  const f = [...(e.found && e.h !== "ei emogalaksia" ? [["Galaksi", e.h]] : []), ["Tähdistö", e.c], ["Ajankohta", e.k === "met" ? "huippu " + e.peak : e.k === "kom" ? "viimeksi havaittu " + dm(utc(e.seen)) : age(e)]];
+  if (r.mag != null) f.push(["Kirkkaus", num(r.mag) + " mag" + (e.seen ? " (" + dm(utc(e.seen)) + ")" : "")]);
+  f.push([st.off ? "Klo " + hm(t) : "Nyt", a.alt < 0 ? "horisontin alapuolella" : Math.round(a.alt) + "° korkealla " + dir(a.az)]);
+  if (b) f.push(["Paras hetki", when(b.t) + " klo " + hm(b.t) + ", " + Math.round(b.alt) + "° " + dir(b.az)], ["Kuu silloin", lit + " % valaistu, " + (ma.alt > 0 ? Math.round(Astro.sep(mo, r.p)) + "° päässä kohteesta" + (lit > 50 ? ", haittaa himmeitä kohteita" : "") : "horisontin alapuolella")]);
+  $("facts").innerHTML = f.map(q => `<dt>${q[0]}</dt><dd>${esc(q[1])}</dd>`).join("") + `<dt>Pilvet</dt><dd>${cloudText(r)}</dd>`; $("v3d").textContent = r.v; $("v3d").className = r.ok ? "yes" : ""; $("kohde3d").value = e.id;
+};
+const cloudText = r => {
+  const link = `<a href="https://clearoutside.com/forecast/${st.place[1].toFixed(2)}/${st.place[2].toFixed(2)}">Clear Outside -ennuste</a>`;
+  if (!clouds || !r.win.length) return "katso " + link;
+  const v = clouds.t.map((t, i) => [t * 1e3, clouds.c[i]]).filter(q => r.win.some(w => q[0] >= w[0] - HOUR && q[0] <= w[1])).map(q => q[1]);
+  return v.length ? "keskimäärin " + Math.round(v.reduce((a, b) => a + b, 0) / v.length) + " % näkyvyyden aikana, " + link : "katso " + link;
+};
+const showChart = () => {
+  if (cur().k === "len") return;
+  const s = $("chart"), w = s.clientWidth, h = s.clientHeight || 340, r = plans[cur().id], [, la, lo] = st.place, B = 30, L = 0, x = i => L + (w - L) * i / N, y = a => 14 + (h - 14 - B) * (1 - a / 90); if (!w) return;
+  const path = a => { let d = "", up = false; a.forEach((v, i) => { if (v >= 0) { d += (up ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); up = true; } else up = false; }); return d; };
+  let g = `<defs><linearGradient id="taivas" gradientUnits="userSpaceOnUse" x1="0" x2="${w}">${r.sun.filter((_, i) => i % 6 === 0).map((a, i) => `<stop offset="${(i * 6 / N * 100).toFixed(1)}%" stop-color="${sky(a)}"/>`).join("")}</linearGradient><linearGradient id="maa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#05070a" stop-opacity="0"/><stop offset="1" stop-color="#05070a" stop-opacity=".55"/></linearGradient><linearGradient id="hehku" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9be7d0" stop-opacity=".42"/><stop offset="1" stop-color="#9be7d0" stop-opacity="0"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#taivas)"/><rect y="${h * .45}" width="${w}" height="${h * .55}" fill="url(#maa)"/>`;
+  for (const v of [30, 60]) g += `<line x1="0" x2="${w}" y1="${y(v)}" y2="${y(v)}" stroke="#fff" stroke-opacity=".09"/><text x="12" y="${y(v) - 6}">${v}°</text>`;
+  const every = w < 480 ? 6 : 3, first = new Date(t0); first.setMinutes(60, 0, 0);
+  for (let t = +first; t < t0 + 24 * HOUR; t += HOUR) if (new Date(t).getHours() % every === 0) { const q = x((t - t0) / STEP); if (q < w - 14 && q > 14) g += `<text x="${q.toFixed(1)}" y="${h - 10}" text-anchor="middle">${p2(new Date(t).getHours())}</text>`; }
+  const mo = r.alt.map((_, i) => { const t = t0 + i * STEP; return Astro.altaz(Astro.moon(t), t, la, lo).alt; }), mi = mo.indexOf(Math.max(...mo)), ei = r.alt.indexOf(Math.max(...r.alt)), osa = q => r.alt.map((v, i) => { const t = t0 + i * STEP; return t >= q[0] && t <= q[1] ? v : -1; });
+  r.win.forEach(q => { const o = osa(q), a = o.findIndex(v => v >= 0), b = o.length - 1 - [...o].reverse().findIndex(v => v >= 0); if (a >= 0) g += `<path d="${path(o)}L${x(b).toFixed(1)} ${h - B}L${x(a).toFixed(1)} ${h - B}Z" fill="url(#hehku)"/>`; });
+  g += `<line x1="0" x2="${w}" y1="${y(st.raja)}" y2="${y(st.raja)}" stroke="#fff" stroke-opacity=".5" stroke-dasharray="2 6"/><text x="${w - 12}" y="${y(st.raja) - 6}" text-anchor="end">taivas auki yli ${st.raja}°</text><path d="${path(mo)}" fill="none" stroke="#dfe6ea" stroke-opacity=".75" stroke-width="1.5" stroke-dasharray="1 6" stroke-linecap="round"/><path d="${path(r.alt)}" fill="none" stroke="#9be7d0" stroke-opacity=".7" stroke-width="1.5"/>`;
+  r.win.forEach(q => { g += `<path d="${path(osa(q))}" fill="none" stroke="#9be7d0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`; });
+  const lab = (i, a, txt, c, up) => a > 3 ? `<text x="${Math.min(Math.max(x(i), 60), w - 60).toFixed(1)}" y="${(up ? Math.max(y(a) - 12, 18) : y(a) + 22).toFixed(1)}" text-anchor="middle" style="fill:${c};font-size:15px;font-weight:600;paint-order:stroke;stroke:rgba(5,7,10,.65);stroke-width:4px">${txt}</text>` : "";
+  const over = r.alt[mi] > mo[mi]; g += lab(ei, r.alt[ei], esc(cur().n), "#c5f5e6", !(Math.abs(ei - mi) < 40 && !over)) + lab(mi, mo[mi], "Kuu", "#eef3f5", !over || Math.abs(ei - mi) >= 40);
+  g += `<line id="cursor" y1="0" y2="${h - B + 4}" stroke="#fff" stroke-width="1.5"/><circle id="piste" r="6" fill="#fff" stroke="#9be7d0" stroke-width="3"/>`; s.setAttribute("viewBox", `0 0 ${w} ${h}`); s.innerHTML = g; cursor();
+};
+const cursor = () => { const c = $("cursor"), w = $("chart").clientWidth, o = Math.min(1440, st.off), q = w * o / 1440, h = $("chart").clientHeight || 340, a = plans[st.sel]?.alt?.[Math.round(o / 5)] ?? -1, z = $("piste"); if (c) { c.setAttribute("x1", q + 1); c.setAttribute("x2", q + 1); z.setAttribute("cx", q + 1); z.setAttribute("cy", 14 + (h - 44) * (1 - a / 90)); z.style.display = a >= 0 ? "" : "none"; } $("chain").style.setProperty("--cur", `calc(${(o / 14.4).toFixed(2)}% - ${st.off > 1430 ? 2 : 0}px)`); };
+const showChain = () => {
+  if (cur().k === "len") return;
+  const e = cur(), rows = [[...st.place, "own"], ...OBS].map(o => { const own = o[3] === "own", tr = track(e, o[1], o[2], own ? st.raja : 25), win = tr.win; return { o, own, win: tr.win, sun: tr.sun, sum: win.reduce((a, w) => a + w[1] - w[0], 0) }; });
+  let cover = 0, gap = null, i0 = null; for (let i = 0; i < N; i++) { const t = t0 + i * STEP + 1, on = rows.some(r => !r.own && r.win.some(w => t >= w[0] && t < w[1])); if (on) cover++; }
+  $("ketjuOts").textContent = cover ? `Observatoriot voivat seurata kohdetta ${dur(cover * STEP)} vuorokaudesta` : "Yksikään näistä observatorioista ei näe kohdetta vuorokauden aikana";
+  $("chain").innerHTML = rows.map((r, i) => `<button data-i="${i}" class="${r.own ? "own" : ""}" title="Käännä pallo tähän"><span>${esc(r.o[0])}</span><span class="track" style="background:linear-gradient(90deg,${r.sun.filter((_, i) => i % 12 === 0).map(a => sky(a).replace("rgb", "rgba").replace(")", ",.62)")).join()})">${r.win.map(w => `<i style="left:${((w[0] - t0) / 864e3).toFixed(2)}%;width:${((w[1] - w[0]) / 864e3).toFixed(2)}%"></i>`).join("")}<u></u></span><span>${r.sum ? num(r.sum / HOUR) + " h" : "–"}</span></button>`).join("");
+  $("chain").onclick = ev => { const q = ev.target.closest("button"); if (q) { const o = rows[q.dataset.i].o; turn(o[1], o[2]); (WIDE.matches ? $("hero") : $("stage")).scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); } };
+  $("ticks").innerHTML = [0, 6, 12, 18, 24].map(h => `<span>${hm(t0 + h * HOUR)}</span>`).join(""); cursor();
+};
+const showClock = () => { const t = time(); $("clock").textContent = (st.off ? dm(t) + " klo " : "Nyt klo ") + hm(t) + "."; };
+const pickOne = (id, scroll) => { st.sel = id; showList(); showInfo(); showChart(); showChain(); coordButton(); K.virkista(); dirty = true; if (scroll && !WIDE.matches) $("stage").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); };
+const compute = () => { t0 = st.off || playing ? t0 : Date.now(); plans = {}; for (const e of EVENTS) plans[e.id] = judge(e); if (!st.sel) { const q = listed(); st.sel = (q.find(e => e.id === "tcrb" && !e.wait && plans[e.id].ok) || q.find(e => e.k === "sn" && plans[e.id].ok) || q[0]).id; } pickOne(st.sel); showClock(); };
+const setOff = v => { st.off = v; $("slide").value = v; showClock(); showInfo(); cursor(); dirty = true; };
+const fillPlaces = () => { const own = !CITIES.some(c => c[0] === st.place[0]); $("paikka").innerHTML = (own ? [st.place] : []).concat(CITIES).map(c => `<option>${esc(c[0])}</option>`).join(""); $("paikka").value = st.place[0]; };
+const setPlace = p => { st.place = p; save(); fillPlaces(); clouds = null; compute(); turn(p[1] - 12, p[2]); getClouds(); };
+const liveLaunches = async () => { // lähtöajat siirtyvät usein, joten ne tarkistetaan sivua avattaessa (enintään kerran tunnissa)
+  if (!DATA.auto) return; try {
+    let c = null; try { c = JSON.parse(localStorage.getItem("kohdemaapallo-lennot")); } catch (e) {}
+    if (!c || Date.now() - c.at > 36e5) { const j = await (await fetch("https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=30&mode=normal&format=json")).json(); if (!Array.isArray(j.results)) return; c = { at: Date.now(), e: Lennot.tulkitse(j, Date.now(), DATA.ryhmat) }; try { localStorage.setItem("kohdemaapallo-lennot", JSON.stringify(c)); } catch (e) {} }
+    if (!c.e.length) return; for (let i = EVENTS.length; i--;) if (EVENTS[i].k === "len" && !EVENTS[i].gp) EVENTS.splice(i, 1); EVENTS.push(...c.e); if (!EVENTS.some(e => e.id === st.sel)) st.sel = null; if (!st.off) compute();
+  } catch (e) {}
+};
+const getClouds = async () => { // onnistuu vain, kun sivu saa hakea ulkoa (esim. omalla palvelimella)
+  const p = st.place; try { const j = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p[1]}&longitude=${p[2]}&hourly=cloud_cover&forecast_days=3&timeformat=unixtime`)).json(); if (p === st.place && j.hourly) { clouds = { t: j.hourly.time, c: j.hourly.cloud_cover }; showInfo(); } } catch (e) {}
+};
+
+// --- ohjaimet
+$("chips").innerHTML = KINDS.map(k => `<button data-k="${k[0]}" aria-pressed="${k[0] === st.kind}">${k[1]}</button>`).join("");
+$("chips").onclick = ev => { const b = ev.target.closest("button"); if (!b) return; st.kind = b.dataset.k; chips(); showList(); };
+const chips = () => { for (const q of $("chips").children) q.setAttribute("aria-pressed", q.dataset.k === st.kind); };
+$("passes").onclick = ev => { const b = ev.target.closest("button"); if (!b) return; stop(); const t = +b.dataset.t; setOff((t - t0) / 6e4); turn(st.place[1] - 8, st.place[2]); if (!full) (WIDE.matches ? $("hero") : $("stage")).scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); };
+$("sort").onchange = ev => { st.sort = ev.target.value; showList(); };
+$("list").onclick = ev => { const b = ev.target.closest("button"); if (b?.id === "more") { const y = $("list").scrollTop; showAll = b.getAttribute("aria-expanded") !== "true"; if (!showAll && !plans[st.sel].ok) { const q = listed().find(e => plans[e.id].ok); if (q) pickOne(q.id); } showList(); $("list").scrollTop = y; return; } if (b) { const y = $("list").scrollTop; pickOne(b.dataset.id, true); $("list").scrollTop = y; $("list").querySelector("[aria-current=true]")?.focus({ preventScroll: true }); } };
+$("paikka").onchange = ev => { const c = CITIES.find(q => q[0] === ev.target.value); if (c) setPlace(c); };
+$("kalusto").onchange = ev => { st.gear = +ev.target.value; save(); compute(); };
+$("raja").oninput = ev => { st.raja = +ev.target.value; $("rajaTxt").textContent = st.raja + "°"; save(); compute(); };
+$("slide").oninput = ev => { stop(); setOff(+ev.target.value); };
+const stop = () => { playing = false; $("play").setAttribute("aria-pressed", false); $("play").textContent = "Toista"; };
+$("play").onclick = () => { if (playing) return stop(); playing = true; $("play").setAttribute("aria-pressed", true); $("play").textContent = "Pysäytä"; };
+$("nyt").onclick = () => { stop(); setOff(0); compute(); };
+$("home").onclick = () => turn(st.place[1] - 12, st.place[2]);
+$("where").onclick = () => {
+  if (cur().k === "len") { const p = spot(time()); return turn(p.lat, p.lon); }
+  const t = time(), s = Astro.under(Astro.sun(t), t), o = Astro.under(Astro.precess(at(cur(), t), t), t), S = vec(s.lat, s.lon), O = vec(o.lat, o.lon), q = [0, 0, 0]; let n = 0;
+  for (let la = -86; la < 90; la += 4) for (let lo = -180; lo < 180; lo += 4) { const P = vec(la, lo); if (dot(P, O) > Math.sin(st.raja * R) && dot(P, S) < Math.sin(DARK * R)) { const c = Math.cos(la * R); n++; for (let i = 0; i < 3; i++) q[i] += P[i] * c; } }
+  if (n) turn(Math.atan2(q[2], Math.hypot(q[0], q[1])) / R, Math.atan2(q[1], q[0]) / R); else turn(o.lat, o.lon);
+};
+$("geo").onclick = () => { const b = $("geo"); b.textContent = "Haetaan"; navigator.geolocation.getCurrentPosition(p => { b.textContent = "Käytä sijaintiani"; setPlace(["Oma sijainti", +p.coords.latitude.toFixed(2), +p.coords.longitude.toFixed(2)]); }, () => { b.textContent = "Sijaintia ei saatu"; setTimeout(() => b.textContent = "Käytä sijaintiani", 2500); }, { maximumAge: 6e5, timeout: 15e3 }); };
+$("pick").onclick = () => { const on = $("pick").getAttribute("aria-pressed") !== "true"; $("pick").setAttribute("aria-pressed", on); $("stage").classList.toggle("pick", on); };
+// Koordinaattien pikakopiointi ja kohdenäkymä
+const ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>';
+const coordButton = () => { const b = $("koord"), e = cur(), no = e.k === "len" || e.k === "met"; b.hidden = no; $("openK").hidden = e.k === "len"; if (!no && !b.dataset.v) b.innerHTML = "<span>" + K.koord().join(" ") + "</span>" + ICON; };
+const K = Kohdenakyma({ $, esc, num, calm, cur, at, time, hm, dm, dir, when, sky, setOff: v => { stop(); setOff(v); }, off: () => st.off, plans: () => plans, place: () => st.place, raja: () => st.raja, DATA, valitse: id => pickOne(id), valikko: () => [...$("kohde3d").querySelectorAll("optgroup")].map(g => `<optgroup label="${g.label}">${[...g.children].filter(o => EVENTS.find(e => e.id === o.value)?.k !== "len").map(o => o.outerHTML).join("")}</optgroup>`).join(""), palaa: () => $("openK").focus({ preventScroll: true }), paivitaNappi: () => coordButton() });
+$("koord").onclick = () => K.kopioi(K.koord().join(" "), $("koord")); $("openK").onclick = () => K.avaa();
+addEventListener("keydown", ev => { if (ev.key.toLowerCase() !== "c" || ev.ctrlKey || ev.metaKey || ev.altKey || /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName) || ["len", "met"].includes(cur().k)) return; const b = K.auki ? document.querySelector('#kYht [data-c]') : $("koord"); K.kopioi(K.koord().join(" "), b); });
+$("zin").onclick = () => zoomBy(1.4); $("zout").onclick = () => zoomBy(1 / 1.4);
+// Taustamusiikki: käynnistyy vain napista ja hiljenee, kun välilehti on piilossa
+const VOL = "kohdemaapallo-musiikki"; try { const [v, q] = (localStorage.getItem(VOL) || "").split(","); if (+v > 0) $("voima").value = v; if (q) $("tyyli").value = q; } catch (e) {} if (!$("tyyli").value) $("tyyli").value = "revontulet";
+const music = on => { $("musa").setAttribute("aria-pressed", on); $("vol").hidden = !on; if (on) Musiikki.paalle($("voima").value / 100, $("tyyli").value).then(() => Musiikki.avaruus(full)).catch(() => music(false)); else Musiikki.pois(); };
+$("musa").onclick = () => music($("musa").getAttribute("aria-pressed") !== "true");
+const keep = () => { try { localStorage.setItem(VOL, $("voima").value + "," + $("tyyli").value); } catch (e) {} };
+$("voima").oninput = () => { Musiikki.voimakkuus($("voima").value / 100); keep(); }; $("tyyli").onchange = () => { keep(); music(true); };
+document.addEventListener("visibilitychange", () => { if ($("musa").getAttribute("aria-pressed") !== "true") return; if (document.hidden) Musiikki.pois(1); else Musiikki.paalle(); });
+// 3D-näkymä
+const setSpin = v => { spin = v; $("spin").setAttribute("aria-pressed", v); };
+const spot = t => cur().k === "len" ? rata(cur())(t) || { lat: cur().pad?.[0] ?? 0, lon: cur().pad?.[1] ?? 0 } : Astro.under(Astro.precess(at(cur(), t), t), t);
+const fly = v => {
+  const t = time(), o = spot(t), [, la, lo] = st.place;
+  if (v === "koko") turn(la - 18, lo, 3.6, 0);
+  if (v === "rata") turn(la - 17, lo, 1.32, 40);
+  if (v === "kohti") turn(-o.lat + 15.5, o.lon + 180, 4.6, 0);
+  if (v === "nousu") { const s = Astro.under(Astro.sun(t), t); turn(-s.lat + 32.3, s.lon + 180, 1.9, 23); }
+  if (v === "sielta") turn(o.lat, o.lon, 3.8, 0);
+  dirty = true;
+};
+const open3d = on => {
+  if (on === full) return; full = on; $("viewer").classList.toggle("full", on); document.documentElement.style.overflow = on ? "hidden" : ""; note(); Musiikki.avaruus(on); goal = null; view.tilt = 0;
+  if (on) { view.lat = st.place[1] - 25; view.lon = st.place[2] - 40; view.d = 6; setSpin(!calm); fly("koko"); $("close3d").focus({ preventScroll: true }); try { $("viewer").requestFullscreen?.()?.catch?.(() => {}); } catch (e) {} }
+  else { view.d = D0; view.lat = st.place[1] - 12; view.lon = st.place[2]; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); $("open3d").focus({ preventScroll: true }); }
+  dirty = true;
+};
+let wasFs = false; document.addEventListener("fullscreenchange", () => { if (document.fullscreenElement) wasFs = true; else if (wasFs) { wasFs = false; open3d(false); } });
+addEventListener("keydown", ev => { if (ev.key === "Escape" && full && !K.auki) open3d(false); });
+$("open3d").onclick = () => open3d(true); $("close3d").onclick = () => open3d(false);
+$("views3").onclick = ev => { const b = ev.target.closest("[data-v]"); if (b) { setSpin(b.dataset.v === "koko" && !calm); fly(b.dataset.v); } };
+$("spin").onclick = () => setSpin(!spin);
+$("figs").onclick = () => { figs = !figs; $("figs").setAttribute("aria-pressed", figs); dirty = true; };
+$("deco").onclick = () => { deco = !deco; $("deco").setAttribute("aria-pressed", deco); note(); dirty = true; };
+$("kohde3d").onchange = ev => pickOne(ev.target.value);
+
+const pts = new Map(); let moved = 0, pinch = 0;
+ov.onpointerdown = ev => { ov.setPointerCapture(ev.pointerId); pts.set(ev.pointerId, [ev.clientX, ev.clientY]); moved = 0; pinch = 0; goal = null; };
+ov.onpointermove = ev => {
+  const a = pts.get(ev.pointerId); if (!a) return; const dx = ev.clientX - a[0], dy = ev.clientY - a[1]; pts.set(ev.pointerId, [ev.clientX, ev.clientY]); moved += Math.abs(dx) + Math.abs(dy);
+  if (pts.size === 2) { const [p, q] = [...pts.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (pinch) zoomBy(d / pinch); pinch = d; return; }
+  const k = (view.d - 1) / (half() * FOC) / R; setSpin(false); view.lon = Astro.mod(view.lon - dx * k / Math.max(.3, Math.cos(view.lat * R)) + 180, 360) - 180; view.lat = Math.max(-85, Math.min(85, view.lat + dy * k)); dirty = true;
+};
+ov.onpointerup = ev => {
+  pts.delete(ev.pointerId); if (moved > 8 || $("pick").getAttribute("aria-pressed") !== "true") return;
+  const b = ov.getBoundingClientRect(), P = hit(ev.clientX - b.left, ev.clientY - b.top); if (!P) return;
+  const la = +(Math.asin(P[2]) / R).toFixed(2), lo = +(Math.atan2(P[1], P[0]) / R).toFixed(2);
+  $("pick").click(); setPlace([num(Math.abs(la)) + "° " + (la < 0 ? "S" : "N") + ", " + num(Math.abs(lo)) + "° " + (lo < 0 ? "W" : "E"), la, lo]);
+};
+ov.onpointercancel = ev => pts.delete(ev.pointerId);
+ov.addEventListener("wheel", ev => { if (!ev.ctrlKey && !full) return; ev.preventDefault(); zoomBy(Math.exp(-ev.deltaY * (ev.ctrlKey ? .008 : .0015))); }, { passive: false });
+
+let last = 0, lastLive = 0;
+const loop = now => {
+  const dt = Math.min(100, now - last); last = now;
+  if (playing) { let v = st.off + dt * .06; if (v >= 1440) v = 0; st.off = v; $("slide").value = v; showClock(); cursor(); dirty = true; if (now - lastLive > 250) { lastLive = now; showInfo(); } }
+  else if (!st.off && now - lastLive > 1e4) { lastLive = now; showClock(); dirty = true; if (Date.now() - t0 > 3e5 && document.activeElement?.closest?.("#list,#chain") == null) compute(); }
+  if (goal) {
+    const k = 1 - Math.exp(-dt / (full ? 420 : 160)), dl = Astro.mod(goal.lon - view.lon + 180, 360) - 180; let far = Math.abs(dl);
+    for (const q of ["lat", "d", "tilt"]) if (goal[q] !== undefined) { far += Math.abs(goal[q] - view[q]) * (q === "d" ? 20 : 1); view[q] += (goal[q] - view[q]) * k; }
+    view.lon = Astro.mod(view.lon + dl * k + 180, 360) - 180; if (far < .06) goal = null; dirty = true;
+  } else if (full && spin) { view.lon = Astro.mod(view.lon + dt * .0022 * Math.min(1, view.d - .8) + 180, 360) - 180; dirty = true; }
+  if (dirty) { dirty = false; draw(); } requestAnimationFrame(loop);
+};
+const showState = () => {
+  const u = Date.parse(DATA.updated), d = (day0(Date.now()) - day0(u)) / 864e5, day = d < .5 ? "tänään" : d < 1.5 ? "eilen" : dm(u), bad = Object.values(DATA.sources || {}).filter(q => !q.ok);
+  $("tila").textContent = (DATA.auto ? "Ilmiöt päivitetty " + day + " klo " + hm(u) + "." : "Ilmiölista koottu " + dm(u) + new Date(u).getFullYear() + ".") + (DATA.auto && d > 2.5 ? " Lista on " + Math.round(d) + " päivää vanha, joten automaattinen päivitys on katkennut." : "") + bad.map(q => " " + q.name + " ei vastannut" + (q.at ? ", siltä tiedot ovat päivältä " + dm(Date.parse(q.at)) : ".")).join("");
+  $("lista").textContent = DATA.auto ? "Ilmiölista haetaan lähteistä itsestään kahdesti päivässä." : "Ilmiölista on koottu käsin, eikä se päivity tässä versiossa itsestään."; $("geo").hidden = !(DATA.auto && navigator.geolocation);
+};
+const start = s => {
+  if (s && s.place) Object.assign(st, s); showState();
+  fillPlaces(); chips(); $("sort").value = st.sort; $("kalusto").value = String(st.gear); $("raja").value = st.raja; $("rajaTxt").textContent = st.raja + "°"; view.lat = st.place[1] - 12; view.lon = st.place[2];
+  const o = st.off; st.off = 0; compute(); if (o) setOff(o); { const l = $("list"), c = l.querySelector("[aria-current=true]"); if (c && WIDE.matches) l.scrollTop = Math.max(0, c.offsetTop - l.offsetTop - l.clientHeight * .35); }
+  getClouds(); liveLaunches(); requestAnimationFrame(loop); if (location.hash === "#kohde") K.avaa();
+};
+WIDE.addEventListener("change", () => { dirty = true; });
+const ro = new ResizeObserver(() => { dirty = true; if (st.sel && plans[st.sel]) showChart(); }); ro.observe($("stage")); ro.observe($("chart"));
+document.fonts?.ready.then(() => { dirty = true; });
+window.claude?.hot?.snapshot?.(() => ({ ...st, off: Math.round(st.off) }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+})();
+</script>
+</body>
+</html>
