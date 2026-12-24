@@ -39,7 +39,7 @@ Uuden haun saa käyntiin milloin vain: **Actions > Päivitä ilmiöt ja julkaise
 | Pilvikuva | [Live cloud maps](https://github.com/matteason/live-cloud-maps), contains modified EUMETSAT data | sivua avattaessa |
 | Pilviennuste paikallesi | [Open-Meteo](https://open-meteo.com/), CC BY 4.0, vain ei-kaupalliseen käyttöön | sivua avattaessa |
 
-Jos jokin lähde ei vastaa, sen edelliset tiedot jäävät voimaan ja sivu kertoo siitä. Jos lähde on poissa yli kolme päivää, ajo merkitään epäonnistuneeksi.
+Vastaamatta jäänyttä lähdettä yritetään uudelleen parin minuutin päästä. T CrB:n kirkkaus luetaan tarvittaessa AAVSO:n hakusivulta, kun rajapinta on alhaalla. Jos jokin lähde ei silti vastaa, sen edelliset tiedot jäävät voimaan ja sivu kertoo siitä. Jos lähde on poissa yli kolme päivää, ajo merkitään epäonnistuneeksi.
 
 ## Kohdenäkymä ja koordinaatit
 

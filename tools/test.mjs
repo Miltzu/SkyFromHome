@@ -58,6 +58,7 @@ const rikki = new Set(), pyynnot = [], palvelin = createServer(async (r, v) => {
   const u = decodeURIComponent(decodeURIComponent(r.url)); pyynnot.push(u); const loppu = (c, b) => { v.statusCode = c; v.end(b); };
   if ([...rikki].some(x => u.includes(x))) return loppu(503, "alhaalla");
   if (u.includes("snactive")) return loppu(200, html); if (u.includes("obs_list")) return loppu(200, await n("cobs_havainnot.json")); if (u.includes("comet_list")) return loppu(200, await n("cobs_lista.json")); if (u.includes("api.delim")) return loppu(200, await n("aavso.txt"));
+  if (u.includes("apps.aavso.org")) return loppu(200, await n("aavso_sivu.html"));
   if (u.includes("launches/upcoming")) return loppu(200, await n("laukaisut.json")); if (u.includes("launches/previous")) return loppu(200, await n("edelliset.json")); if (u.includes("CATNR=25544")) return loppu(200, await n("iss.json")); if (u.includes("INTDES=2026-291")) return loppu(200, await n("juna.json"));
   if (u.includes("horizons")) { const m = /DES=(.*?);/.exec(u)[1]; return loppu(200, JSON.stringify(JSON.parse(await n("horizons.json"))[m] ?? { result: "No matches found." })); } loppu(404, "");
 }).listen(0); await new Promise(x => palvelin.on("listening", x));
@@ -72,6 +73,11 @@ rikki.add("snactive"); rikki.add("cobs"); const b = await aja("2026-12-25T04:20:
 const lue = async () => JSON.parse(await readFile(join(kansio, "site", "muutokset.json"), "utf8")); assert.deepEqual((await lue()).rivit.filter(r => ["sn", "nova", "kom"].includes(r.k)), [], "alhaalla oleva lähde ei tuota muutoksia");
 rikki.clear(); { const e = b.events.find(x => x.id === "2026sqf"), l = await lue(); e.mag = 14; l.viite["2026sqf"] = 14; await writeFile(join(kansio, "site", "muutokset.json"), JSON.stringify(l)); b.events.push({ ...e, id: "2026zzz", n: "SN 2026zzz" }); } b.events = b.events.filter(e => e.id !== "at2026apjr"); await writeFile(join(kansio, "site", "events.json"), JSON.stringify(b)); const c = await aja("2026-12-25T16:20:00Z"); assert.equal(id(c, "at2026apjr").added, "2026-12-25"); assert.ok(c.sources.sn.ok);
 { const r = (await lue()).rivit, x = id => r.find(q => q.id === id); assert.equal(x("at2026apjr").l, "uusi"); assert.equal(x("2026zzz").l, "pois"); assert.deepEqual([x("2026sqf").l, x("2026sqf").a, x("2026sqf").b], ["kirkkaus", 14, 13.4]); }
+
+// T CrB: kun rajapinta on alhaalla, luetaan hakusivu; kun sekin puuttuu, vanha arvo jää voimaan
+{ const v = L.havaintorivit(await n("aavso_sivu.html")); assert.equal(v.length, 8); assert.deepEqual(v[0], [2461399.0494, 10.5]);
+  rikki.add("api.delim"); const d = await aja("2026-12-25T18:20:00Z"); assert.ok(d.sources.tcrb.ok, d.sources.tcrb.error); assert.equal(id(d, "tcrb").mag, 10.4); assert.equal(d.sources.tcrb.data, "2026-12-24");
+  rikki.add("apps.aavso.org"); const e = await aja("2026-12-26T04:20:00Z"); assert.equal(e.sources.tcrb.ok, false); assert.equal(e.sources.tcrb.at, d.sources.tcrb.at); assert.equal(id(e, "tcrb").mag, 10.4); rikki.clear(); }
 
 // Muutosloki yksinään: uusi nimi, siirtynyt lähtö, hidas himmeneminen, ensimmäinen ajo ja vanhojen rivien poistuminen
 { const T = Date.parse("2026-12-25T04:20:00Z"), sn = (id, n, mag, muu) => ({ id, k: "sn", n, mag, ...muu }), len = t => ({ id: "l1", k: "len", n: "Starlink", t, tarkka: true });

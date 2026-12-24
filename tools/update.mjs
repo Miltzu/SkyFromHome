@@ -10,10 +10,10 @@ const TIEDOSTO = new URL("../site/events.json", import.meta.url), LOKI = new URL
 const RAJA = { sn: 16.5, uusiSn: 17.2, komeetta: 14.5, snPaivia: 60, enintaan: 40, komeettoja: 14 };
 const iso = t => new Date(t).toISOString().slice(0, 10), ika = d => (NYT - Date.parse(d)) / VRK, dm = d => +d.slice(8, 10) + "." + +d.slice(5, 7) + ".", dmy = d => dm(d) + d.slice(0, 4), pilkku = x => x.toFixed(1).replace(".", ",");
 const UA = "SkyFromHome (harrastajan taivassivu, haku 2 krt/vrk" + (process.env.GITHUB_REPOSITORY ? ", https://github.com/" + process.env.GITHUB_REPOSITORY : "") + ")";
-const hae = async (url, json) => {
+const hae = async (url, json, uusintoja = 2) => {
   for (let i = 0; ; i++) try {
     const r = await fetch(url, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(90000) }); if (!r.ok) throw Error("HTTP " + r.status); return json ? await r.json() : await r.text();
-  } catch (e) { if (i >= 2) throw Error(new URL(url).host + ": " + (e.cause?.code ?? e.message)); await new Promise(k => setTimeout(k, process.env.NOPEA ? 5 : 4000 * (i + 1))); }
+  } catch (e) { if (i >= uusintoja) throw Error(new URL(url).host + ": " + (e.cause?.code ?? e.message)); await new Promise(k => setTimeout(k, process.env.NOPEA ? 5 : 4000 * (i + 1))); }
 };
 
 const SELITE = [[/^Ia-CSM/, "Ia-CSM-tyypin supernova: räjähdys törmää tähteä ympäröivään kaasuun."], [/^Ia/, "Ia-tyypin supernova: valkoinen kääpiötähti räjähti kokonaan."], [/^(Ib|Ic)/, "$-tyypin supernova: ulkokerroksensa menettäneen raskaan tähden ydin romahti."], [/^IIn/, "IIn-tyypin supernova: raskas tähti räjähti itse aiemmin puhaltamansa kaasun sisällä."], [/^II/, "$-tyypin supernova: raskaan tähden ydin romahti."], [/^SLSN/, "Superkirkas supernova."], [/^(EGN|N|nova)/i, "Nova toisessa galaksissa: valkoisen kääpiön pinnalle kertynyt kaasu syttyi."], [/^LBV/, "Kirkas sininen muuttuja: raskaan tähden purkaus, joka muistuttaa supernovaa."], [/^LRN/, "Kirkas punainen nova, todennäköisesti kahden tähden yhteensulautuminen."], [/^TDE/, "Vuorovesirepeämä: musta aukko repi tähden hajalle."], [/^CV/, "Kataklysminen muuttuja: kaksoistähden purkaus Linnunradassa."]];
@@ -67,7 +67,10 @@ async function lennot() {
 }
 
 async function tcrb(vanhat) {
-  const jd = NYT / VRK + 2440587.5, h = L.tahtihavainnot(await hae(`https://vsx.aavso.org/index.php?view=api.delim&ident=T+CrB&fromjd=${(jd - 6).toFixed(1)}&tojd=${(jd + 1).toFixed(1)}&delimiter=@@@`)), purkaus = h.mag < 8.5, ennen = vanhat[0], loyd = purkaus ? ennen?.found ?? h.nahty : null;
+  const jd = NYT / VRK + 2440587.5; let h; try { h = L.tahtihavainnot(await hae(`https://vsx.aavso.org/index.php?view=api.delim&ident=T+CrB&fromjd=${(jd - 6).toFixed(1)}&tojd=${(jd + 1).toFixed(1)}&delimiter=@@@`, false, 1)); } catch (e) { // rajapinta on ajoittain alhaalla, mutta sama tietokanta aukeaa hakusivulta
+    try { const r = []; for (let s = 1; s < 5 && r.length < 8; s++) r.push(...L.havaintorivit(await hae(`https://apps.aavso.org/v2/data/search/photometry/?target=T+CrB&page=${s}`, false, 1))); h = L.tahtisivulta(r); if (ika(h.nahty) > 6) throw Error("AAVSO: vanhoja havaintoja"); console.log("       AAVSO: rajapinta ei vastannut, tiedot hakusivulta"); } catch (e2) { throw Error(e.message + ", " + e2.message); }
+  }
+  const purkaus = h.mag < 8.5, ennen = vanhat[0], loyd = purkaus ? ennen?.found ?? h.nahty : null;
   return { tuore: h.nahty, e: [{ id: "tcrb", k: "nova", n: "T CrB", h: "Linnunrata", c: "Pohjan kruunu", ra: "15:59:30.16", de: "+25:55:12.6", found: loyd, ...(purkaus ? {} : { wait: true }), mag: h.mag, seen: h.nahty, d: purkaus ? "T CrB on purkautunut! Edellinen purkaus oli vuonna 1946. Tähti himmenee muutamassa päivässä, joten katso heti." : "Toistuva nova, joka purkautuu noin 80 vuoden välein. Purkausta odotetaan yhä. Kun se tapahtuu, tähti voi kirkastua noin Pohjantähden tasolle. Kirkkaus on AAVSO-havaintojen mediaani." }] };
 }
 
@@ -82,10 +85,15 @@ async function parvet() {
 
 const vanha = await readFile(TIEDOSTO, "utf8").then(JSON.parse).catch(() => ({ events: [], sources: {} })), nimet = { sn: "Latest Supernovae", kom: "COBS ja JPL Horizons", tcrb: "AAVSO", len: "Launch Library 2 ja CelesTrak", met: "IMO-kalenteri" }, lahde = {}, events = [], virheet = [];
 const oma = { sn: e => e.id !== "tcrb" && (e.k === "sn" || e.k === "nova"), kom: e => e.k === "kom", tcrb: e => e.id === "tcrb", len: e => e.k === "len", met: e => e.k === "met" };
-for (const [k, f] of Object.entries({ sn: supernovat, kom: komeetat, tcrb, len: lennot, met: parvet })) {
-  const ennen = (vanha.events ?? []).filter(oma[k]);
-  try { const r = await f(ennen); events.push(...r.e); lahde[k] = { name: nimet[k], ok: true, at: new Date(NYT).toISOString(), data: r.tuore, ...(k === "len" && huomiot.length ? { huom: huomiot } : {}) }; console.log("OK    ", nimet[k] + ":", r.e.length, "ilmiötä, tiedot", r.tuore); }
-  catch (e) { events.push(...ennen); lahde[k] = { ...vanha.sources?.[k], name: nimet[k], ok: false, error: e.message }; virheet.push(nimet[k] + " (" + e.message + ")"); console.log("VIRHE ", nimet[k] + ":", e.message, "- vanhat", ennen.length, "tietoa jäivät voimaan"); }
+const LAHTEET = { sn: supernovat, kom: komeetat, tcrb, len: lennot, met: parvet }, tulos = {}, virhe = {}, ennenK = k => (vanha.events ?? []).filter(oma[k]);
+for (let kierros = 0; kierros < 2; kierros++) { // vastaamatta jääneitä yritetään vielä kerran parin minuutin päästä
+  const puuttuu = Object.keys(LAHTEET).filter(k => !tulos[k]); if (kierros && puuttuu.length) await new Promise(ok => setTimeout(ok, process.env.NOPEA ? 5 : 120000));
+  for (const k of puuttuu) { if (k === "len") huomiot.length = 0; try { tulos[k] = await LAHTEET[k](ennenK(k)); } catch (e) { virhe[k] = e; } }
+}
+for (const k of Object.keys(LAHTEET)) {
+  const ennen = ennenK(k), r = tulos[k];
+  if (r) { events.push(...r.e); lahde[k] = { name: nimet[k], ok: true, at: new Date(NYT).toISOString(), data: r.tuore, ...(k === "len" && huomiot.length ? { huom: huomiot } : {}) }; console.log("OK    ", nimet[k] + ":", r.e.length, "ilmiötä, tiedot", r.tuore); }
+  else { const e = virhe[k]; events.push(...ennen); lahde[k] = { ...vanha.sources?.[k], name: nimet[k], ok: false, error: e.message }; virheet.push(nimet[k] + " (" + e.message + ")"); console.log("VIRHE ", nimet[k] + ":", e.message, "- vanhat", ennen.length, "tietoa jäivät voimaan"); }
 }
 const tutut = new Map((vanha.events ?? []).map(e => [e.id, e.added ?? null])), eka = !vanha.auto; // ensimmäisellä ajolla mikään ei ole "uusi"
 for (const e of events) { const a = tutut.has(e.id) ? tutut.get(e.id) : eka ? null : iso(NYT); if (a && ika(a) < 5) e.added = a; }
