@@ -34,6 +34,7 @@ Uuden haun saa käyntiin milloin vain: **Actions > Päivitä ilmiöt ja julkaise
 | Starlink-junien ja ISS:n radat | [CelesTrak](https://celestrak.org/) | 2 krt/vrk |
 | Tähdenlentoparvet | vuosikalenteri tiedostossa `tools/lahteet.mjs` | vakio |
 | Auringonpimennykset 2027–2036 | laskettu [astronomy-enginella](https://github.com/cosinekitty/astronomy), näkyvyys lasketaan selaimessa | vakio |
+| Pimennyspaikkojen pilvisyys | [NASA POWER](https://power.larc.nasa.gov/), kuukausikeskiarvot 2001–2025 | vakio |
 | Taivaskuvat kohdenäkymään | [CDS hips2fits](https://alasky.cds.unistra.fr/hips-image-services/hips2fits), Digitized Sky Survey | kohdetta katsottaessa |
 | Pilvikuva | [Live cloud maps](https://github.com/matteason/live-cloud-maps), contains modified EUMETSAT data | sivua avattaessa |
 | Pilviennuste paikallesi | [Open-Meteo](https://open-meteo.com/), CC BY 4.0, vain ei-kaupalliseen käyttöön | sivua avattaessa |
@@ -48,7 +49,7 @@ Koordinaatit kopioituvat napista tai C-näppäimellä. Muotoina ovat J2000 (kaks
 
 ## Auringonpimennykset
 
-Taulukko `site/pimennykset.js` sisältää jokaisesta pimennyksestä Auringon ja Kuun paikat puolen tunnin välein. Sivu laskee niistä varjon, reitin ja sen, mitä valitulla paikalla näkyy. Testit vertaavat tulosta astronomy-engineen kahdeksalla paikkakunnalla ja täydellisen vaiheen kestoa [NASAn taulukkoon](https://eclipse.gsfc.nasa.gov/SEgoogle/SEgoogle2021.html). Lisää vuosia saa muuttamalla `LOPPU`-päivää tiedostossa `tools/pimennykset.mjs` ja ajamalla sen. Testit muistuttavat, kun taulukkoa on jäljellä alle vuosi.
+Taulukko `site/pimennykset.js` sisältää jokaisesta pimennyksestä Auringon ja Kuun paikat puolen tunnin välein. Sivu laskee niistä varjon, reitin ja sen, mitä valitulla paikalla näkyy. Testit vertaavat tulosta astronomy-engineen kahdeksalla paikkakunnalla ja täydellisen vaiheen kestoa [NASAn taulukkoon](https://eclipse.gsfc.nasa.gov/SEgoogle/SEgoogle2021.html). Parhaat paikat ovat samassa tiedostossa kohdassa `PAIKAT`: mukaan on valittu kaupunkeja reitin eri maista, ja järjestys on täyden vaiheen kesto kertaa selkeän taivaan osuus. Alle 15 asteen korkeudella oleva Aurinko laskee sijaa. Lisää vuosia saa muuttamalla `LOPPU`-päivää tiedostossa `tools/pimennykset.mjs` ja ajamalla sen. Testit muistuttavat, kun taulukkoa on jäljellä alle vuosi.
 
 ## Päivitykset-osio
 
