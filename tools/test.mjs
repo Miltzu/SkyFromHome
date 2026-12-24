@@ -23,6 +23,7 @@ assert.deepEqual(L.efemeridi(JSON.parse(await n("horizons.json"))["C/2026 A2"].r
 assert.throws(() => L.efemeridi("No matches found."));
 const t = L.tahtihavainnot(await n("aavso.txt")); assert.equal(t.mag, 10.3); assert.equal(t.nahty, "2026-12-23");                       // yksi virheellinen 4,8 mag havainto ei saa näyttää purkaukselta
 for (const p of L.PARVET) assert.ok(L.tahdisto(p[5], p[6]));
+{ const suomeksi = /const TAHDISTOT = (\{.*?\});/s.exec(await readFile(join(juuri, "tools", "lahteet.mjs"), "utf8"))[1], S = new Set(Object.values(new Function("return " + suomeksi)())), t = new Set(); for (let d = -89; d < 90; d++) for (let r = 0; r < 360; r += .75) t.add(L.tahdisto(r, d)); assert.deepEqual([...t].filter(x => !S.has(x)), [], "tähdistö ilman suomenkielistä nimeä"); assert.equal(t.size, 88); }
 
 // Laukaisumalli toistaa Euroopassa oikeasti nähdyt ylilennot (sattrackcam.blogspot.com)
 globalThis.Astro = createRequire(import.meta.url)("../site/astro.js"); const Lennot = createRequire(import.meta.url)("../site/lennot.js"), V = [34.632, -120.611];

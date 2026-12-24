@@ -21,9 +21,9 @@ jobs:
   paivita:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.julkaisu.outputs.page_url }}
+    outputs:
+      virheet: ${{ steps.haku.outputs.virheet }}
+      vanhentunut: ${{ steps.haku.outputs.vanhentunut }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -48,18 +48,45 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+
+  # Oma työ ja uusintayritykset: juuri tallennettu paketti voi ilmestyä GitHubin listalle vasta viiveellä,
+  # ja deploy-pages katsoo listaa vain kerran (https://github.com/actions/deploy-pages/issues/451).
+  julkaise:
+    needs: paivita
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.yritys1.outputs.page_url || steps.yritys2.outputs.page_url || steps.yritys3.outputs.page_url }}
+    steps:
       - name: Julkaise GitHub Pagesiin
-        id: julkaisu
+        id: yritys1
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Odota 20 s
+        if: steps.yritys1.outcome == 'failure'
+        run: sleep 20
+      - name: Julkaise, 2. yritys
+        id: yritys2
+        if: steps.yritys1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Odota 90 s
+        if: steps.yritys2.outcome == 'failure'
+        run: sleep 90
+      - name: Julkaise, 3. yritys
+        id: yritys3
+        if: steps.yritys2.outcome == 'failure'
         uses: actions/deploy-pages@v5
       - name: Varoita, jos lähde ei vastannut
-        if: steps.haku.outputs.virheet != ''
+        if: needs.paivita.outputs.virheet != ''
         env:
-          VIRHEET: ${{ steps.haku.outputs.virheet }}
+          VIRHEET: ${{ needs.paivita.outputs.virheet }}
         run: echo "::warning::Lähde ei vastannut, vanhat tiedot jäivät voimaan. $VIRHEET"
       - name: Hälytä, jos lähde on ollut poissa yli kolme päivää
-        if: steps.haku.outputs.vanhentunut != ''
+        if: needs.paivita.outputs.vanhentunut != ''
         env:
-          VANHAT: ${{ steps.haku.outputs.vanhentunut }}
+          VANHAT: ${{ needs.paivita.outputs.vanhentunut }}
         run: |
           echo "::error::Ei uusia tietoja yli kolmeen päivään. $VANHAT"
           exit 1

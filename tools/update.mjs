@@ -47,16 +47,18 @@ async function komeetat() {
   if (!out.length) throw Error("Horizons: yhdellekään komeetalle ei saatu paikkaa"); return { tuore: iso(NYT), e: out };
 }
 
+const huomiot = []; // näkyvät events.json-tiedostossa, jotta puuttuvan radan syyn näkee ilman ajolokia
+const ohita = s => { console.log("Ohitettiin", s); huomiot.push(s); };
 const ryhmat = {}; // Starlink-ryhmien kaltevuudet opitaan todellisista radoista
 async function lennot() {
   const LL = "https://ll.thespacedevs.com/2.3.0/launches/", CT = "https://celestrak.org/NORAD/elements/gp.php?FORMAT=json&", gp = o => [Date.parse(o.EPOCH.slice(0, 23) + "Z"), +o.MEAN_MOTION, +o.ECCENTRICITY, +o.INCLINATION, +o.RA_OF_ASC_NODE, +o.ARG_OF_PERICENTER, +o.MEAN_ANOMALY, +o.MEAN_MOTION_DOT], e = [];
   try { for (const l of (await hae(LL + "previous/?limit=20&mode=list&format=json", true)).results) {
     const g = /Starlink Group (\d+)-\d+/.exec(l.name), ikaT = (NYT - Date.parse(l.net)) / VRK; if (!g || !l.launch_designator || ikaT > 6 || ikaT < 0) continue;
     try {
-      const j = await hae(CT + "INTDES=" + l.launch_designator, true), s = j.filter(o => /^STARLINK/i.test(o.OBJECT_NAME) && o.MEAN_MOTION > 15.2).map(o => ({ o, u: (o.ARG_OF_PERICENTER + o.MEAN_ANOMALY + (NYT - Date.parse(o.EPOCH.slice(0, 23) + "Z")) / VRK * o.MEAN_MOTION * 360) % 360 })); if (s.length < 5) continue;
-      ryhmat[g[1]] = +(+s[0].o.INCLINATION).toFixed(1); const k0 = s[0].u, d = s.map(q => ({ ...q, d: ((q.u - k0 + 540) % 360) - 180 })).sort((a, b) => a.d - b.d), pit = (d.at(-1).d - d[0].d) / 360 * 1440 / d[0].o.MEAN_MOTION; if (pit > 25) continue;
+      const j = await hae(CT + "INTDES=" + l.launch_designator, true), s = j.filter(o => /^STARLINK/i.test(o.OBJECT_NAME) && o.MEAN_MOTION > 15.2).map(o => ({ o, u: (o.ARG_OF_PERICENTER + o.MEAN_ANOMALY + (NYT - Date.parse(o.EPOCH.slice(0, 23) + "Z")) / VRK * o.MEAN_MOTION * 360) % 360 })); if (s.length < 5) { ohita(g[0] + ": CelesTrakissa vasta " + s.length + " sopivaa satelliittia, yhteensä " + j.length); continue; }
+      ryhmat[g[1]] = +(+s[0].o.INCLINATION).toFixed(1); const k0 = s[0].u, d = s.map(q => ({ ...q, d: ((q.u - k0 + 540) % 360) - 180 })).sort((a, b) => a.d - b.d), pit = (d.at(-1).d - d[0].d) / 360 * 1440 / d[0].o.MEAN_MOTION; if (pit > 25) { ohita(g[0] + ": jono on jo hajonnut, ohitus kestäisi " + Math.round(pit) + " min"); continue; }
       e.push({ id: "s" + l.launch_designator, k: "len", n: "Starlink-juna " + g[0].slice(15), h: s.length + " satelliittia", found: l.net.slice(0, 10), gp: gp(d[d.length >> 1].o), d: "Juuri laukaistut Starlink-satelliitit kulkevat vielä jonona. Jono ylittää taivaan noin " + Math.max(1, Math.round(pit)) + " minuutissa, ja ajat ovat sen keskikohdalle. Jono hajoaa ja himmenee muutamassa päivässä." });
-    } catch (x) { console.log("Ohitettiin juna", l.launch_designator + ":", x.message); }
+    } catch (x) { ohita(g[0] + " (" + l.launch_designator + "): " + x.message); }
   } } catch (x) { console.log("Edellisiä laukaisuja ei saatu:", x.message); }
   const tulevat = Lennot.tulkitse(await hae(LL + "upcoming/?limit=30&mode=normal&format=json", true), NYT, { ...vanha.ryhmat, ...ryhmat }); if (!tulevat.length) throw Error("Launch Library: ei yhtään laukaisua");
   try { const i = (await hae(CT + "CATNR=25544", true))[0]; e.push({ id: "iss", k: "len", n: "ISS", h: "Kansainvälinen avaruusasema", gp: gp(i), d: "Kirkkain tekokuu, jossa on ihmisiä kyydissä. Näkyy tasaisesti liikkuvana, vilkkumattomana valona." }); } catch (x) { console.log("ISS:n rataa ei saatu:", x.message); const v = (vanha.events ?? []).find(q => q.id === "iss"); if (v) e.push(v); }
@@ -81,7 +83,7 @@ const vanha = await readFile(TIEDOSTO, "utf8").then(JSON.parse).catch(() => ({ e
 const oma = { sn: e => e.id !== "tcrb" && (e.k === "sn" || e.k === "nova"), kom: e => e.k === "kom", tcrb: e => e.id === "tcrb", len: e => e.k === "len", met: e => e.k === "met" };
 for (const [k, f] of Object.entries({ sn: supernovat, kom: komeetat, tcrb, len: lennot, met: parvet })) {
   const ennen = (vanha.events ?? []).filter(oma[k]);
-  try { const r = await f(ennen); events.push(...r.e); lahde[k] = { name: nimet[k], ok: true, at: new Date(NYT).toISOString(), data: r.tuore }; console.log("OK    ", nimet[k] + ":", r.e.length, "ilmiötä, tiedot", r.tuore); }
+  try { const r = await f(ennen); events.push(...r.e); lahde[k] = { name: nimet[k], ok: true, at: new Date(NYT).toISOString(), data: r.tuore, ...(k === "len" && huomiot.length ? { huom: huomiot } : {}) }; console.log("OK    ", nimet[k] + ":", r.e.length, "ilmiötä, tiedot", r.tuore); }
   catch (e) { events.push(...ennen); lahde[k] = { ...vanha.sources?.[k], name: nimet[k], ok: false, error: e.message }; virheet.push(nimet[k] + " (" + e.message + ")"); console.log("VIRHE ", nimet[k] + ":", e.message, "- vanhat", ennen.length, "tietoa jäivät voimaan"); }
 }
 const tutut = new Map((vanha.events ?? []).map(e => [e.id, e.added ?? null])), eka = !vanha.auto; // ensimmäisellä ajolla mikään ei ole "uusi"
