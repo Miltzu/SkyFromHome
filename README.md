@@ -45,6 +45,10 @@ Jos jokin lähde ei vastaa, sen edelliset tiedot jäävät voimaan ja sivu kerto
 
 Koordinaatit kopioituvat napista tai C-näppäimellä. Muotoina ovat J2000 (kaksoispisteet, h m s tai asteet) ja JNow. Komeetan paikka lasketaan aikasäätimellä valitulle hetkelle Maan keskipisteestä katsottuna, joten lähellä olevan komeetan paikassa voi olla joitakin kaarisekunteja eroa.
 
+## Sijainti ja yksityisyys
+
+Repossa ja sivulla ei ole kenenkään omaa sijaintia: oletuspaikka on Helsinki ja valmiit paikat ovat kaupunkeja. "Käytä sijaintiani" pyöristää sijainnin heti yhden desimaalin tarkkuuteen (noin 10 km), ja se tallentuu vain kävijän omaan selaimeen. Pyöristetyt koordinaatit lähtevät vain Open-Meteolle pilviennustetta varten ja Clear Outsideen, jos kävijä avaa sen linkin.
+
 ## Laukaisujen näkyvyys
 
 Raketin rata arvioidaan laukaisupaikasta, kaltevuudesta ja tyypillisestä ratakorkeudesta. Testit tarkistavat, että malli toistaa kaksi oikeasti Euroopassa nähtyä ylilentoa (SAOCOM 1A 2018 ja Landsat 9 2021) 10 minuutin tarkkuudella. Kolmannessa vertailussa (NROL-69, 2025) ero oli noin 20 minuuttia. Jos radan kaltevuutta ei ole julkaistu, sivu ei arvaa.
