@@ -20,7 +20,7 @@ concurrency:
 jobs:
   paivita:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     outputs:
       virheet: ${{ steps.haku.outputs.virheet }}
       vanhentunut: ${{ steps.haku.outputs.vanhentunut }}
@@ -44,6 +44,8 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
+      - name: Merkitse tiedostojen versiot, ettei selain sekoita vanhaa ja uutta
+        run: node tools/versiot.mjs
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

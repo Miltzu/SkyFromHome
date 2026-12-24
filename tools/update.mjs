@@ -67,9 +67,7 @@ async function lennot() {
 }
 
 async function tcrb(vanhat) {
-  const jd = NYT / VRK + 2440587.5; let h; try { h = L.tahtihavainnot(await hae(`https://vsx.aavso.org/index.php?view=api.delim&ident=T+CrB&fromjd=${(jd - 6).toFixed(1)}&tojd=${(jd + 1).toFixed(1)}&delimiter=@@@`, false, 1)); } catch (e) { // rajapinta on ajoittain alhaalla, mutta sama tietokanta aukeaa hakusivulta
-    try { const r = []; for (let s = 1; s < 5 && r.length < 8; s++) r.push(...L.havaintorivit(await hae(`https://apps.aavso.org/v2/data/search/photometry/?target=T+CrB&page=${s}`, false, 1))); h = L.tahtisivulta(r); if (ika(h.nahty) > 6) throw Error("AAVSO: vanhoja havaintoja"); console.log("       AAVSO: rajapinta ei vastannut, tiedot hakusivulta"); } catch (e2) { throw Error(e.message + ", " + e2.message); }
-  }
+  const jd = NYT / VRK + 2440587.5, h = L.tahtihavainnot(await hae(`https://vsx.aavso.org/index.php?view=api.delim&ident=T+CrB&fromjd=${(jd - 6).toFixed(1)}&tojd=${(jd + 1).toFixed(1)}&delimiter=@@@`, false, 1));
   const purkaus = h.mag < 8.5, ennen = vanhat[0], loyd = purkaus ? ennen?.found ?? h.nahty : null;
   return { tuore: h.nahty, e: [{ id: "tcrb", k: "nova", n: "T CrB", h: "Linnunrata", c: "Pohjan kruunu", ra: "15:59:30.16", de: "+25:55:12.6", found: loyd, ...(purkaus ? {} : { wait: true }), mag: h.mag, seen: h.nahty, d: purkaus ? "T CrB on purkautunut! Edellinen purkaus oli vuonna 1946. Tähti himmenee muutamassa päivässä, joten katso heti." : "Toistuva nova, joka purkautuu noin 80 vuoden välein. Purkausta odotetaan yhä. Kun se tapahtuu, tähti voi kirkastua noin Pohjantähden tasolle. Kirkkaus on AAVSO-havaintojen mediaani." }] };
 }
@@ -86,8 +84,9 @@ async function parvet() {
 const vanha = await readFile(TIEDOSTO, "utf8").then(JSON.parse).catch(() => ({ events: [], sources: {} })), nimet = { sn: "Latest Supernovae", kom: "COBS ja JPL Horizons", tcrb: "AAVSO", len: "Launch Library 2 ja CelesTrak", met: "IMO-kalenteri" }, lahde = {}, events = [], virheet = [];
 const oma = { sn: e => e.id !== "tcrb" && (e.k === "sn" || e.k === "nova"), kom: e => e.k === "kom", tcrb: e => e.id === "tcrb", len: e => e.k === "len", met: e => e.k === "met" };
 const LAHTEET = { sn: supernovat, kom: komeetat, tcrb, len: lennot, met: parvet }, tulos = {}, virhe = {}, ennenK = k => (vanha.events ?? []).filter(oma[k]);
-for (let kierros = 0; kierros < 2; kierros++) { // vastaamatta jääneitä yritetään vielä kerran parin minuutin päästä
-  const puuttuu = Object.keys(LAHTEET).filter(k => !tulos[k]); if (kierros && puuttuu.length) await new Promise(ok => setTimeout(ok, process.env.NOPEA ? 5 : 120000));
+const KIERROKSIA = process.env.GITHUB_EVENT_NAME === "schedule" || process.env.NOPEA ? 3 : 1; // ajastettu haku yrittää vastaamatta jääneitä vielä 2 ja 4 minuutin päästä, omaa päivitystä ei viivytetä
+for (let kierros = 0; kierros < KIERROKSIA; kierros++) {
+  const puuttuu = Object.keys(LAHTEET).filter(k => !tulos[k]); if (kierros && puuttuu.length) await new Promise(ok => setTimeout(ok, process.env.NOPEA ? 5 : 120000 * kierros));
   for (const k of puuttuu) { if (k === "len") huomiot.length = 0; try { tulos[k] = await LAHTEET[k](ennenK(k)); } catch (e) { virhe[k] = e; } }
 }
 for (const k of Object.keys(LAHTEET)) {

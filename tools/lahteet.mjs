@@ -52,9 +52,6 @@ const kirkkaus = h => {
   h.sort((a, b) => b[0] - a[0]); if (h.length < 3) throw Error("AAVSO: liian vähän havaintoja"); const t = h.filter(q => h[0][0] - q[0] < 1.5), q = (t.length >= 3 ? t : h.slice(0, 5)).slice(0, 25).map(x => x[1]);
   return { mag: +mediaani(q).toFixed(1), kpl: q.length, nahty: new Date((h[0][0] - 2440587.5) * 864e5).toISOString().slice(0, 10) };
 };
-// Varareitti: AAVSO:n hakusivun taulukko, uusin ensin. Sarakkeet: #, tähti, havaitsija, JD, UTC, mag, virhe, suodin, tapa.
-export const havaintorivit = html => [...html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map(r => [...r[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(c => c[1].replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim())).filter(c => c.length >= 9 && c[1].toUpperCase() === "T CRB" && ["Johnson V", "Visual"].includes(c[7])).map(c => [Number(c[3] || NaN), Number(c[5] || NaN)]).filter(q => q[0] > 2.4e6 && q[1] > -5 && q[1] < 20);
-export const tahtisivulta = kirkkaus;
 export function tahtihavainnot(teksti) {
   const r = teksti.trim().split(/\r?\n/).map(x => x.split("@@@")), o = r[0], i = n => o.indexOf(n); if (i("JD") < 0 || i("mag") < 0) throw Error("AAVSO: otsikkorivi puuttuu");
   const h = r.slice(1).filter(c => ["V", "Vis."].includes(c[i("band")]) && c[i("fainterThan")] !== "1").map(c => [+c[i("JD")], +c[i("mag")]]).filter(q => Number.isFinite(q[0] + q[1]));

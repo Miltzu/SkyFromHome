@@ -501,7 +501,8 @@ let taydetPiir = ""; const showTaydet = () => {
   $("kaikkiP").textContent = "Näytä kaikki " + EVENTS.filter(e => e.k === "pim" && !gone(e)).length + " pimennystä listalla";
 };
 const naytaPaikka = (e, p) => { stop(); if (st.sel !== e.id) { st.kind = "pim"; chips(); pickOne(e.id); } katse = { n: p[0] + ", " + p[1], la: p[2], lo: p[3] }; setOff((pimP(e, p[2], p[3]).huippu - t0) / 6e4); turn(p[2] - 6, p[3]); };
-const valitsePim = () => { st.kind = "pim"; chips(); if (!pimNyt()) { const q = listed(); pickOne((q.find(e => plans[e.id].ok) ?? q[0]).id); } else showList(); };
+// Suodatin valitsee samalla ryhmän ensimmäisen kohteen, jotta pallo ja tiedot vaihtuvat, ja vie listan alkuun. Pimennyksistä näytetään kaikki.
+const suodata = k => { st.kind = k; showAll = k === "pim"; chips(); const q = listed(); if (q.length && !q.some(e => e.id === st.sel)) pickOne((q.find(e => plans[e.id].ok) ?? q[0]).id); else showList(); if (k === "all") $("list").querySelector("[aria-current=true]")?.scrollIntoView({ block: "nearest" }); else $("list").scrollTop = 0; };
 let pimPiir = "", kiekPiir = "", katse = null; const showPim = () => {
   const e = cur(), P = plans[e.id], r = P.pim, [, la, lo] = st.place, t = time(), T = Date.parse(e.huippu), q = Pimennys.tila(e, t, la, lo), z = r.suurin;
   for (const i of ["verdict", "v3d"]) { $(i).textContent = P.v; $(i).className = P.ok ? "yes" : ""; } $("nimi").textContent = e.n; $("kohde3d").value = e.id; $("infoOts").textContent = e.h + " auringonpimennys"; pilviRivi(P);
@@ -594,12 +595,12 @@ const getClouds = async () => { // onnistuu vain, kun sivu saa hakea ulkoa (esim
 
 // --- ohjaimet
 $("chips").innerHTML = KINDS.map(k => `<button data-k="${k[0]}" aria-pressed="${k[0] === st.kind}">${k[1]}</button>`).join("");
-$("chips").onclick = ev => { const b = ev.target.closest("button"); if (!b) return; if (b.dataset.k === "pim") return valitsePim(); st.kind = b.dataset.k; chips(); showList(); };
+$("chips").onclick = ev => { const b = ev.target.closest("button"); if (!b) return; suodata(b.dataset.k); };
 const chips = () => { for (const q of $("chips").children) q.setAttribute("aria-pressed", q.dataset.k === st.kind); };
 $("passes").onclick = ev => { const b = ev.target.closest("button"); if (!b) return; stop(); const t = +b.dataset.t, p = b.dataset.p?.split(",").map(Number); if (p) katse = { n: b.querySelector("b").textContent, la: p[0], lo: p[1] }; setOff((t - t0) / 6e4); if (p) turn(p[0] - 6, p[1]); else turn(st.place[1] - 8, st.place[2]); if (!full) (WIDE.matches ? $("hero") : $("stage")).scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); };
 $("parhaat").onclick = ev => { const b = ev.target.closest("button"), e = pimNyt(); if (!b || !e) return; naytaPaikka(e, e.paikat[b.dataset.i]); $("chartOts").scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); };
 $("taydet").onclick = ev => { const b = ev.target.closest("button"); if (!b) return; const e = EVENTS.find(q => q.id === b.closest("details").dataset.e); naytaPaikka(e, e.paikat[b.dataset.i]); $("hero").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); };
-$("kaikkiP").onclick = () => { valitsePim(); $(WIDE.matches ? "hero" : "side").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); };
+$("kaikkiP").onclick = () => { suodata("pim"); $(WIDE.matches ? "hero" : "side").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); };
 $("chartOts").onclick = ev => { if (ev.target.id === "katsePois") { stop(); katse = null; setOff(pimHetki(cur())); pimKaanna(cur()); } };
 $("kiekot").onclick = ev => { const b = ev.target.closest("button"); if (b) { stop(); setOff((+b.dataset.t - t0) / 6e4); pimKaanna(cur()); } };
 $("sort").onchange = ev => { st.sort = ev.target.value; showList(); };

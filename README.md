@@ -39,7 +39,7 @@ Uuden haun saa käyntiin milloin vain: **Actions > Päivitä ilmiöt ja julkaise
 | Pilvikuva | [Live cloud maps](https://github.com/matteason/live-cloud-maps), contains modified EUMETSAT data | sivua avattaessa |
 | Pilviennuste paikallesi | [Open-Meteo](https://open-meteo.com/), CC BY 4.0, vain ei-kaupalliseen käyttöön | sivua avattaessa |
 
-Vastaamatta jäänyttä lähdettä yritetään uudelleen parin minuutin päästä. T CrB:n kirkkaus luetaan tarvittaessa AAVSO:n hakusivulta, kun rajapinta on alhaalla. Jos jokin lähde ei silti vastaa, sen edelliset tiedot jäävät voimaan ja sivu kertoo siitä. Jos lähde on poissa yli kolme päivää, ajo merkitään epäonnistuneeksi.
+Ajastettu haku yrittää vastaamatta jäänyttä lähdettä uudelleen 2 ja 4 minuutin päästä. Jos jokin lähde ei silti vastaa, sen edelliset tiedot jäävät voimaan ja sivu kertoo siitä. Jos lähde on poissa yli kolme päivää, ajo merkitään epäonnistuneeksi.
 
 ## Kohdenäkymä ja koordinaatit
 
@@ -72,6 +72,7 @@ Raketin rata arvioidaan laukaisupaikasta, kaltevuudesta ja tyypillisestä ratako
 - `site/musiikki.js`: selaimessa syntetisoitu taustamusiikki, ei äänitiedostoja. Oletuksena päällä hiljaisella, mutta selain sallii äänen vasta ensimmäisen napautuksen jälkeen.
 - `tools/update.mjs`: haku. Rajat, kuten himmein mukaan otettava kirkkaus, ovat alun kohdassa `RAJA`.
 - `tools/lahteet.mjs`: lähteiden muotojen tulkinta.
+- `tools/versiot.mjs`: lisää julkaistavan sivun skripteihin versiotunnisteen, jotta selain ei käytä vanhaa tiedostoa uuden sivun kanssa.
 - `tools/muutokset.mjs`: listan muutosten vertailu. `tools/pimennykset.mjs`: pimennystaulukon teko.
 - `tools/test.mjs`: testit ilman verkkoa. Testinäytteet ovat pieniä ja osin käsin täydennettyjä.
 - `.github/workflows/paivita.yml`: aikataulu ja julkaisu.
