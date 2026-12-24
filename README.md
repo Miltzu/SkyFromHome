@@ -41,7 +41,7 @@ Jos jokin lähde ei vastaa, sen edelliset tiedot jäävät voimaan ja sivu kerto
 
 ## Kohdenäkymä ja koordinaatit
 
-"Katso kohdetta" avaa kohteen kolmessa näkymässä: kameran kuvakenttä taivaskuvan päällä, tähtikartta 8 magnitudiin ja taivas omalta paikalta. Polttoväli ja kenno jäävät selaimen muistiin. Kennot ovat tiedoston `site/kohde.js` alussa kohdassa `KENNOT`.
+Etusivun pieni taivaskuva ja nappi "Avaa kohdenäkymä" avaavat kohteen kolmessa näkymässä: kameran kuvakenttä taivaskuvan päällä, tähtikartta 8 magnitudiin ja taivas omalta paikalta. Polttoväli ja kenno jäävät selaimen muistiin. Kennot ovat tiedoston `site/kohde.js` alussa kohdassa `KENNOT`.
 
 Koordinaatit kopioituvat napista tai C-näppäimellä. Muotoina ovat J2000 (kaksoispisteet, h m s tai asteet) ja JNow. Komeetan paikka lasketaan aikasäätimellä valitulle hetkelle Maan keskipisteestä katsottuna, joten lähellä olevan komeetan paikassa voi olla joitakin kaarisekunteja eroa.
 
@@ -58,7 +58,7 @@ Raketin rata arvioidaan laukaisupaikasta, kaltevuudesta ja tyypillisestä ratako
 - `site/`: itse sivu. Haku kirjoittaa tänne tiedoston `events.json`.
 - `site/kohde.js`: kohdenäkymä ja koordinaattien kopiointi. `site/tahtikartta.js`: tähdet, galaksit ja tähdistöjen nimet.
 - `site/lennot.js`: laukaisujen ja satelliittien näkyvyyden laskenta.
-- `site/musiikki.js`: selaimessa syntetisoitu taustamusiikki, ei äänitiedostoja.
+- `site/musiikki.js`: selaimessa syntetisoitu taustamusiikki, ei äänitiedostoja. Oletuksena päällä hiljaisella, mutta selain sallii äänen vasta ensimmäisen napautuksen jälkeen.
 - `tools/update.mjs`: haku. Rajat, kuten himmein mukaan otettava kirkkaus, ovat alun kohdassa `RAJA`.
 - `tools/lahteet.mjs`: lähteiden muotojen tulkinta.
 - `tools/test.mjs`: testit ilman verkkoa. Testinäytteet ovat pieniä ja osin käsin täydennettyjä.
