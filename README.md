@@ -40,7 +40,11 @@ Uuden haun saa käyntiin milloin vain: **Actions > Päivitä ilmiöt ja julkaise
 | Pilvikuva | [Live cloud maps](https://github.com/matteason/live-cloud-maps), contains modified EUMETSAT data | sivua avattaessa |
 | Pilviennuste paikallesi | [Open-Meteo](https://open-meteo.com/), CC BY 4.0, vain ei-kaupalliseen käyttöön | sivua avattaessa |
 
-Ajastettu haku yrittää vastaamatta jäänyttä lähdettä uudelleen 2 ja 4 minuutin päästä. Jos jokin lähde ei silti vastaa, sen edelliset tiedot jäävät voimaan ja sivu kertoo siitä. Jos lähde on poissa yli kolme päivää, ajo merkitään epäonnistuneeksi.
+Ajastettu haku yrittää vastaamatta jäänyttä lähdettä uudelleen 2 ja 4 minuutin päästä. Jos jokin lähde ei silti vastaa, sen edelliset tiedot jäävät voimaan ja sivu kertoo siitä. Jos lähde on poissa yli kolme päivää, ajo merkitään epäonnistuneeksi. T CrB on poikkeus: se on yksi tähti, joten AAVSO:n katko näkyy ajossa vain varoituksena.
+
+### T CrB:n varma haku (vapaaehtoinen)
+
+AAVSO:n avoin VSX-haku vastaa GitHubin koneille välillä HTTP 504. Virallinen rajapinta toimii omalla avaimella: kirjaudu AAVSO:n sivulle, hae avain asetuksista kohdasta **API Access** ja lisää se repoon kohdassa **Settings > Secrets and variables > Actions > New repository secret** nimellä `AAVSO_AVAIN`. Avain ei tallennu tiedostoihin eikä lokiin. Ilman avainta haku käyttää VSX:ää kuten ennenkin. Ohje: <https://docs.aavso.org/overview-1>
 
 ## Välilehdet ja oma paikka
 

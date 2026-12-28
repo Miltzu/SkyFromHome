@@ -57,6 +57,11 @@ export function tahtihavainnot(teksti) {
   const h = r.slice(1).filter(c => ["V", "Vis."].includes(c[i("band")]) && c[i("fainterThan")] !== "1").map(c => [+c[i("JD")], +c[i("mag")]]).filter(q => Number.isFinite(q[0] + q[1]));
   return kirkkaus(h);
 }
+// AAVSO:n virallinen rajapinta: suodattimet ovat numeroina, 0 = visuaalinen ja 2 = Johnson V
+export function tahtirajapinta(j) {
+  if (!Array.isArray(j?.results)) throw Error("AAVSO: odottamaton vastaus");
+  return kirkkaus(j.results.filter(o => ["0", "2", "V"].includes(String(o.band)) && !o.fainterthan).map(o => [+o.jd_dbl, parseFloat(o.magnitude)]).filter(q => Number.isFinite(q[0] + q[1])));
+}
 
 // Vuosittaiset tähdenlentoparvet: kk-pp, säteilypiste, lentoja tunnissa ihanneoloissa (IMO)
 export const PARVET = [

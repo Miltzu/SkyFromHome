@@ -33,6 +33,8 @@ jobs:
         run: node tools/test.mjs
       - name: Hae ilmiöt
         id: haku
+        env:
+          AAVSO_AVAIN: ${{ secrets.AAVSO_AVAIN }} # vapaaehtoinen, ks. README
         run: node tools/update.mjs
       - name: Tallenna muutokset repoon
         run: |

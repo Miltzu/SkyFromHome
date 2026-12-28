@@ -10,9 +10,10 @@ const TIEDOSTO = new URL("../site/events.json", import.meta.url), LOKI = new URL
 const RAJA = { sn: 16.5, uusiSn: 17.2, komeetta: 14.5, snPaivia: 60, enintaan: 40, komeettoja: 14 };
 const iso = t => new Date(t).toISOString().slice(0, 10), ika = d => (NYT - Date.parse(d)) / VRK, dm = d => +d.slice(8, 10) + "." + +d.slice(5, 7) + ".", dmy = d => dm(d) + d.slice(0, 4), pilkku = x => x.toFixed(1).replace(".", ",");
 const UA = "SkyFromHome (harrastajan taivassivu, haku 2 krt/vrk" + (process.env.GITHUB_REPOSITORY ? ", https://github.com/" + process.env.GITHUB_REPOSITORY : "") + ")";
-const hae = async (url, json, uusintoja = 2) => {
+// Virheilmoituksen kesto ja vastaaja kertovat, tuliko virhe itse palvelimelta vai sen edessä olevalta välittäjältä
+const hae = async (url, json, uusintoja = 2, otsakkeet = {}) => {
   for (let i = 0; ; i++) try {
-    const r = await fetch(url, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(90000) }); if (!r.ok) throw Error("HTTP " + r.status); return json ? await r.json() : await r.text();
+    const alku = Date.now(), r = await fetch(url, { headers: { "user-agent": UA, ...otsakkeet }, signal: AbortSignal.timeout(90000) }); if (!r.ok) throw Error("HTTP " + r.status + " (" + Math.round((Date.now() - alku) / 1000) + " s" + (r.headers.get("server") ? ", " + r.headers.get("server") : "") + ")"); return json ? await r.json() : await r.text();
   } catch (e) { if (i >= uusintoja) throw Error(new URL(url).host + ": " + (e.cause?.code ?? e.message)); await new Promise(k => setTimeout(k, process.env.NOPEA ? 5 : 4000 * (i + 1))); }
 };
 
@@ -66,8 +67,12 @@ async function lennot() {
   return { tuore: iso(NYT), e: [...tulevat, ...e] };
 }
 
+// T CrB: ensin AAVSO:n virallinen rajapinta, jos repossa on salaisuus AAVSO_AVAIN (https://docs.aavso.org/overview-1), sitten avoin VSX.
+// VSX:ltä pyydetään ensin vain parin päivän havainnot, koska tähdellä on lähes miljoona havaintoa ja pitkä vastaus kuormittaa palvelinta.
 async function tcrb(vanhat) {
-  const jd = NYT / VRK + 2440587.5, h = L.tahtihavainnot(await hae(`https://vsx.aavso.org/index.php?view=api.delim&ident=T+CrB&fromjd=${(jd - 6).toFixed(1)}&tojd=${(jd + 1).toFixed(1)}&delimiter=@@@`, false, 1));
+  const jd = NYT / VRK + 2440587.5, avain = process.env.AAVSO_AVAIN?.trim(), vsx = pv => async () => L.tahtihavainnot(await hae(`https://vsx.aavso.org/index.php?view=api.delim&ident=T+CrB&fromjd=${(jd - pv).toFixed(1)}&tojd=${(jd + 1).toFixed(1)}&delimiter=@@@`, false, 0));
+  const reitit = [...(avain ? [async () => { const r = L.tahtirajapinta(await hae("https://apps.aavso.org/v2/api/observations/photometry/?target=000-BBW-825&band=0&band=2", true, 0, { authorization: "Token " + avain, accept: "application/json" })); if (ika(r.nahty) > 10) throw Error("apps.aavso.org: uusin havainto " + r.nahty); return r; }] : []), vsx(2.5), vsx(6)];
+  let h, virheita = []; for (const reitti of reitit) try { h = await reitti(); break; } catch (e) { virheita.push(e.message); console.log("T CrB:", e.message); } if (!h) throw Error([...new Set(virheita)].join(", "));
   const purkaus = h.mag < 8.5, ennen = vanhat[0], loyd = purkaus ? ennen?.found ?? h.nahty : null;
   return { tuore: h.nahty, e: [{ id: "tcrb", k: "nova", n: "T CrB", h: "Linnunrata", c: "Pohjan kruunu", ra: "15:59:30.16", de: "+25:55:12.6", found: loyd, ...(purkaus ? {} : { wait: true }), mag: h.mag, seen: h.nahty, d: purkaus ? "T CrB on purkautunut! Edellinen purkaus oli vuonna 1946. Tähti himmenee muutamassa päivässä, joten katso heti." : "Toistuva nova, joka purkautuu noin 80 vuoden välein. Purkausta odotetaan yhä. Kun se tapahtuu, tähti voi kirkastua noin Pohjantähden tasolle. Kirkkaus on AAVSO-havaintojen mediaani." }] };
 }
@@ -100,5 +105,5 @@ const uudet = events.filter(e => e.k !== "len" && e.added === iso(NYT) && !tutut
 await writeFile(TIEDOSTO, `{"auto":true,"updated":${JSON.stringify(new Date(NYT).toISOString())},"ryhmat":${JSON.stringify({ ...vanha.ryhmat, ...ryhmat })},"sources":${JSON.stringify(lahde)},"events":[\n${events.map(e => JSON.stringify(e)).join(",\n")}\n]}\n`);
 const loki = vertaa(await readFile(LOKI, "utf8").then(JSON.parse).catch(() => null), vanha.events ?? [], events, NYT, eka); await writeFile(LOKI, teksti(loki));
 console.log("Yhteensä", events.length, "ilmiötä. Uusia:", uudet.join(", ") || "ei yhtään");
-const vanhentunut = Object.values(lahde).filter(s => !s.ok && (!s.at || NYT - Date.parse(s.at) > 3 * VRK)).map(s => s.name);
+const vanhentunut = Object.entries(lahde).filter(([k, s]) => k !== "tcrb" && !s.ok && (!s.at || NYT - Date.parse(s.at) > 3 * VRK)).map(([, s]) => s.name); // T CrB on yksi tähti, joten sen puuttuminen näkyy varoituksena eikä kaada ajoa
 if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `virheet=${virheet.join("; ").replace(/\n/g, " ")}\nvanhentunut=${vanhentunut.join(", ")}\nuudet=${uudet.join(", ")}\n`);

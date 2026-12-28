@@ -671,7 +671,7 @@ const suljeKupla = () => { if (!katse) return; katse = null; showInfo(); if (st.
 const laske = () => { plans = {}; for (const e of EVENTS) plans[e.id] = judge(e); };
 const vaihda = id => { const e = EVENTS.find(q => q.id === id), j = !!(e && jakso(e)); if (id !== st.sel) { katse = null; lenIkk = null; kaikkiAuki = false; } if (j ? kausi === id : !kausi) return false; stop(); st.sel = id; if (j) st.off = alkuhetki(e); else { st.off = 0; t0 = Date.now(); laske(); } kausi = j ? id : null; return true; };
 const pickOne = (id, scroll) => {
-  const e = EVENTS.find(q => q.id === id), tab = laji(e), vieras = tab !== st.tab; if (vieras) { st.tab = tab; naytaOsa(tab); osoite(); } if (!OSAT[tab].on(e, OSAT[tab].kind)) OSAT[tab].kind = tab === "laukaisut" ? (e.gp ? "sat" : "lahto") : "all"; const uusi = vaihda(id), toinen = st.sel !== id || uusi; st.sel = OSAT[tab].viime = id; if (vieras || toinen) chips();
+  const e = EVENTS.find(q => q.id === id), tab = laji(e), vieras = tab !== st.tab; if (vieras) { st.tab = tab; naytaOsa(tab); osoite(); } if (!OSAT[tab].on(e, OSAT[tab].kind)) OSAT[tab].kind = tab === "laukaisut" ? (e.gp ? "sat" : "lahto") : "all"; const uusi = vaihda(id), toinen = st.sel !== id || uusi; if (vieras && !kausi && st.off) { stop(); st.off = 0; t0 = Date.now(); laske(); showClock(); } st.sel = OSAT[tab].viime = id; if (vieras || toinen) chips();
   if (uusi) { showClock(); if (kausi) kaanna(e); else turn(st.place[1] - 12, st.place[2], full ? undefined : D0); }
   liuku(); showList(); showInfo(); showChart(); showChain(); coordButton(); K.virkista(); dirty = true; if (scroll && !WIDE.matches && tab === "ilmiot") $("stage").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
 };
